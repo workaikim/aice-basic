@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>통계·AI 용어 정리 — AICE Basic 강의 슬라이드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/aice-theme.css">
+<style>
+html,body{height:100%;margin:0}
+body{background:var(--ink);overflow:hidden;font-family:var(--font)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;background:var(--bg);overflow:hidden;color:var(--ink)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(48px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s linear .7s}
+.slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.slide.past{transform:translateX(-48px)}
+/* 들어올 때 한 요소씩 */
+.slide .enter{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.slide.cur .enter{opacity:1;transform:none}
+.slide.cur .enter.e1{transition-delay:.12s}.slide.cur .enter.e2{transition-delay:.26s}.slide.cur .enter.e3{transition-delay:.42s}.slide.cur .enter.e4{transition-delay:.6s}.slide.cur .enter.e5{transition-delay:.8s}
+/* 공통 글자 체계 */
+.eyebrow{margin:0;font-size:22px;font-weight:700;letter-spacing:.02em;color:var(--accent-ink)}
+.t{margin:0;font-size:52px;line-height:1.18;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.lab{margin:0 0 14px;font-size:18px;font-weight:700;letter-spacing:.14em;color:var(--tip-label)}
+.foot{position:absolute;left:80px;bottom:30px;margin:0;font-size:20px;color:var(--muted)}
+/* 문항 슬라이드 */
+.ex .eyebrow{position:absolute;left:80px;top:46px}
+.ex .t{position:absolute;left:80px;top:80px;width:1760px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex .q{position:absolute;left:80px;top:158px;width:1760px;margin:0;font-size:25px;line-height:1.45;color:var(--ink2);max-height:110px;overflow:hidden}
+.qk{display:inline-block;margin-right:14px;padding:2px 12px;border-radius:8px;background:var(--ink);color:var(--tip-ink);font-size:19px;font-weight:700;vertical-align:3px}
+.shot{position:absolute;left:80px;top:290px;width:1250px;height:705px}
+.win{width:100%;height:100%;border-radius:16px;background:var(--surface);box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid var(--line)}
+.winbar{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--tint);border-bottom:1px solid var(--line)}
+.winbar i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.winbar span{margin-left:12px;font-size:16px;color:var(--muted);font-weight:600}
+.frame{position:relative;height:665px;overflow:hidden;background:var(--surface)}
+.cam{position:absolute;transform-origin:0 0;transition:transform 1s cubic-bezier(.45,.05,.2,1)}
+.cam img{display:block;width:100%;height:100%}
+.cam svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mk rect,.mk ellipse{fill:none;stroke:var(--bad);stroke-linejoin:round;transition:stroke-dashoffset .65s cubic-bezier(.6,.1,.3,1)}
+.mk.on rect,.mk.on ellipse{stroke-dashoffset:0!important}
+.bd{opacity:0;transition:opacity .3s ease .45s}
+.mk.on .bd{opacity:1}
+.bd circle{fill:var(--bad);stroke:none}
+.bd text{fill:var(--tip-ink);stroke:none;font-family:var(--font);font-weight:800;text-anchor:middle}
+.panel{position:absolute;left:1366px;top:290px;width:474px;height:705px;display:flex;flex-direction:column;gap:16px}
+.solve{flex:1;display:flex;flex-direction:column;background:var(--tip-bg);color:var(--tip-ink);border-radius:var(--r);padding:26px 28px;box-shadow:var(--shadow)}
+.solve ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.solve li{display:flex;gap:12px;align-items:flex-start;font-size:23px;line-height:1.38;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.solve li.on{opacity:1;transform:none}
+.solve li b{font-weight:800}
+.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bad);color:var(--tip-ink);display:grid;place-items:center;font-size:18px;font-weight:800;margin-top:1px}
+.ans{margin-top:auto;padding-top:18px;border-top:1px solid var(--muted);opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.ans.on{opacity:1;transform:none}
+.ans .lab{margin-bottom:4px}
+.av{margin:0;font-size:44px;line-height:1.15;font-weight:800;color:var(--tip-ink);word-break:break-word}
+.as{margin:6px 0 0;font-size:20px;color:var(--tip-label)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--amber-soft);color:var(--amber-ink);border-radius:var(--r-sm);padding:16px 20px;font-size:21px;line-height:1.4;font-weight:600;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.tip.on{opacity:1;transform:none}
+.tip b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--amber);color:var(--ink);display:grid;place-items:center;font-size:19px}
+/* 표지·구분 */
+.cover,.sec{padding:0 160px;display:flex;flex-direction:column;justify-content:center}
+.kick{margin:0 0 28px;font-size:24px;font-weight:700;letter-spacing:.22em;color:var(--accent)}
+.big{margin:0;font-size:132px;line-height:1.04;font-weight:800;letter-spacing:-.045em;color:var(--ink)}
+.sec .big{font-size:170px}
+.secsub{margin:44px 0 0;font-size:38px;line-height:1.4;color:var(--ink2);font-weight:500}
+.secsub em{font-style:normal;color:var(--accent-ink);font-weight:700}
+.secmeta{margin:22px 0 0;font-size:24px;color:var(--muted)}
+.credit{position:absolute;left:160px;bottom:56px;margin:0;font-size:20px;color:var(--dim)}
+.kick::before{content:"";display:inline-block;vertical-align:middle;width:0;height:4px;margin-right:0;background:var(--accent);transition:width .9s cubic-bezier(.2,.7,.2,1) .3s,margin .9s ease .3s}
+.cur .kick::before{width:64px;margin-right:22px}
+/* 일반(표) 슬라이드 */
+.flow{padding:46px 80px 0}
+.flow .t{margin:6px 0 34px}
+.big-table{border-collapse:collapse;width:100%;font-size:27px}
+.big-table th,.big-table td{padding:16px 22px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.38}
+.big-table thead th{font-size:21px;color:var(--muted);font-weight:700;letter-spacing:.04em;background:var(--tint);border-bottom:0}
+.big-table tbody th{color:var(--muted);font-size:22px;font-weight:700;width:220px}
+.row{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),background .5s ease}
+.row.on{opacity:1;transform:none}
+.comp{width:1180px;font-size:36px}
+.comp td:nth-child(n+2){width:220px}
+.comp .hl.lit{background:var(--accent-soft);box-shadow:inset 8px 0 0 var(--accent)}
+.comp .hl.lit td{font-weight:800;color:var(--accent-ink)}
+.lead{margin:30px 0 0;font-size:28px;color:var(--ink2)}
+.lead.small{font-size:24px;color:var(--muted)}
+.freq{margin-top:44px;width:1180px;opacity:0;transition:opacity .4s ease}
+.freq.on{opacity:1}
+.lab2{margin:0 0 18px;font-size:24px;color:var(--muted);font-weight:600}
+.bar{display:grid;grid-template-columns:170px 1fr 70px;align-items:center;gap:20px;margin:12px 0;font-size:26px;color:var(--ink2)}
+.bar i{display:block;height:34px;border-radius:8px;background:var(--accent);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.freq.on .bar i{width:var(--w)}
+.freq.on .bar:nth-of-type(2) i{transition-delay:.0s}.freq.on .bar:nth-of-type(3) i{transition-delay:.9s}.freq.on .bar:nth-of-type(4) i{transition-delay:1.8s}
+.bar b{font-size:30px;color:var(--ink)}
+.cmp td{width:31%}
+.cmp tbody th{width:240px;white-space:nowrap}
+.cheat{font-size:32px}.cheat td{padding:22px 24px}.cheat td:first-child{font-weight:700}
+.sum{display:grid;grid-template-columns:1.05fr 2.05fr 1.25fr;gap:34px}
+.sumcol h3{margin:0 0 12px;font-size:24px;color:var(--accent-ink)}
+.sumcol ul{list-style:none;margin:0;padding:0}
+.sumcol:nth-child(2) ul{columns:2;column-gap:34px}
+.sumcol li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:21px;break-inside:avoid}
+.sumcol li span{color:var(--muted);white-space:nowrap}
+.sumcol li b{text-align:right}
+.badges{position:absolute;right:80px;top:40px;display:flex;gap:10px;align-items:center;z-index:2}
+.flow .badges{right:80px;top:40px}
+.freqb{padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--tip-ink);font-size:20px;font-weight:600}
+.freqb b{font-size:22px;font-weight:800}
+.kind{padding:6px 12px;border-radius:8px;font-size:19px;font-weight:800;border:2px solid currentColor}
+.kind.mem{color:var(--bad)}.kind.und{color:var(--teal)}
+.cname{font-size:19px;color:var(--muted);font-weight:600;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp th small{display:block;font-size:17px;color:var(--accent-ink);font-weight:700;margin-top:2px}
+.pt{font-size:31px}.pt td{padding:26px 22px}.pt td.src{width:360px;color:var(--muted);font-size:23px;font-weight:700;white-space:nowrap}
+.pt u{text-decoration:none;background:linear-gradient(transparent 58%,var(--mark) 0)}
+.one{margin:44px 0 0;padding:26px 32px;border-radius:var(--r);background:var(--tip-bg);color:var(--tip-ink);font-size:36px;font-weight:700;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.one.on{opacity:1;transform:none}
+.one span{display:block;font-size:19px;letter-spacing:.12em;color:var(--tip-label);margin-bottom:8px}
+.traps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:26px}
+.traps li{display:flex;gap:30px;align-items:flex-start;padding:26px 30px;border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+.traps li>b{flex:none;width:64px;height:64px;border-radius:50%;background:var(--bad);color:var(--tip-ink);display:grid;place-items:center;font-size:34px}
+.traps h3{margin:0 0 8px;font-size:38px}.traps p{margin:0;font-size:25px;color:var(--ink2);line-height:1.45}
+.cheat td:last-child{color:var(--accent-ink);font-weight:800}
+/* ---- P031 추가: 배지 · 인용 · 표 · 요약 (테마 변수만) ---- */
+.badges{position:absolute;right:80px;top:38px;display:flex;gap:10px;align-items:center;z-index:2}
+.sec .badges,.cover .badges{position:static;margin-top:34px}
+.freqb{padding:7px 16px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:20px;font-weight:700}
+.freqb b{font-size:24px}
+.kind{padding:7px 14px;border-radius:8px;font-size:19px;font-weight:800;letter-spacing:.04em}
+.kind.mem{background:var(--amber-soft);color:var(--amber-ink)}
+.kind.und{background:var(--tint2);color:var(--ink2)}
+.newb{padding:7px 14px;border-radius:8px;font-size:19px;font-weight:800;background:var(--bad-soft);color:var(--bad)}
+.quotes{display:flex;flex-direction:column;gap:26px}
+.qt{background:var(--surface);border-left:8px solid var(--accent);border-radius:var(--r-sm);padding:22px 32px;box-shadow:var(--shadow)}
+.qt .src{margin:0 0 6px;font-size:20px;color:var(--muted);font-weight:700}
+.qtx{margin:0;font-size:31px;line-height:1.45;color:var(--ink)}
+.qtx u{text-decoration:none;background:linear-gradient(transparent 58%,var(--mark) 0)}
+.qa{margin:10px 0 0;font-size:25px;font-weight:800;color:var(--accent-ink)}
+.pat{font-size:24px}.pat td,.pat th{padding:13px 18px}
+.pat.sc td:first-child{color:var(--muted);font-size:22px;white-space:nowrap;font-weight:700}.pat td:first-child{font-weight:600}
+.pat td b{color:var(--accent-ink)}
+.pat.big{font-size:28px}.pat.big td{padding:18px 20px}
+.map{font-size:19px;table-layout:fixed}
+.map th,.map td{padding:11px 4px;text-align:center;border:3px solid var(--bg);vertical-align:middle;line-height:1.2}
+.map thead th{font-size:19px}
+.map thead th:first-child{width:200px}.map tbody th{white-space:nowrap;text-align:left;padding-left:14px;font-size:19px}
+.map .k1{background:var(--tint2)}.map .k2{background:var(--accent-soft);color:var(--accent-ink)}.map .k3{background:var(--amber-soft);color:var(--amber-ink)}
+.map .k4{background:var(--good-soft);color:var(--good)}.map .k5{background:var(--tint)}.map .k6{background:var(--bad-soft);color:var(--bad)}
+.legend{display:flex;gap:26px;margin-top:26px;font-size:22px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:10px}.legend i{display:inline-block;width:26px;height:26px;border-radius:6px}
+.legend .k1{background:var(--tint2)}.legend .k2{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}.legend .k3{background:var(--amber-soft);box-shadow:inset 0 0 0 2px var(--amber)}
+.legend .k4{background:var(--good-soft);box-shadow:inset 0 0 0 2px var(--good)}.legend .k5{background:var(--tint)}.legend .k6{background:var(--bad-soft);box-shadow:inset 0 0 0 2px var(--bad)}
+.lines{list-style:none;margin:10px 0 0;padding:0;counter-reset:l}
+.lines li{counter-increment:l;display:flex;gap:30px;align-items:baseline;font-size:40px;line-height:1.35;font-weight:700;padding:24px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.lines li::before{content:counter(l);font-size:30px;color:var(--accent);font-weight:800;min-width:40px}
+.lines li em{font-style:normal;color:var(--accent-ink)}
+.got{margin:38px 0 0;font-size:30px;font-weight:700;color:var(--accent-ink)}
+.trap td:first-child{font-weight:800;width:520px}.trap{font-size:28px}.trap td{padding:22px 22px}
+.trap td:nth-child(3){color:var(--muted);font-size:21px;width:330px}
+.golink{display:inline-block;margin-top:34px;padding:16px 28px;border-radius:var(--r-sm);background:var(--accent);color:var(--tip-ink);font-size:26px;font-weight:700}
+.uni td{font-size:25px;padding:12px 16px}.uni td:first-child{white-space:nowrap;color:var(--accent-ink);font-weight:800;width:190px}
+.uni td:nth-child(2){font-weight:600}
+
+/* ---- P033 추가: 용어 슬라이드(왼쪽 실제 화면 + 오른쪽 용어 줄) · 테마 변수만 사용 ---- */
+.term .eyebrow{position:absolute;left:80px;top:46px}
+.term .t{position:absolute;left:80px;top:80px;width:1760px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tshot{position:absolute;left:80px;top:182px;width:860px}
+.tshot .win{height:100%}
+.tshot .frame{height:calc(100% - 40px)}
+.tlist{position:absolute;left:980px;top:182px;width:860px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.trow{display:flex;gap:16px;align-items:flex-start;padding:15px 20px 16px;border-radius:var(--r-sm);background:var(--surface);box-shadow:var(--shadow);border-left:8px solid var(--line);opacity:0;transform:translateX(26px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),border-color .3s ease}
+.trow.on{opacity:1;transform:none}
+.trow.cur{border-left-color:var(--accent)}
+.trow .n{margin-top:4px}
+.tb{flex:1;min-width:0}
+.ten{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ten .en{font-size:36px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.ten .ko{font-size:25px;font-weight:600;color:var(--muted)}
+.ten .chips{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tmean{margin:4px 0 0;font-size:26px;line-height:1.38;color:var(--ink)}
+.tmean em{font-style:normal;font-size:21px;color:var(--accent-ink);font-weight:700;margin-left:8px}
+.tq{margin:8px 0 0;font-size:21px;line-height:1.4;color:var(--ink2)}
+.tq .src{display:inline-block;margin-right:10px;padding:1px 10px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font-size:18px;font-weight:700}
+.tq.none{color:var(--muted)}
+.freqb.zero{background:var(--tint);color:var(--muted)}
+.bookb{padding:7px 14px;border-radius:8px;font-size:19px;font-weight:700;border:2px solid var(--line);color:var(--muted);background:var(--surface)}
+.tbot{position:absolute;left:80px;right:80px;bottom:76px;padding:18px 30px;border-radius:var(--r);background:var(--tip-bg);color:var(--tip-ink);font-size:30px;font-weight:700;line-height:1.35;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.tbot.on{opacity:1;transform:none}
+.tbot span{display:inline-block;margin-right:16px;font-size:18px;letter-spacing:.14em;color:var(--tip-label);vertical-align:3px}
+.tlist:has(.trow:nth-child(4)){gap:8px}
+.tlist:has(.trow:nth-child(4)) .trow{padding:9px 18px 10px}
+.tlist:has(.trow:nth-child(4)) .ten .en{font-size:31px}
+.tlist:has(.trow:nth-child(4)) .tmean{font-size:23px;margin-top:2px;line-height:1.3}
+.tlist:has(.trow:nth-child(4)) .tq{font-size:19px;margin-top:4px;line-height:1.3}
+.tlist:has(.trow:nth-child(4)) .tq .src{font-size:16px}
+.big-table th{white-space:nowrap}
+.tt{font-size:25px}.tt td{padding:14px 18px}.tt td.src{white-space:nowrap;color:var(--muted);font-size:21px;font-weight:700;width:230px}
+.tt td:first-child{font-weight:700}
+.tt td.k{white-space:nowrap;font-weight:800;color:var(--accent-ink)}
+.tt b{color:var(--accent-ink)}
+.tt .rt{font-size:22px;color:var(--muted)}
+.tt tbody th{width:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two .big-table{font-size:25px}.two .big-table td{padding:11px 16px}
+.two .big-table td:first-child{color:var(--ink2)}
+.two .big-table td:last-child{font-weight:800;color:var(--accent-ink)}
+.cm{display:grid;grid-template-columns:150px 1fr 1fr;grid-template-rows:64px 150px 150px;gap:10px;width:900px;font-size:26px}
+.cm div{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--r-sm);text-align:center}
+.cm .h{background:var(--tint);color:var(--muted);font-weight:700;font-size:22px}
+.cm .cell{background:var(--surface);box-shadow:var(--shadow);border:2px solid var(--line)}
+.cm .cell b{font-size:44px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.cm .cell small{font-size:21px;color:var(--muted);font-weight:700}
+.cm .tp{border-color:var(--accent);background:var(--accent-soft)}
+.cm .tp b{color:var(--accent-ink)}
+.cmwrap{display:flex;gap:56px;align-items:flex-start}
+.fm{flex:1;display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.fm li{padding:16px 22px;border-radius:var(--r-sm);background:var(--surface);box-shadow:var(--shadow);font-size:26px;line-height:1.4;color:var(--ink2)}
+.fm li b{display:block;font-size:30px;color:var(--ink)}
+.fm li em{font-style:normal;font-weight:800;color:var(--accent-ink)}
+.lc{display:flex;gap:50px;align-items:center}
+.lc svg{flex:none;width:1000px;height:600px;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow)}
+.lc ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:22px;font-size:30px;line-height:1.4}
+.lc li b{color:var(--accent-ink)}
+.lc svg text{font-family:var(--font)}
+.rule{width:100%;font-size:34px}.rule td{padding:24px 28px}.rule td:first-child{font-weight:800;white-space:nowrap}
+/* 쪽번호·화살표·노트 */
+#pg{position:absolute;right:44px;bottom:28px;font-size:20px;color:var(--dim);font-variant-numeric:tabular-nums;z-index:5}
+#nav{position:absolute;right:130px;bottom:16px;display:flex;gap:8px;opacity:0;transition:opacity .25s;z-index:6}
+#hot{position:absolute;right:0;bottom:0;width:420px;height:130px;z-index:4}
+#hot:hover~#nav,#nav:hover{opacity:1}
+#nav button{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink2);font-size:22px;cursor:pointer}
+#notes{position:absolute;left:0;right:0;bottom:0;padding:26px 80px 30px;background:var(--tip-bg);color:var(--tip-ink);font-size:26px;line-height:1.5;transform:translateY(105%);transition:transform .35s ease;z-index:8}
+#notes.show{transform:none}
+#notes p{margin:0}
+#notes small{display:block;margin-bottom:6px;color:var(--tip-label);font-size:18px;letter-spacing:.1em}
+@media (prefers-reduced-motion:reduce){.slide,.cam,.row,.solve li,.ans,.tip,.mk rect,.mk ellipse{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide cover" data-builds="0">
+<p class="kick">AICE Basic 대비 · 통계·AI 용어 정리</p><h1 class="big">시험 화면은 영어,<br>문제는 한글이다</h1>
+<p class="secsub"><em>기초정보</em> → <em>박스·히트맵</em> → <em>전처리</em> → <em>지표</em> → <em>모델·딥러닝</em> → <em>활용</em></p>
+<p class="secmeta">기출 8세트(공식 샘플 3 + 모의고사 5)에 실제로 나온 용어만 · AIDU ez 실제 화면 · 한글↔영어 짝</p>
+<p class="credit">AICE Basic 교사연수 · 김정은</p>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">이 장의 약속</p>
+<h2 class="t">15문항 중 평균 <b style="color:var(--accent-ink)">11문항</b>이 이 용어를 읽어야 풀린다</h2>
+<table class="big-table pat tt"><thead><tr><th>묶음</th><th>문제가 쓰는 용어</th><th>나온 세트</th></tr></thead><tbody><tr class="row"><td>① 기초정보분석 표</td><td>size · missing · mean · sd · median · 최빈값</td><td><b>8</b>회</td></tr><tr class="row"><td>② 박스차트 툴팁</td><td>max · upper fence · q3 · median · q1 · IQR</td><td><b>8</b>회</td></tr><tr class="row"><td>③ 히트맵</td><td>상관계수 · 양의 / 음의 / 가장 강한</td><td><b>5</b>회</td></tr><tr class="row"><td>④ 전처리</td><td>결측 대체 · _IM · _processed (인코딩·이상치 행 제거는 1회)</td><td><b>8</b>회</td></tr><tr class="row"><td>⑤ 머신러닝 지표</td><td>Accuracy · Prec. · Recall · F1 · AUC · MAE · MSE · R2</td><td><b>8</b>회</td></tr><tr class="row"><td>⑥ 모델 · 파라미터</td><td>Logistic · KNN · Decision Tree · Random Forest · n_neighbors</td><td><b>8</b>회</td></tr><tr class="row"><td>⑦ 딥러닝</td><td>Epochs · Batch Size · Dropout · Early Stop · Learning Rate</td><td><b>8</b>회</td></tr><tr class="row"><td>⑧ 모델 활용</td><td>변수 영향도 · 시뮬레이션</td><td><b>7</b> · <b>8</b>회</td></tr></tbody></table><p class="lead small">기출 8세트 120문항 중 88문항 · 유형 판단·종속변수·변수 유형·식별자·분포차트 문항은 뺀 수 · 표의 “나온 세트” = 8세트 중 한 번이라도 물은 세트 수</p>
+<footer class="foot">출처: 공식 샘플 3종 해설지 + 모의고사 1~5회 문제 · 문항 지도(핵심 이론 슬라이드 3장)와 같은 분류</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">① 기초정보분석 표 · 데이터 분석 › 기초정보분석</p><div class="badges"><span class="bookb">교재 4강 p.71–72</span></div>
+<h2 class="t">표 세 개만 보면 된다</h2>
+<div class="tshot" style="height:396px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>AIDU ez · 공식 해설지 화면</span></div><div class="frame"><div class="cam" data-w="1260" data-h="522"><img src="img/cig.png" alt="AIDU ez · 공식 해설지 화면" width="1260" height="522"><svg viewBox="0 0 1260 522" preserveAspectRatio="none" style="stroke-width:5.3"><g class="mk" data-row="0"><rect x="15" y="15" width="595" height="483" rx="9" style="stroke-dasharray:2156;stroke-dashoffset:2156"/><g class="bd"><circle cx="15" cy="15" r="20.5"/><text x="15" y="22" font-size="23">1</text></g></g><g class="mk" data-row="1"><rect x="630" y="15" width="263" height="483" rx="9" style="stroke-dasharray:1492;stroke-dashoffset:1492"/><g class="bd"><circle cx="630" cy="15" r="20.5"/><text x="630" y="22" font-size="23">2</text></g></g><g class="mk" data-row="2"><rect x="915" y="15" width="337" height="377" rx="9" style="stroke-dasharray:1428;stroke-dashoffset:1428"/><g class="bd"><circle cx="915" cy="15" r="20.5"/><text x="915" y="22" font-size="23">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">기술통계</span><span class="ko">요약 표</span><span class="chips"><span class="kind und">이해</span></span></p><p class="tmean">한 변수를 숫자로 요약한 표 · 왼쪽 두 열</p><p class="tq"><span class="src">분류#2 문제3</span>“다음의 수치형 변수 중 표준편차(sd)가 가장 큰 변수를 고르세요.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">분위수</span><span class="ko">quantile 표</span><span class="chips"><span class="kind und">이해</span></span></p><p class="tmean">작은 값부터 줄 세워 5·25·50·75·95% 지점을 찍은 표 (수치형만)</p><p class="tq"><span class="src">분류#1 문제4</span>“'총 콘텐츠 구매건수(total_buy_ol)'의 기술통계량을 확인하고, 가장 큰 값을 지니는 통계량을 고르시오.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">최빈값 (상위 5개)</span><span class="ko">값 · 빈도 · 비율</span><span class="chips"><span class="freqb">8세트 중 <b>6</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">가장 자주 나온 값 다섯 개 · 수치형과 범주형 모두에 있다</p><p class="tq"><span class="src">공식 회귀 문항2</span>“특정 범주에 90%이상의 데이터가 몰려 있는 변수를 고르시오.”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>수치형 = 표 3개 + 히스토그램 · 범주형 = 표 2개 + 바차트 (범주형에는 mean · sd가 없다)</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제7 화면(cigsperday, 40,000건) · 교재 4강 p.71 수치형 기술통계 · p.72 범주형 기술통계</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">① 기초정보분석 표 · 데이터 분석 › 기초정보분석</p><div class="badges"><span class="bookb">교재 4강 p.71–72</span></div>
+<h2 class="t">행 수와 고유값은 표의 첫 세 줄</h2>
+<div class="tshot" style="height:396px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>AIDU ez · 공식 해설지 화면</span></div><div class="frame"><div class="cam" data-w="1260" data-h="522"><img src="img/cig.png" alt="AIDU ez · 공식 해설지 화면" width="1260" height="522"><svg viewBox="0 0 1260 522" preserveAspectRatio="none" style="stroke-width:5.3"><g class="mk" data-row="0"><rect x="18" y="105" width="287" height="53" rx="9" style="stroke-dasharray:680;stroke-dashoffset:680"/><g class="bd"><circle cx="18" cy="105" r="20.5"/><text x="18" y="112" font-size="23">1</text></g></g><g class="mk" data-row="1"><rect x="18" y="162" width="287" height="52" rx="9" style="stroke-dasharray:678;stroke-dashoffset:678"/><g class="bd"><circle cx="18" cy="162" r="20.5"/><text x="18" y="169" font-size="23">2</text></g></g><g class="mk" data-row="2"><rect x="18" y="218" width="287" height="52" rx="9" style="stroke-dasharray:678;stroke-dashoffset:678"/><g class="bd"><circle cx="18" cy="218" r="20.5"/><text x="18" y="225" font-size="23">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">size</span><span class="ko">행 수</span><span class="chips"><span class="freqb">8세트 중 <b>3</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">데이터가 몇 줄인가 · 결측이 있어도 전체 줄 수</p><p class="tq"><span class="src">모의고사 2회 문제3</span>“이 데이터에는 며칠 동안의 전력 사용 패턴이 기록되어 있는지 작성하시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">distinct</span><span class="ko">고유값 수</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">서로 다른 값이 몇 종류인가 · 범주 수 · 원핫 열 수와 같다</p><p class="tq"><span class="src">분류#2 문제6</span>“데이터의 각 행을 구분하고 관리하기 위한 값을 담은 칼럼으로, 모델링 시 제외해야 하는 칼럼을 고르세요.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">distinct(%)</span><span class="ko">고유값 비율</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">distinct ÷ size × 100 · 100이면 모든 행이 다른 값 = 식별자</p><p class="tq"><span class="src">화면 · 분류#2 문제6</span>“patient_id → distinct 40,000 · distinct(%) 100.00”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>“며칠 · 몇 명 · 몇 건”은 전부 size (결측이 있는 열의 개수가 아니다)</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제7 화면 · 문제6 해설(환자 식별자) · 모의고사 2·3·5회 문제 · 교재 4강 p.71</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">① 기초정보분석 표 · 데이터 분석 › 기초정보분석</p><div class="badges"><span class="bookb">교재 4강 p.71–72</span></div>
+<h2 class="t">비어 있는 칸과 0인 칸을 센다</h2>
+<div class="tshot" style="height:396px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>AIDU ez · 공식 해설지 화면</span></div><div class="frame"><div class="cam" data-w="1260" data-h="522"><img src="img/cig.png" alt="AIDU ez · 공식 해설지 화면" width="1260" height="522"><svg viewBox="0 0 1260 522" preserveAspectRatio="none" style="stroke-width:5.3"><g class="mk" data-row="0"><rect x="18" y="274" width="287" height="52" rx="9" style="stroke-dasharray:678;stroke-dashoffset:678"/><g class="bd"><circle cx="18" cy="274" r="20.5"/><text x="18" y="281" font-size="23">1</text></g></g><g class="mk" data-row="1"><rect x="18" y="330" width="287" height="52" rx="9" style="stroke-dasharray:678;stroke-dashoffset:678"/><g class="bd"><circle cx="18" cy="330" r="20.5"/><text x="18" y="337" font-size="23">2</text></g></g><g class="mk" data-row="2"><rect x="18" y="386" width="287" height="52" rx="9" style="stroke-dasharray:678;stroke-dashoffset:678"/><g class="bd"><circle cx="18" cy="386" r="20.5"/><text x="18" y="393" font-size="23">3</text></g></g><g class="mk" data-row="2"><rect x="18" y="442" width="287" height="52" rx="9" style="stroke-dasharray:678;stroke-dashoffset:678"/></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">missing</span><span class="ko">결측 개수</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">비어 있는 칸 수 · 데이터 가공 화면에서도 같은 값</p><p class="tq"><span class="src">분류#2 문제7</span>“결측치가 가장 많은 칼럼의 결측치 개수를 기입하세요.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">missing(%)</span><span class="ko">결측 비율</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">missing ÷ size × 100 · 이 변수는 611 ÷ 40,000 = 1.53</p><p class="tq"><span class="src">모의고사 3회 문제3</span>“결측치가 가장 많은 변수를 찾고, 해당 변수에서 결측치가 차지하는 비율을 기록하시오.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">zeros</span><span class="ko">0의 개수</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">값이 정확히 0인 행 수 (zeros(%)는 그 비율) · 이 변수는 82.41%가 0</p><p class="tq none">8세트에 직접 문항 없음</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>개수를 물으면 missing · 비율을 물으면 missing(%) — 묻는 것이 수인지 비율인지 먼저</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제7 화면 · 문제7 해설 (bpmeds 결측 1,422) · 모의고사 3회 문제3</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">① 기초정보분석 표 · 데이터 분석 › 기초정보분석</p><div class="badges"><span class="bookb">교재 4강 p.71–72</span></div>
+<h2 class="t">mean · median · sd는 세트마다 나온다</h2>
+<div class="tshot" style="height:396px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>AIDU ez · 공식 해설지 화면</span></div><div class="frame"><div class="cam" data-w="1260" data-h="522"><img src="img/cig.png" alt="AIDU ez · 공식 해설지 화면" width="1260" height="522"><svg viewBox="0 0 1260 522" preserveAspectRatio="none" style="stroke-width:5.3"><g class="mk" data-row="0"><rect x="335" y="105" width="255" height="53" rx="9" style="stroke-dasharray:616;stroke-dashoffset:616"/><g class="bd"><circle cx="335" cy="105" r="20.5"/><text x="335" y="112" font-size="23">1</text></g></g><g class="mk" data-row="1"><rect x="335" y="162" width="255" height="52" rx="9" style="stroke-dasharray:614;stroke-dashoffset:614"/><g class="bd"><circle cx="335" cy="162" r="20.5"/><text x="335" y="169" font-size="23">2</text></g></g><g class="mk" data-row="1"><rect x="630" y="274" width="263" height="52" rx="9" style="stroke-dasharray:630;stroke-dashoffset:630"/></g><g class="mk" data-row="2"><rect x="335" y="274" width="255" height="52" rx="9" style="stroke-dasharray:614;stroke-dashoffset:614"/><g class="bd"><circle cx="335" cy="274" r="20.5"/><text x="335" y="281" font-size="23">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">mean</span><span class="ko">평균</span><span class="chips"><span class="freqb">8세트 중 <b>3</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">모든 값의 합 ÷ 개수</p><p class="tq"><span class="src">모의고사 1회 문제4</span>“직원의 주당 근무시간(work_hours_per_week)의 평균값을 구하시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">median</span><span class="ko">중앙값 · 중위수</span><span class="chips"><span class="freqb">8세트 중 <b>5</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">크기순으로 세운 한가운데 값 · 분위수 표와 박스 툴팁에도 같은 이름</p><p class="tq"><span class="src">모의고사 1회 문제6</span>“거주 지역(city_type)이 urban인 직원의 웰빙 지수(wellbeing_index)의 중앙값을 구하시오.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">sd</span><span class="ko">표준편차</span><span class="chips"><span class="freqb">8세트 중 <b>4</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">값이 평균에서 흩어진 정도 · 교재는 std로 쓴다</p><p class="tq"><span class="src">모의고사 5회 문제4</span>“이전 거래와의 시간 간격(transaction_interval_min)이 평균을 기준으로 얼마나 퍼져 있는지를 나타내는 값을 작성하시오.”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>“퍼진 정도” “흩어진” = sd · “가운데” = median · 값 이름이 문장 속에 숨어 있다</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제7 화면 · 교재 4강 p.71 수치형 기술통계(std 표기) · 공식 샘플 분류#1·#2, 모의고사 1·2·4·5회 문제</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">① 기초정보분석 표 · 데이터 분석 › 기초정보분석</p><div class="badges"><span class="bookb">교재 4강 p.71–72</span></div>
+<h2 class="t">maximum은 6세트, 나머지는 눈으로만</h2>
+<div class="tshot" style="height:396px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>AIDU ez · 공식 해설지 화면</span></div><div class="frame"><div class="cam" data-w="1260" data-h="522"><img src="img/cig.png" alt="AIDU ez · 공식 해설지 화면" width="1260" height="522"><svg viewBox="0 0 1260 522" preserveAspectRatio="none" style="stroke-width:5.3"><g class="mk" data-row="0"><rect x="335" y="218" width="255" height="52" rx="9" style="stroke-dasharray:614;stroke-dashoffset:614"/><g class="bd"><circle cx="335" cy="218" r="20.5"/><text x="335" y="225" font-size="23">1</text></g></g><g class="mk" data-row="1"><rect x="335" y="330" width="255" height="52" rx="9" style="stroke-dasharray:614;stroke-dashoffset:614"/><g class="bd"><circle cx="335" cy="330" r="20.5"/><text x="335" y="337" font-size="23">2</text></g></g><g class="mk" data-row="2"><rect x="335" y="386" width="255" height="52" rx="9" style="stroke-dasharray:614;stroke-dashoffset:614"/><g class="bd"><circle cx="335" cy="386" r="20.5"/><text x="335" y="393" font-size="23">3</text></g></g><g class="mk" data-row="2"><rect x="335" y="442" width="255" height="52" rx="9" style="stroke-dasharray:614;stroke-dashoffset:614"/></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">sum</span><span class="ko">합계</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">모든 값을 더한 값 (mean × size)</p><p class="tq none">8세트에 직접 문항 없음</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">skewness</span><span class="ko">왜도</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">좌우 비대칭 정도 · 0이면 대칭 · 양수면 오른쪽으로 긴 꼬리 (여기선 2.65)</p><p class="tq none">8세트에 직접 문항 없음</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">minimum · maximum</span><span class="ko">최솟값 · 최댓값</span><span class="chips"><span class="freqb">8세트 중 <b>6</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">가장 작은 값 · 가장 큰 값 · 분위수 표의 min · max와 같은 값</p><p class="tq"><span class="src">모의고사 2회 문제4</span>“건물의 전력 사용량이 가장 많았던 날의 전력 사용량(kWh)을 작성하시오.”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>“가장 많았던 · 가장 높은 · 가장 큰” = maximum · 조건이 붙으면(‘정상 거래 중’) 박스차트의 max</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제7 화면 · pandas DataFrame.skew 문서(unbiased skew) · 모의고사 2·5회 문제</footer>
+</section>
+<section class="slide term" data-builds="5">
+<p class="eyebrow">① 기초정보분석 표 · 데이터 분석 › 기초정보분석</p><div class="badges"><span class="bookb">교재 4강 p.71–72</span></div>
+<h2 class="t">q1 · q3는 출제, 5th · 95th는 눈으로만</h2>
+<div class="tshot" style="height:396px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>AIDU ez · 공식 해설지 화면</span></div><div class="frame"><div class="cam" data-w="1260" data-h="522"><img src="img/cig.png" alt="AIDU ez · 공식 해설지 화면" width="1260" height="522"><svg viewBox="0 0 1260 522" preserveAspectRatio="none" style="stroke-width:5.3"><g class="mk" data-row="2"><rect x="630" y="162" width="263" height="52" rx="9" style="stroke-dasharray:630;stroke-dashoffset:630"/><g class="bd"><circle cx="630" cy="162" r="20.5"/><text x="630" y="169" font-size="23">3</text></g></g><g class="mk" data-row="0"><rect x="630" y="218" width="263" height="52" rx="9" style="stroke-dasharray:630;stroke-dashoffset:630"/><g class="bd"><circle cx="630" cy="218" r="20.5"/><text x="630" y="225" font-size="23">1</text></g></g><g class="mk" data-row="1"><rect x="630" y="330" width="263" height="52" rx="9" style="stroke-dasharray:630;stroke-dashoffset:630"/><g class="bd"><circle cx="630" cy="330" r="20.5"/><text x="630" y="337" font-size="23">2</text></g></g><g class="mk" data-row="3"><rect x="630" y="386" width="263" height="52" rx="9" style="stroke-dasharray:630;stroke-dashoffset:630"/><g class="bd"><circle cx="630" cy="386" r="20.5"/><text x="630" y="393" font-size="23">4</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">q1</span><span class="ko">제1사분위수</span><span class="chips"><span class="freqb">8세트 중 <b>3</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">작은 쪽에서 25% 지점</p><p class="tq"><span class="src">공식 회귀 문항7</span>“제1사분위수(Q1)가 가장 낮은 '고객등급(customer_class)'을 고르시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">q3</span><span class="ko">제3사분위수</span><span class="chips"><span class="freqb">8세트 중 <b>6</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">작은 쪽에서 75% 지점 · 값의 75%가 이 값 이하</p><p class="tq"><span class="src">모의고사 1회 문제9</span>“…"balanced" 식습관의 제3사분위수(Q3)를 작성하시오.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">5th_per</span><span class="ko">5번째 백분위수</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">작은 쪽에서 5% 지점</p><p class="tq none">8세트에 직접 문항 없음</p></div></li><li class="trow"><b class="n">4</b><div class="tb"><p class="ten"><span class="en">95th_per</span><span class="ko">95번째 백분위수</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">작은 쪽에서 95% 지점 · 큰 쪽 꼬리 확인용 (여기선 17.00)</p><p class="tq none">8세트에 직접 문항 없음</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>q1 · q3는 박스차트 문제로 이어진다 — IQR = q3 − q1 (다음 묶음에서)</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제7 화면 · pandas DataFrame.describe 문서(percentiles) · 공식 회귀 문항7 · 모의고사 1·2·3회</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">① 기초정보분석 표 · 데이터 분석 › 기초정보분석</p><div class="badges"><span class="bookb">교재 4강 p.71–72</span></div>
+<h2 class="t">범주형은 최빈값 표가 답이다</h2>
+<div class="tshot" style="height:582px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>AIDU ez · 공식 해설지 화면</span></div><div class="frame"><div class="cam" data-w="920" data-h="580"><img src="img/cust.png" alt="AIDU ez · 공식 해설지 화면" width="920" height="580"><svg viewBox="0 0 920 580" preserveAspectRatio="none" style="stroke-width:3.9"><g class="mk" data-row="0"><rect x="432" y="205" width="68" height="143" rx="6" style="stroke-dasharray:422;stroke-dashoffset:422"/><g class="bd"><circle cx="432" cy="205" r="15.0"/><text x="432" y="210" font-size="16">1</text></g></g><g class="mk" data-row="1"><rect x="500" y="205" width="136" height="143" rx="6" style="stroke-dasharray:558;stroke-dashoffset:558"/><g class="bd"><circle cx="500" cy="205" r="15.0"/><text x="500" y="210" font-size="16">2</text></g></g><g class="mk" data-row="2"><rect x="640" y="205" width="165" height="143" rx="6" style="stroke-dasharray:616;stroke-dashoffset:616"/><g class="bd"><circle cx="640" cy="205" r="15.0"/><text x="640" y="210" font-size="16">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">값</span><span class="ko">최빈값</span><span class="chips"><span class="freqb">8세트 중 <b>5</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">가장 자주 나온 값 · 맨 위가 1등 (A)</p><p class="tq"><span class="src">모의고사 5회 문제3</span>“어떤 결제 수단(payment_method)이 가장 많이 사용되었는지 작성하시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">빈도</span><span class="ko">개수</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">그 값이 나온 횟수 · “~인 고객의 수”는 이 칸 (5,839)</p><p class="tq"><span class="src">공식 회귀 문항4</span>“'고객등급(customer_class)'이 'VVIP'인 고객의 수를 작성하시오.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">비율</span><span class="ko">비율 (%)</span><span class="chips"><span class="freqb">8세트 중 <b>6</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">빈도 ÷ size × 100 · “몰려 있다 · 최빈값 비율”은 이 칸 (64.88%)</p><p class="tq"><span class="src">공식 회귀 문항2</span>“특정 범주에 90%이상의 데이터가 몰려 있는 변수를 고르시오.”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>수를 물으면 빈도 · 비율을 물으면 비율 — 719명과 7.99%는 같은 줄의 다른 칸</div>
+<footer class="foot">출처: 공식 샘플 회귀 해설지 문항2 화면(customer_level, 9,000건) · 문항4 해설(VVIP 719) · 교재 4강 p.72 범주형 기술통계</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">① 기초정보분석 표 · 문장 번역</p><div class="badges"><span class="kind und">이해</span><span class="bookb">교재 4강 p.71–72</span></div>
+<h2 class="t">문장 속에 숨은 항목 이름을 찾는다</h2>
+<table class="big-table pat tt"><thead><tr><th>기출 문장</th><th>출처</th><th>읽을 항목</th></tr></thead><tbody><tr class="row"><td>“…평균을 기준으로 얼마나 퍼져 있는지를 나타내는 값을 작성하시오.”</td><td class="src">모의고사 5회 4</td><td class="k">sd</td></tr><tr class="row"><td>“…전력 사용량이 가장 많았던 날의 전력 사용량(kWh)을 작성하시오.”</td><td class="src">모의고사 2회 4</td><td class="k">maximum</td></tr><tr class="row"><td>“이 데이터에는 총 몇 명의 대상자가 기록되어 있는지 작성하시오.”</td><td class="src">모의고사 3회 4</td><td class="k">size</td></tr><tr class="row"><td>“…결측치가 차지하는 비율을 기록하시오.”</td><td class="src">모의고사 3회 3</td><td class="k">missing(%)</td></tr><tr class="row"><td>“특정 범주에 90%이상의 데이터가 몰려 있는 변수를 고르시오.”</td><td class="src">공식 회귀 2</td><td class="k">최빈값 비율</td></tr><tr class="row"><td>“…'VVIP'인 고객의 수를 작성하시오.”</td><td class="src">공식 회귀 4</td><td class="k">최빈값 빈도</td></tr></tbody></table>
+<footer class="foot">출처: 공식 샘플 회귀 · 모의고사 2·3·5회 문제 원문</footer>
+</section>
+<section class="slide term" data-builds="5">
+<p class="eyebrow">② 박스차트 툴팁 · 데이터 분석 › 시각화 분석 › 박스차트</p><div class="badges"><span class="bookb">교재 4강 p.75</span></div>
+<h2 class="t">박스 툴팁 ① 위쪽 네 개</h2>
+<div class="tshot" style="height:530px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>시각화 분석 · 박스차트(흡연 상태별 공복혈당)</span></div><div class="frame"><div class="cam" data-w="1253" data-h="714"><img src="img/box.png" alt="시각화 분석 · 박스차트(흡연 상태별 공복혈당)" width="1253" height="714"><svg viewBox="0 0 1253 714" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="936" y="194" width="104" height="19" rx="9" style="stroke-dasharray:246;stroke-dashoffset:246"/><g class="bd"><circle cx="936" cy="194" r="20.4"/><text x="936" y="201" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="936" y="305" width="136" height="19" rx="9" style="stroke-dasharray:310;stroke-dashoffset:310"/><g class="bd"><circle cx="936" cy="305" r="20.4"/><text x="936" y="312" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="936" y="443" width="94" height="18" rx="9" style="stroke-dasharray:224;stroke-dashoffset:224"/><g class="bd"><circle cx="936" cy="443" r="20.4"/><text x="936" y="450" font-size="22">3</text></g></g><g class="mk" data-row="3"><rect x="936" y="497" width="110" height="18" rx="9" style="stroke-dasharray:256;stroke-dashoffset:256"/><g class="bd"><circle cx="936" cy="497" r="20.4"/><text x="936" y="504" font-size="22">4</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">max</span><span class="ko">최댓값</span><span class="chips"><span class="freqb">8세트 중 <b>6</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">맨 위 이상치 점까지 포함한 가장 큰 값 (200)</p><p class="tq"><span class="src">공식 회귀 문항6</span>“…'상품A'인 고객의 이상치 중 가장 큰 값을 작성하시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">upper fence</span><span class="ko">상한선</span><span class="chips"><span class="freqb">8세트 중 <b>3</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">이상치가 아닌 값의 위쪽 끝 = 수염 끝 (163)</p><p class="tq"><span class="src">공식 분류#1 문제7</span>“…이상치가 아닌 값의 상한선을 고르세요”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">q3</span><span class="ko">제3사분위수</span><span class="chips"><span class="freqb">8세트 중 <b>6</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">상자 윗변 (117)</p><p class="tq"><span class="src">모의고사 1회 문제9</span>“…"balanced" 식습관의 제3사분위수(Q3)를 작성하시오.”</p></div></li><li class="trow"><b class="n">4</b><div class="tb"><p class="ten"><span class="en">median</span><span class="ko">중앙값</span><span class="chips"><span class="freqb">8세트 중 <b>5</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">상자 안의 가운데 선 (99)</p><p class="tq"><span class="src">모의고사 1회 문제6</span>“…웰빙 지수(wellbeing_index)의 중앙값을 구하시오.”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>“이상치가 아닌 값의 상한선” = “IQR 기준 이상치 기준값” = 같은 upper fence</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제5 화면 · 공식 분류#1 문제6·7 해설(max·upper fence·q3) · 교재 4강 p.75 박스 플롯</footer>
+</section>
+<section class="slide term" data-builds="5">
+<p class="eyebrow">② 박스차트 툴팁 · 데이터 분석 › 시각화 분석 › 박스차트</p><div class="badges"><span class="bookb">교재 4강 p.75</span></div>
+<h2 class="t">박스 툴팁 ② 아래쪽과 IQR</h2>
+<div class="tshot" style="height:530px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>시각화 분석 · 박스차트(흡연 상태별 공복혈당)</span></div><div class="frame"><div class="cam" data-w="1253" data-h="714"><img src="img/box.png" alt="시각화 분석 · 박스차트(흡연 상태별 공복혈당)" width="1253" height="714"><svg viewBox="0 0 1253 714" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="936" y="535" width="88" height="18" rx="9" style="stroke-dasharray:212;stroke-dashoffset:212"/><g class="bd"><circle cx="936" cy="535" r="20.4"/><text x="936" y="542" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="936" y="620" width="128" height="16" rx="9" style="stroke-dasharray:288;stroke-dashoffset:288"/><g class="bd"><circle cx="936" cy="620" r="20.4"/><text x="936" y="627" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="936" y="637" width="96" height="17" rx="9" style="stroke-dasharray:226;stroke-dashoffset:226"/><g class="bd"><circle cx="936" cy="637" r="20.4"/><text x="936" y="644" font-size="22">3</text></g></g><g class="mk" data-row="3"><rect x="810" y="450" width="128" height="96" rx="9" style="stroke-dasharray:448;stroke-dashoffset:448"/><g class="bd"><circle cx="810" cy="450" r="20.4"/><text x="810" y="457" font-size="22">4</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">q1</span><span class="ko">제1사분위수</span><span class="chips"><span class="freqb">8세트 중 <b>3</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">상자 아랫변 (86)</p><p class="tq"><span class="src">공식 회귀 문항7</span>“…제1사분위수(Q1)가 가장 낮은 '고객등급(customer_class)'을 고르시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">lower fence</span><span class="ko">하한선</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">이상치가 아닌 값의 아래쪽 끝 (55)</p><p class="tq none">8세트에 직접 문항 없음</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">min</span><span class="ko">최솟값</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">가장 작은 값 (55) · 아래쪽 이상치가 없으면 lower fence와 같다</p><p class="tq none">8세트에 직접 문항 없음</p></div></li><li class="trow"><b class="n">4</b><div class="tb"><p class="ten"><span class="en">IQR</span><span class="ko">사분위 범위</span><span class="chips"><span class="freqb">8세트 중 <b>5</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">q3 − q1 = 상자 높이 (117 − 86 = 31) · 화면에는 값이 없어 직접 뺀다</p><p class="tq"><span class="src">분류#2 문제5</span>“…사분위 범위(IQR)가 가장 큰 '흡연 상태(smoking)'를 고르세요.”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>IQR = q3 − q1 (Q3 − Q2가 아니다) · 상자 높이를 비교하면 IQR이 가장 큰 범주가 보인다</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제5 화면 · 분류#2 문제5 해설(상자의 높이 Q3−Q1) · 공식 회귀 문항5 해설 · 모의고사 3회 문제6</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">② 박스차트 툴팁 · 문장 번역</p><div class="badges"><span class="kind und">이해</span><span class="bookb">교재 4강 p.75</span></div>
+<h2 class="t">문장에서 툴팁 항목으로</h2>
+<table class="big-table pat tt"><thead><tr><th>기출 문장</th><th>출처</th><th>읽을 항목</th></tr></thead><tbody><tr class="row"><td>“‘드라마 구매금액(drama_amount)’이 00보다 큰 수치이면 IQR기준 이상치라고 판단한다.”</td><td class="src">공식 분류#1 6</td><td class="k">upper fence</td></tr><tr class="row"><td>“…이상치가 아닌 값의 상한선을 고르세요”</td><td class="src">공식 분류#1 7</td><td class="k">upper fence</td></tr><tr class="row"><td>“…'상품A'인 고객의 이상치 중 가장 큰 값을 작성하시오.”</td><td class="src">공식 회귀 6</td><td class="k">max</td></tr><tr class="row"><td>“제1사분위수(Q1)가 가장 낮은 '고객등급(customer_class)'을 고르시오.”</td><td class="src">공식 회귀 7</td><td class="k">q1</td></tr><tr class="row"><td>“…'VVIP'인 고객의 IQR을 작성하세요.”</td><td class="src">공식 회귀 5</td><td class="k">q3 − q1</td></tr><tr class="row"><td>“…웰빙 지수(wellbeing_index)의 중앙값을 구하시오.”</td><td class="src">모의고사 1회 6</td><td class="k">median</td></tr></tbody></table>
+<footer class="foot">출처: 공식 샘플 분류#1·회귀 해설지 · 모의고사 1회 문제 원문</footer>
+</section>
+<section class="slide ex" data-builds="3">
+<p class="eyebrow">② 박스차트 툴팁 · 기출 풀이</p><div class="badges"><span class="freqb">8세트 중 <b>5</b>회</span><span class="kind und">이해</span><span class="bookb">교재 4강 p.75</span></div>
+<h2 class="t">IQR은 q3에서 q1을 뺀 상자 높이</h2>
+<p class="q"><span class="qk">문제</span><span class="src">분류#2 문제5</span>“데이터의 분포를 이해하기 위해 사분위 범위(IQR)를 살펴보려 합니다. 각 '흡연 상태(smoking)'별 '공복혈당(glucose)'을 시각화하고, <u>사분위 범위(IQR)가 가장 큰</u> '흡연 상태(smoking)'를 고르세요.”</p>
+<div class="shot"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>시각화 분석 · 박스차트(흡연 상태별 공복혈당)</span></div><div class="frame"><div class="cam" data-w="1253" data-h="714"><img src="img/box.png" alt="시각화 분석 · 박스차트(흡연 상태별 공복혈당)" width="1253" height="714"><svg viewBox="0 0 1253 714" preserveAspectRatio="none" style="stroke-width:4.0"><g class="mk" data-ph="2" data-i="0" data-box="936,443,1030,461"><rect x="936" y="443" width="94" height="18" rx="6" style="stroke-dasharray:224;stroke-dashoffset:224"/><g class="bd"><circle cx="936" cy="443" r="15.0"/><text x="936" y="448" font-size="16">1</text></g></g><g class="mk" data-ph="2" data-i="1" data-box="936,535,1024,553"><rect x="936" y="535" width="88" height="18" rx="6" style="stroke-dasharray:212;stroke-dashoffset:212"/><g class="bd"><circle cx="936" cy="535" r="15.0"/><text x="936" y="540" font-size="16">2</text></g></g><g class="mk" data-ph="2" data-i="2" data-box="810,450,938,546"><rect x="810" y="450" width="128" height="96" rx="6" style="stroke-dasharray:448;stroke-dashoffset:448"/><g class="bd"><circle cx="810" cy="450" r="15.0"/><text x="810" y="455" font-size="16">3</text></g></g></svg></div></div></div></div>
+<aside class="panel">
+<div class="solve"><p class="lab">풀이</p><ol><li data-ph="2"><b class="n">1</b><span>상자 윗변에서 <b>q3 = 117</b>을 읽는다</span></li><li data-ph="2"><b class="n">2</b><span>상자 아랫변에서 <b>q1 = 86</b>을 읽는다</span></li><li data-ph="2"><b class="n">3</b><span><b>IQR = 117 − 86 = 31</b> · 상자가 가장 높은 쪽을 고른다</span></li></ol>
+<div class="ans b3"><p class="lab">정답</p><p class="av">현재흡연</p><p class="as">IQR 31 · 상자 높이가 가장 크다 (해설지)</p></div></div>
+<div class="tip b3d"><b>!</b><span>upper fence는 계산값이 아니라 화면 값 — 117 + 1.5×31 = 163.5, 화면은 163 (경계 안 실제 최댓값)</span></div>
+</aside>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제5 · 교재 4강 p.75 · 모의고사 1회 문제11 풀이(upper fence는 수염 끝)</footer>
+</section>
+<section class="slide term" data-builds="5">
+<p class="eyebrow">③ 히트맵 · 데이터 분석 › 시각화 분석 › 히트맵</p><div class="badges"><span class="bookb">교재 4강 p.74</span></div>
+<h2 class="t">히트맵의 숫자는 상관계수다</h2>
+<div class="tshot" style="height:537px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>시각화 분석 · 히트맵(분류#2 건강검진)</span></div><div class="frame"><div class="cam" data-w="1253" data-h="724"><img src="img/heat.png" alt="시각화 분석 · 히트맵(분류#2 건강검진)" width="1253" height="724"><svg viewBox="0 0 1253 724" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="768" y="240" width="84" height="58" rx="9" style="stroke-dasharray:284;stroke-dashoffset:284"/><g class="bd"><circle cx="768" cy="240" r="20.4"/><text x="768" y="247" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="855" y="240" width="85" height="57" rx="9" style="stroke-dasharray:284;stroke-dashoffset:284"/><g class="bd"><circle cx="855" cy="240" r="20.4"/><text x="855" y="247" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="1021" y="240" width="85" height="58" rx="9" style="stroke-dasharray:286;stroke-dashoffset:286"/><g class="bd"><circle cx="1021" cy="240" r="20.4"/><text x="1021" y="247" font-size="22">3</text></g></g><g class="mk" data-row="3"><rect x="1208" y="182" width="36" height="480" rx="9" style="stroke-dasharray:1032;stroke-dashoffset:1032"/><g class="bd"><circle cx="1208" cy="182" r="20.4"/><text x="1208" y="189" font-size="22">4</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">상관계수</span><span class="ko">correlation (피어슨)</span><span class="chips"><span class="freqb">8세트 중 <b>5</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">두 변수가 함께 움직이는 정도 · −1 ~ 1 사이 · 칸의 숫자 (0.801)</p><p class="tq"><span class="src">분류#2 문제4</span>“…가장 강한 상관관계에 있는 칼럼을 확인하고, 해당 칼럼과의 상관계수를 작성하세요.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">z</span><span class="ko">툴팁의 상관계수</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">칸에 마우스 → x · y · z 세 줄 · z가 값 (0.801074 → 0.801)</p><p class="tq none">정답은 소수점 셋째 자리까지 — 0.801 (공식 샘플 분류#2 문제4 정답)</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">1</span><span class="ko">대각선</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">자기 자신과의 상관은 항상 1 → 정답 후보에서 뺀다</p><p class="tq none">8세트에 직접 문항 없음</p></div></li><li class="trow"><b class="n">4</b><div class="tb"><p class="ten"><span class="en">색</span><span class="ko">색의 진하기</span><span class="chips"><span class="freqb">8세트 중 <b>5</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">진한 붉은색 = 양 · 파란색 = 음 · 진할수록 강하다</p><p class="tq"><span class="src">분류#1 문제5 해설</span>“붉은색은 양의 상관관계, 파란색은 음의 상관관계를 의미하며, 색의 진하기가 진할수록 상관관계가 크고, 연할수록 상관관계가 작습니다.”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>범주형 변수는 히트맵에 없다 (보기에 섞여 있으면 먼저 지운다)</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제4 화면 · pandas DataFrame.corr 문서(pearson: standard correlation coefficient) · 교재 4강 p.74</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">③ 히트맵 · 문장 번역</p><div class="badges"><span class="freqb">8세트 중 <b>5</b>회</span><span class="kind und">이해</span><span class="bookb">교재 4강 p.74</span></div>
+<h2 class="t">양의 · 음의 · 가장 강한은 서로 다르다</h2>
+<table class="big-table pat tt"><thead><tr><th>문제 표현 (기출)</th><th>출처</th><th>어떻게 읽나</th></tr></thead><tbody><tr class="row"><td>“'호러 구매금액(horror_amount)'과 가장 큰 양의 상관관계를 갖는 변수를 구하시오.”</td><td class="src">공식 분류#1 5</td><td>+ 인 값 중 <b>가장 큰</b> 것</td></tr><tr class="row"><td>“다음 중 평균 기온(avg_temp)과 가장 큰 음의 상관관계를 가지는 변수를 고르시오.”</td><td class="src">모의고사 2회 5</td><td>− 인 값 중 <b>절댓값이 가장 큰</b> 것</td></tr><tr class="row"><td>“…'수축기혈압(sysbp)'과 가장 강한 상관관계에 있는 칼럼을 확인하고…”</td><td class="src">공식 분류#2 4</td><td>부호 무시 <b>절댓값 최대</b> (대각선 1 제외)</td></tr><tr class="row"><td>“다음 중 스트레스 수준(stress_level)과 가장 큰 양의 상관관계를 갖는 변수를 고르시오.”</td><td class="src">모의고사 1회 5</td><td>함정: −0.248은 절댓값이 크지만 음수 → 양수 0.011이 정답</td></tr></tbody></table><p class="lead small">보기 변수의 행(또는 열) 한 줄만 따라 읽는다 · 같은 문장이 모의고사 1·2·4회에서 변수만 바뀌어 반복</p>
+<footer class="foot">출처: 공식 샘플 분류#1·#2 해설지 · 모의고사 1·2회 문제와 풀이 원문</footer>
+</section>
+<section class="slide term" data-builds="5">
+<p class="eyebrow">④ 전처리 · 데이터 분석 › 데이터 가공</p><div class="badges"><span class="bookb">교재 5강 p.77~</span></div>
+<h2 class="t">가공 화면은 네 칸으로 나뉜다</h2>
+<div class="tshot" style="height:476px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>데이터 가공 화면(분류#2)</span></div><div class="frame"><div class="cam" data-w="1253" data-h="635"><img src="img/proc.png" alt="데이터 가공 화면(분류#2)" width="1253" height="635"><svg viewBox="0 0 1253 635" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="284" y="138" width="152" height="110" rx="9" style="stroke-dasharray:524;stroke-dashoffset:524"/><g class="bd"><circle cx="284" cy="138" r="20.4"/><text x="284" y="145" font-size="22">1</text></g></g><g class="mk" data-row="3"><rect x="284" y="258" width="152" height="104" rx="9" style="stroke-dasharray:512;stroke-dashoffset:512"/><g class="bd"><circle cx="284" cy="258" r="20.4"/><text x="284" y="265" font-size="22">4</text></g></g><g class="mk" data-row="1"><rect x="284" y="372" width="152" height="173" rx="9" style="stroke-dasharray:650;stroke-dashoffset:650"/><g class="bd"><circle cx="284" cy="372" r="20.4"/><text x="284" y="379" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="284" y="558" width="152" height="67" rx="9" style="stroke-dasharray:438;stroke-dashoffset:438"/><g class="bd"><circle cx="284" cy="558" r="20.4"/><text x="284" y="565" font-size="22">3</text></g></g><g class="mk" data-row="4"><rect x="68" y="546" width="209" height="20" rx="9" style="stroke-dasharray:458;stroke-dashoffset:458"/></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">결측값 대체</span><span class="ko">basic_imputer</span><span class="chips"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">strategy를 고르고 <b>보기</b> → <b>적용</b> · 새 열이 생긴다</p><p class="tq"><span class="src">분류#2 문제8</span>“모든 범주형 변수 중 결측치가 있는 값은 각각 최빈값으로, 모든 수치형 변수 중 결측치가 있는 값은 각각 중앙값(median)으로 대체하세요.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">데이터 변환</span><span class="ko">ordinal_encoder · onehot_encoder</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">범주형 변수를 숫자 열로 바꾼다</p><p class="tq"><span class="src">분류#2 문제10</span>“다음과 같은 설정으로 각 범주형 변수에 알맞은 데이터 변환을 적용하세요.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">데이터 필터링</span><span class="ko">missing_filter · iqr_filter</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">조건에 맞지 않는 <b>행</b>을 지운다</p><p class="tq"><span class="src">분류#2 문제9</span>“'HDL 콜레스테롤(hdl)'의 IQR 1.5배 기준 이상치에 해당하는 행을 제거하고”</p></div></li><li class="trow"><b class="n">4</b><div class="tb"><p class="ten"><span class="en">Scale 조정</span><span class="ko">Min-Max Scaler …</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">값의 범위를 맞춘다 · 시험은 쓰지 말라고 먼저 말해 준다</p><p class="tq"><span class="src">분류#1 문제11</span>“문항 10번의 데이터 가공을 통해 신규로 저장된 데이터 사용, 별도의 스케일링 처리 불필요”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>모든 가공이 끝나면 <b>가공데이터 저장</b>을 눌러야 이후 문항이 그 데이터를 쓴다</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제8 화면 · 문제8·9·10 문제와 해설 · 교재 5강 p.77~ 데이터 전처리</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">④ 전처리 · 결측 대체</p><div class="badges"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind und">이해</span><span class="bookb">교재 5강 p.77~</span></div>
+<h2 class="t">결측 대체 방법은 네 가지뿐</h2>
+<table class="big-table pat tt"><thead><tr><th>strategy (화면)</th><th>한글</th><th>쓰는 변수</th><th>기출</th><th>세트</th></tr></thead><tbody><tr class="row"><td class="k">mean</td><td>평균값</td><td>수치형만</td><td>“…수치형 변수는 평균값, 범주형 변수는 최빈값으로 결측치를 대체하시오.”</td><td><b>4</b>회</td></tr><tr class="row"><td class="k">median</td><td>중앙값</td><td>수치형만</td><td>“…결측치가 있는 값은 각각 중앙값(median)으로 대체하세요.”</td><td><b>3</b>회</td></tr><tr class="row"><td class="k">most_frequent</td><td>최빈값</td><td>범주형 (수치형도 가능)</td><td>“…수치형 변수는 최빈값, 범주형 변수(device_type)는 'PC'로…”</td><td><b>7</b>회</td></tr><tr class="row"><td class="k">constant</td><td>상수값</td><td>범주형 (지정한 값)</td><td>“…범주형 변수는 'Auto'로 결측치를 대체하시오.”</td><td><b>2</b>회</td></tr></tbody></table><p class="lead small">대문자·철자까지 문제와 똑같이 입력 · 세트마다 수치형이 평균인지 중앙값인지 다르다 — 매번 지시를 확인</p>
+<footer class="foot">출처: 공식 샘플 3종·모의고사 1~5회 결측 대체 문항 · scikit-learn SimpleImputer 문서(strategy: mean·median·most_frequent·constant)</footer>
+</section>
+<section class="slide term" data-builds="5">
+<p class="eyebrow">④ 전처리 · 데이터 분석 › 데이터 가공</p><div class="badges"><span class="bookb">교재 5강 p.77~</span></div>
+<h2 class="t">새 열 이름이 처리 이력이다</h2>
+<div class="tshot" style="height:520px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>데이터 가공 화면(분류#2) · 저장 직후 열 목록</span></div><div class="frame"><div class="cam" data-w="1253" data-h="699"><img src="img/names.png" alt="데이터 가공 화면(분류#2) · 저장 직후 열 목록" width="1253" height="699"><svg viewBox="0 0 1253 699" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="68" y="331" width="208" height="85" rx="9" style="stroke-dasharray:586;stroke-dashoffset:586"/><g class="bd"><circle cx="68" cy="331" r="20.4"/><text x="68" y="338" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="68" y="417" width="208" height="63" rx="9" style="stroke-dasharray:542;stroke-dashoffset:542"/><g class="bd"><circle cx="68" cy="417" r="20.4"/><text x="68" y="424" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="68" y="480" width="208" height="65" rx="9" style="stroke-dasharray:546;stroke-dashoffset:546"/><g class="bd"><circle cx="68" cy="480" r="20.4"/><text x="68" y="487" font-size="22">3</text></g></g><g class="mk" data-row="3"><rect x="68" y="563" width="209" height="23" rx="9" style="stroke-dasharray:464;stroke-dashoffset:464"/><g class="bd"><circle cx="68" cy="563" r="20.4"/><text x="68" y="570" font-size="22">4</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">_IM</span><span class="ko">impute (결측 대체)</span><span class="chips"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">결측을 채운 새 열 · 원본은 그대로 남는다</p><p class="tq"><span class="src">분류#2 문제8</span>“데이터 가공 후, 변환된 '공복혈당(glucose_IM)'의 평균값(mean)을 작성하세요.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">_OE</span><span class="ko">Ordinal Encoder</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">범주를 순서 숫자(0, 1, 2…)로 바꾼 새 열</p><p class="tq"><span class="src">분류#2 문제15</span>“bpmeds_IM_OE: 0, cigsperday_IM: 0, diabetes_OE: 0, diabp_IM: 74, gender_OE: 0”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">smoking_IM_비흡연</span><span class="ko">원본_범주</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">원핫으로 생긴 열 · 해당 범주면 1, 아니면 0</p><p class="tq"><span class="src">분류#2 문제15</span>“smoking_IM_비흡연: 1”</p></div></li><li class="trow"><b class="n">4</b><div class="tb"><p class="ten"><span class="en">_processed</span><span class="ko">가공 데이터 저장</span><span class="chips"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">저장하면 데이터 이름 뒤에 붙는다 · 이후 문항의 작업 데이터</p><p class="tq"><span class="src">분류#2 문제11</span>“문항 10번의 데이터 가공을 통해 신규로 저장된 데이터 사용”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>입력 칸·제외 칼럼은 <b>가장 마지막 이름</b> (smoking → smoking_IM → smoking_IM_비흡연)</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제10 화면 · 문제11·15 원문 · 공식 회귀 문항13 해설(amount_processed) · 접미사 의미는 AIDU 화면 표기 기준(공식 문서 미확인)</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">④ 전처리 · 인코딩</p><div class="badges"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span><span class="newb">11월 신유형</span><span class="bookb">교재 5강 p.77~</span></div>
+<h2 class="t">Ordinal은 열 1개씩, One-Hot은 범주 수만큼</h2>
+<table class="big-table pat tt"><thead><tr><th>방식 (화면)</th><th>만들어지는 열</th><th>기출 계산</th><th>세트</th></tr></thead><tbody><tr class="row"><td class="k">ordinal_encoder</td><td>변수 하나 → 열 <b>1</b>개 (0 ~ n−1 정수)</td><td>bpmeds_IM · diabetes · gender → <b>3</b>개</td><td><b>1</b>회</td></tr><tr class="row"><td class="k">onehot_encoder</td><td>범주마다 열 하나 · 해당 범주만 1</td><td>smoking_IM (3범주) → <b>3</b>개</td><td><b>1</b>회</td></tr><tr class="row"><td class="k">sparse (딥러닝 Input)</td><td>딥러닝에서 범주형 입력의 인코더를 sparse로</td><td>“범주형 변수는 데이터 인코더를 sparse로 변경”</td><td><b>8</b>회</td></tr></tbody></table><p class="lead" style="margin-top:34px">새로 생긴 열 = <b>3 + 3 = 6</b> → 분류#2 문제10 정답 (1) 6개</p>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제10 · scikit-learn OrdinalEncoder·OneHotEncoder 문서 · 딥러닝 sparse는 분류#1 문제11·분류#2 문제13(sparse 혹은 passthrough)·회귀 문항12·모의고사 1~5회</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">④ 전처리 · 스케일링</p><div class="badges"><span class="freqb">8세트 중 <b>0</b>회</span><span class="kind und">이해</span><span class="bookb">교재 5강 p.77~</span></div>
+<h2 class="t">시험은 “스케일링 불필요”라고 먼저 말해 준다</h2>
+<table class="big-table pat tt"><thead><tr><th>이름 (화면 strategy)</th><th>식</th><th>결과 모양</th><th>시험에서</th></tr></thead><tbody><tr class="row"><td class="k">Min-Max Scaler</td><td>(x − min) ÷ (max − min)</td><td>최솟값 0 · 최댓값 1</td><td><b>0</b>회</td></tr><tr class="row"><td class="k">Standard Scaler</td><td>(x − 평균) ÷ 표준편차</td><td>평균 0 · 표준편차 1</td><td><b>0</b>회</td></tr></tbody></table><p class="lead" style="margin-top:34px">8세트 모두 문제 첫머리에 “별도의 스케일링 처리 불필요”</p><p class="lead small">그래서 이 두 이름은 보면 알아볼 정도면 충분하다 · 범주형에는 인코더, 수치형에는 스케일러가 짝</p>
+<footer class="foot">출처: scikit-learn MinMaxScaler·StandardScaler 문서 · 공식 샘플 분류#1 문제11·분류#2 문제11 외 8세트 작업 데이터 지시문 · 화면 표기 Min-Max Scaler는 분류#2 문제8 화면</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">④ 전처리 · 데이터 분석 › 데이터 가공</p><div class="badges"><span class="bookb">교재 5강 p.77~</span></div>
+<h2 class="t">이상치 행 제거는 iqr_filter 1.5</h2>
+<div class="tshot" style="height:539px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>데이터 가공 화면(분류#2) · 데이터 필터링</span></div><div class="frame"><div class="cam" data-w="1253" data-h="727"><img src="img/iqrf.png" alt="데이터 가공 화면(분류#2) · 데이터 필터링" width="1253" height="727"><svg viewBox="0 0 1253 727" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="284" y="568" width="146" height="22" rx="9" style="stroke-dasharray:336;stroke-dashoffset:336"/><g class="bd"><circle cx="284" cy="568" r="20.4"/><text x="284" y="575" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="284" y="610" width="146" height="24" rx="9" style="stroke-dasharray:340;stroke-dashoffset:340"/><g class="bd"><circle cx="284" cy="610" r="20.4"/><text x="284" y="617" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="458" y="166" width="98" height="20" rx="9" style="stroke-dasharray:236;stroke-dashoffset:236"/><g class="bd"><circle cx="458" cy="166" r="20.4"/><text x="458" y="173" font-size="22">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">iqr_filter</span><span class="ko">IQR 필터</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">IQR 기준 밖의 <b>행</b>을 지운다 · 열을 지우는 삭제와 다르다</p><p class="tq"><span class="src">분류#2 문제9</span>“'HDL 콜레스테롤(hdl)'의 IQR 1.5배 기준 이상치에 해당하는 행을 제거하고, 데이터 가공 후 'HDL 콜레스테롤(hdl)'의 표준편차(sd)를 작성하세요.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">multiplier</span><span class="ko">1.5</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">q1 − 1.5×IQR보다 작거나 q3 + 1.5×IQR보다 큰 값 = 이상치</p><p class="tq"><span class="src">분류#2 문제9</span>“IQR 1.5배 기준”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">size 39,463</span><span class="ko">제거 뒤 통계</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">40,000 → 39,463 (537행 제거) · 그 뒤 hdl의 sd = 11.80</p><p class="tq none">정답: 11.80 (공식 샘플 분류#2 문제9)</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>보기 → 적용 → 새 변수는 안 생긴다 (행만 줄어든다) · 이후 통계는 원래 변수 이름으로</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제9 화면 · 문제9 해설 · 11월 샘플 개편(이상치 행 제거 신규)</footer>
+</section>
+<section class="slide term" data-builds="5">
+<p class="eyebrow">⑤ 머신러닝 지표 · AI 모델 학습 › 머신러닝 학습 결과</p><div class="badges"><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">분류 지표 네 개는 결과표의 열 이름</h2>
+<div class="tshot" style="height:407px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>머신러닝 학습(분류#2) · 학습 결과표</span></div><div class="frame"><div class="cam" data-w="1253" data-h="535"><img src="img/mlc.png" alt="머신러닝 학습(분류#2) · 학습 결과표" width="1253" height="535"><svg viewBox="0 0 1253 535" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="780" y="122" width="70" height="90" rx="9" style="stroke-dasharray:320;stroke-dashoffset:320"/><g class="bd"><circle cx="780" cy="122" r="20.4"/><text x="780" y="129" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="965" y="122" width="60" height="90" rx="9" style="stroke-dasharray:300;stroke-dashoffset:300"/><g class="bd"><circle cx="965" cy="122" r="20.4"/><text x="965" y="129" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="905" y="122" width="60" height="90" rx="9" style="stroke-dasharray:300;stroke-dashoffset:300"/><g class="bd"><circle cx="905" cy="122" r="20.4"/><text x="905" y="129" font-size="22">3</text></g></g><g class="mk" data-row="3"><rect x="1025" y="122" width="60" height="90" rx="9" style="stroke-dasharray:300;stroke-dashoffset:300"/><g class="bd"><circle cx="1025" cy="122" r="20.4"/><text x="1025" y="129" font-size="22">4</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">Accuracy</span><span class="ko">정확도</span><span class="chips"><span class="freqb">8세트 중 <b>4</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">전체 중 맞힌 비율</p><p class="tq"><span class="src">모의고사 1회 문제12</span>“…이 중 Accuracy 기준 성능이 평균적으로 가장 좋은 것을 고르시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">Prec.</span><span class="ko">정밀도 (Precision)</span><span class="chips"><span class="freqb">8세트 중 <b>2</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">“참”이라고 예측한 것 중 진짜 참인 비율 · tp ÷ (tp + fp)</p><p class="tq"><span class="src">모의고사 3회 문제11</span>“…정밀도(Precision) 기준 성능이 평균적으로 가장 좋은 것을 고르시오.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">Recall</span><span class="ko">재현율</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">진짜 참 중 찾아낸 비율 · tp ÷ (tp + fn)</p><p class="tq"><span class="src">분류#2 문제14</span>“…'미발생' 클래스의 Recall을 작성하세요.”</p></div></li><li class="trow"><b class="n">4</b><div class="tb"><p class="ten"><span class="en">F1</span><span class="ko">F1 점수</span><span class="chips"><span class="freqb">8세트 중 <b>4</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">정밀도와 재현율의 조화평균</p><p class="tq"><span class="src">모의고사 5회 문제11</span>“…이 중 F1 기준 성능이 평균적으로 가장 좋은 것을 고르시오.”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>“성능이 평균적으로 가장 좋은” = 그 지표 열에서 가장 큰 값을 가진 모델</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제11 화면 · scikit-learn precision_score·recall_score·f1_score 문서 · 공식 샘플·모의고사 문제 원문</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">⑤ 머신러닝 지표 · AI 모델 학습 › 머신러닝 학습 결과</p><div class="badges"><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">AUC는 클수록 · 안 읽는 열은 무시</h2>
+<div class="tshot" style="height:407px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>머신러닝 학습(분류#2) · 학습 결과표</span></div><div class="frame"><div class="cam" data-w="1253" data-h="535"><img src="img/mlc.png" alt="머신러닝 학습(분류#2) · 학습 결과표" width="1253" height="535"><svg viewBox="0 0 1253 535" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="850" y="122" width="58" height="90" rx="9" style="stroke-dasharray:296;stroke-dashoffset:296"/><g class="bd"><circle cx="850" cy="122" r="20.4"/><text x="850" y="129" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="368" y="328" width="157" height="40" rx="9" style="stroke-dasharray:394;stroke-dashoffset:394"/><g class="bd"><circle cx="368" cy="328" r="20.4"/><text x="368" y="335" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="1086" y="122" width="167" height="90" rx="9" style="stroke-dasharray:514;stroke-dashoffset:514"/><g class="bd"><circle cx="1086" cy="122" r="20.4"/><text x="1086" y="129" font-size="22">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">AUC</span><span class="ko">ROC 곡선 아래 면적</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">0 ~ 1 · 클수록 좋다 · 1에 가까울수록 잘 구분한다</p><p class="tq"><span class="src">분류#2 문제11</span>“…이 중 AUC가 가장 높은 모델을 고르세요.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">sort</span><span class="ko">정렬 기준</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">문제의 지표로 바꿔 두면 1등 모델이 맨 위로 온다</p><p class="tq none">푸는 요령 · 표 머리글을 눌러도 정렬된다</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">Kappa · MCC · TT(Sec)</span><span class="ko">읽지 않는 열</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">화면에는 있지만 8세트에서 한 번도 묻지 않았다</p><p class="tq none">8세트에 직접 문항 없음</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>AUC 문항: 결과표의 AUC 열에서 최고 → 분류#2 문제11 정답 Light Gradient Boosting Machine (0.8685)</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제11 화면(lightgbm 0.8685 · knn 0.7899 · dt 0.6916) · scikit-learn roc_auc_score 문서</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">⑤ 머신러닝 지표 · 혼동행렬</p><div class="badges"><span class="kind und">이해</span><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">혼동행렬 한 장이면 네 지표가 나온다</h2>
+<div class="cmwrap">
+<div class="cm"><div class="h"></div><div class="h">예측: 미발생</div><div class="h">예측: 발생</div>
+<div class="h">실제: 미발생</div><div class="cell tp"><b>5,197</b><small>TP 맞게 찾음</small></div><div class="cell"><b>286</b><small>FN 놓침</small></div>
+<div class="h">실제: 발생</div><div class="cell"><b>1,166</b><small>FP 잘못 찾음</small></div><div class="cell"><b>1,187</b><small>TN 맞게 거름</small></div></div>
+<ul class="fm">
+<li class="row"><b>Accuracy 정확도</b>맞힌 것 ÷ 전체 = (5,197 + 1,187) ÷ 7,836 = <em>0.8147</em></li>
+<li class="row"><b>Precision 정밀도</b>예측이 ‘미발생’인 것 중 진짜 = 5,197 ÷ (5,197 + 1,166) = <em>0.8167</em></li>
+<li class="row"><b>Recall 재현율</b>진짜 ‘미발생’ 중 찾은 것 = 5,197 ÷ (5,197 + 286) = <em>0.9478</em></li>
+<li class="row"><b>F1</b>2×TP ÷ (2×TP + FP + FN) = <em>0.8774</em> → 시험 정답 0.877</li>
+</ul></div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제13 딥러닝 결과 로그(‘미발생’ 클래스: true_positives 5197 · false_negatives 286 · false_positives 1166 · true_negatives 1187) · scikit-learn confusion_matrix 문서(행=실제, 열=예측)</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">⑤ 머신러닝 지표 · AI 모델 학습 › 머신러닝 학습 결과</p><div class="badges"><span class="newb">11월 신유형</span><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">클래스별 점수는 Classification Report</h2>
+<div class="tshot" style="height:528px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>AI 모델 활용(분류#2) · Classification Report</span></div><div class="frame"><div class="cam" data-w="1253" data-h="711"><img src="img/crep.png" alt="AI 모델 활용(분류#2) · Classification Report" width="1253" height="711"><svg viewBox="0 0 1253 711" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="962" y="128" width="152" height="52" rx="9" style="stroke-dasharray:408;stroke-dashoffset:408"/><g class="bd"><circle cx="962" cy="128" r="20.4"/><text x="962" y="135" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="780" y="200" width="370" height="20" rx="9" style="stroke-dasharray:780;stroke-dashoffset:780"/><g class="bd"><circle cx="780" cy="200" r="20.4"/><text x="780" y="207" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="690" y="318" width="52" height="24" rx="9" style="stroke-dasharray:152;stroke-dashoffset:152"/><g class="bd"><circle cx="690" cy="318" r="20.4"/><text x="690" y="325" font-size="22">3</text></g></g><g class="mk" data-row="2"><rect x="690" y="546" width="52" height="24" rx="9" style="stroke-dasharray:152;stroke-dashoffset:152"/></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">Classification Report</span><span class="ko">클래스별 성적표</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">모델 활용 › 모델 학습 결과의 탭 · 행 = 클래스, 열 = 지표</p><p class="tq"><span class="src">분류#2 문제14</span>“…12번에서 저장한 머신러닝 모델의 학습 결과에서 classification_report를 확인하여”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">precision · recall · f1-score</span><span class="ko">열 머리글</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">칸 하나가 “클래스 하나의 지표 하나” · 미발생 · recall = 0.9338</p><p class="tq"><span class="src">분류#2 문제14</span>“…'미발생' 클래스의 Recall을 작성하세요.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">미발생 · 발생</span><span class="ko">클래스 이름</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">읽을 행을 먼저 정한다 · 답은 소수점 셋째 자리 0.934</p><p class="tq none">같은 문항 · 모의고사 3회 문제12도 “클래스 ‘Yes’의 F1 Score”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>support = 그 클래스의 실제 표본 수 (표에 있지만 8세트에서 한 번도 묻지 않았다)</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제14 화면 · scikit-learn classification_report·precision_recall_fscore_support 문서(support: y_true에서 각 label이 나온 횟수) · 모의고사 3회 문제12</footer>
+</section>
+<section class="slide term" data-builds="5">
+<p class="eyebrow">⑤ 머신러닝 지표 · AI 모델 학습 › 머신러닝 학습 결과(회귀)</p><div class="badges"><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">회귀 지표 네 개</h2>
+<div class="tshot" style="height:502px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>머신러닝 학습(회귀) · 학습 결과표</span></div><div class="frame"><div class="cam" data-w="1253" data-h="673"><img src="img/mlr.png" alt="머신러닝 학습(회귀) · 학습 결과표" width="1253" height="673"><svg viewBox="0 0 1253 673" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="698" y="150" width="84" height="112" rx="9" style="stroke-dasharray:392;stroke-dashoffset:392"/><g class="bd"><circle cx="698" cy="150" r="20.4"/><text x="698" y="157" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="784" y="150" width="114" height="112" rx="9" style="stroke-dasharray:452;stroke-dashoffset:452"/><g class="bd"><circle cx="784" cy="150" r="20.4"/><text x="784" y="157" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="898" y="150" width="84" height="112" rx="9" style="stroke-dasharray:392;stroke-dashoffset:392"/><g class="bd"><circle cx="898" cy="150" r="20.4"/><text x="898" y="157" font-size="22">3</text></g></g><g class="mk" data-row="3"><rect x="984" y="150" width="62" height="112" rx="9" style="stroke-dasharray:348;stroke-dashoffset:348"/><g class="bd"><circle cx="984" cy="150" r="20.4"/><text x="984" y="157" font-size="22">4</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">MAE</span><span class="ko">평균절대오차</span><span class="chips"><span class="freqb">8세트 중 <b>2</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">예측과 실제 차이(절댓값)의 평균 · <b>작을수록</b> 좋다</p><p class="tq"><span class="src">공식 회귀 문항11</span>“…이 중 MAE를 기준으로 가장 성능이 높은 모델을 선택하시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">MSE</span><span class="ko">평균제곱오차</span><span class="chips"><span class="freqb">8세트 중 <b>2</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">차이를 제곱해 평균 · <b>작을수록</b> 좋다</p><p class="tq"><span class="src">모의고사 2회 문제12</span>“…학습된 모델의 MSE를 작성하시오.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">RMSE</span><span class="ko">평균제곱근오차</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">MSE의 제곱근 · <b>작을수록</b> 좋다 · 원래 단위로 읽는다</p><p class="tq none">8세트에 직접 문항 없음</p></div></li><li class="trow"><b class="n">4</b><div class="tb"><p class="ten"><span class="en">R2</span><span class="ko">결정계수 · 설명력</span><span class="chips"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">1에 가까울수록 · <b>클수록</b> 좋다</p><p class="tq"><span class="src">모의고사 2회 문제11</span>“…이 중 설명력(R2)이 평균적으로 가장 좋은 것을 고르시오.”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>회귀 결과표 = Linear · KNN · Random Forest … 중 MAE가 가장 낮은 줄이 1등</div>
+<footer class="foot">출처: 공식 샘플 회귀 해설지 문항11 화면 · scikit-learn mean_absolute_error·mean_squared_error·root_mean_squared_error·r2_score 문서</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">⑤ 머신러닝 지표 · 규칙</p><div class="badges"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind mem">암기</span><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">이름에 Error가 있으면 작을수록, 나머지는 클수록</h2>
+<table class="big-table pat rule"><thead><tr><th>방향</th><th>지표</th><th>구분하는 법</th></tr></thead><tbody><tr class="row"><td>작을수록 좋다 ↓</td><td>MAE · MSE · RMSE</td><td>이름 끝이 <b>Error(오차)</b></td></tr><tr class="row"><td>클수록 좋다 ↑</td><td>Accuracy · Precision · Recall · F1 · AUC · R2</td><td>나머지 전부 · 최대 <b>1</b></td></tr></tbody></table><p class="lead small" style="margin-top:34px">“MSE는 오차이기 때문에 값이 작으면 작을수록 성능이 좋은 모델이고” — 공식 샘플 해설</p><p class="lead small">모의고사 4회 문제11 풀이의 함정: “MAE가 가장 큰 모델을 고르는 실수”</p>
+<footer class="foot">출처: 공식 샘플 회귀 해설지 문항15 해설 · 모의고사 4회 문제11 풀이 · scikit-learn 지표 문서</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">⑥ 모델 · 파라미터 · AI 모델 학습 › 머신러닝 학습</p><div class="badges"><span class="kind und">이해</span><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">ML 모델 여섯 개와 분류 · 회귀 짝</h2>
+<table class="big-table pat tt"><thead><tr><th>화면 표기</th><th>한글 · 한 줄 뜻</th><th>유형</th><th>기출 “ML 모델 선택”</th><th>세트</th></tr></thead><tbody><tr class="row"><td class="k">Logistic Regression</td><td>로지스틱 회귀 · 이름은 회귀지만 <b>분류</b> 알고리즘</td><td>분류</td><td>“ML 모델 선택 : Logistic Regression, KNN, Random Forest”</td><td><b>3</b>회</td></tr><tr class="row"><td class="k">Linear Regression</td><td>선형 회귀 · 직선식으로 수치를 예측</td><td>회귀</td><td>“Linear Regression, K Neighbors Regressor, Random Forest Regressor”</td><td><b>2</b>회</td></tr><tr class="row"><td class="k">K Nearest Neighbor<br>K Neighbors Regressor</td><td>KNN · 가까운 이웃 k개로 결정</td><td>분류 · 회귀</td><td>“K Nearest Neighbor, Decision Tree, Light Gradient Boosting Machine”</td><td><b>5</b>회</td></tr><tr class="row"><td class="k">Decision Tree</td><td>의사결정나무 · 질문을 이어 가며 나눈다</td><td>분류 · 회귀</td><td>“K Neighbors Regressor, Decision Tree, Random Forest”</td><td><b>6</b>회</td></tr><tr class="row"><td class="k">Random Forest</td><td>랜덤 포레스트 · 트리 여러 개를 모아 평균</td><td>분류 · 회귀</td><td>“Logistic Regression, KNN, Random Forest”</td><td><b>7</b>회</td></tr><tr class="row"><td class="k">Light Gradient Boosting</td><td>LightGBM · 트리를 차례로 보강</td><td>분류 · 회귀</td><td>“Linear Regression, Decision Tree, Light Gradient Boosting”</td><td><b>3</b>회</td></tr></tbody></table><p class="lead small">화면의 ML 모델 목록은 5종 (Logistic · KNN · Decision Tree · Random Forest · LightGBM) — XGBoost는 없다 · 회귀에선 이름 끝이 Regressor</p>
+<footer class="foot">출처: 공식 샘플 해설지 문제와 화면(ML 모델 선택 목록) · scikit-learn LogisticRegression·LinearRegression·KNeighborsClassifier·DecisionTreeClassifier·RandomForestClassifier 문서 · 모의고사 4회 풀이(LGBM) · LightGBM 문서는 접근 불가로 미확인</footer>
+</section>
+<section class="slide ex" data-builds="3">
+<p class="eyebrow">⑥ 모델 · 파라미터 · KNN</p><div class="badges"><span class="freqb">8세트 중 <b>1</b>회</span><span class="kind und">이해</span><span class="newb">11월 신유형</span><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">이웃의 수는 n_neighbors, 평균은 Mean 행</h2>
+<p class="q"><span class="qk">문제</span><span class="src">분류#2 문제12</span>“머신러닝 모델의 Parameter를 조정하여 성능을 높이는 튜닝을 진행하고자 합니다. K Nearest Neighbor 모델의 parameter인 <u>이웃의 수</u>를 바꾸어 학습시킨 뒤, 두 결과 중 더 높은 AUC <u>평균값(mean)</u>을 작성하세요.”</p>
+<div class="shot"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>머신러닝 학습(분류#2) · 이웃의 수 3 → 10</span></div><div class="frame"><div class="cam" data-w="1253" data-h="941"><img src="img/knn.png" alt="머신러닝 학습(분류#2) · 이웃의 수 3 → 10" width="1253" height="941"><svg viewBox="0 0 1253 941" preserveAspectRatio="none" style="stroke-width:4.0"><g class="mk" data-ph="2" data-i="0" data-box="423,413,617,500"><rect x="423" y="413" width="194" height="87" rx="6" style="stroke-dasharray:562;stroke-dashoffset:562"/><g class="bd"><circle cx="423" cy="413" r="15.0"/><text x="423" y="418" font-size="16">1</text></g></g><g class="mk" data-ph="2" data-i="1" data-box="786,395,862,425"><rect x="786" y="395" width="76" height="30" rx="6" style="stroke-dasharray:212;stroke-dashoffset:212"/><g class="bd"><circle cx="786" cy="395" r="15.0"/><text x="786" y="400" font-size="16">2</text></g></g><g class="mk" data-ph="2" data-i="2" data-box="428,838,618,925"><rect x="428" y="838" width="190" height="87" rx="6" style="stroke-dasharray:554;stroke-dashoffset:554"/><g class="bd"><circle cx="428" cy="838" r="15.0"/><text x="428" y="843" font-size="16">3</text></g></g><g class="mk" data-ph="2" data-i="3" data-box="793,818,867,850"><rect x="793" y="818" width="74" height="32" rx="6" style="stroke-dasharray:212;stroke-dashoffset:212"/><g class="bd"><circle cx="793" cy="818" r="15.0"/><text x="793" y="823" font-size="16">4</text></g></g></svg></div></div></div></div>
+<aside class="panel">
+<div class="solve"><p class="lab">풀이</p><ol><li data-ph="2"><b class="n">1</b><span>모델을 <b>KNN 하나만</b> 고르면 n_neighbors 칸이 열린다</span></li><li data-ph="2"><b class="n">2</b><span>n_neighbors <b>3</b> → Mean 행 AUC <b>0.7592</b></span></li><li data-ph="2"><b class="n">3</b><span>n_neighbors <b>10</b> → Mean 행 AUC <b>0.8203</b></span></li><li data-ph="2"><b class="n">4</b><span>더 높은 쪽 <b>0.8203</b> → 모델 저장</span></li></ol>
+<div class="ans b3"><p class="lab">정답</p><p class="av"><span class="count" data-to="0.8203" data-dec="4" data-suf="">0.8203</span></p><p class="as">네 번째 자리까지 · 10일 때 Mean</p></div></div>
+<div class="tip b3d"><b>!</b><span>n_neighbors는 이웃의 수 (scikit-learn 기본값 5) · 평균은 Fold별 표의 Mean 행</span></div>
+</aside>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제12 · scikit-learn KNeighborsClassifier 문서(n_neighbors, default=5)</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">⑥ 모델 · 파라미터 · 교차 검증</p><div class="badges"><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">분류는 stratifiedkfold, 회귀는 kfold</h2>
+<div class="tshot" style="height:407px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>머신러닝 학습(분류#2) · 학습 결과표</span></div><div class="frame"><div class="cam" data-w="1253" data-h="535"><img src="img/mlc.png" alt="머신러닝 학습(분류#2) · 학습 결과표" width="1253" height="535"><svg viewBox="0 0 1253 535" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="224" y="296" width="136" height="22" rx="9" style="stroke-dasharray:316;stroke-dashoffset:316"/><g class="bd"><circle cx="224" cy="296" r="20.4"/><text x="224" y="303" font-size="22">1</text></g></g><g class="mk" data-row="2"><rect x="224" y="326" width="136" height="56" rx="9" style="stroke-dasharray:384;stroke-dashoffset:384"/><g class="bd"><circle cx="224" cy="326" r="20.4"/><text x="224" y="333" font-size="22">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">stratifiedkfold</span><span class="ko">층화 K겹 (분류 화면)</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">조각마다 클래스 비율을 같게 나눈다 · 분류의 기본<em> 분류 해설지 화면</em></p><p class="tq none">8세트엔 직접 문항 없음 · 화면 기본값</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">kfold</span><span class="ko">K겹 (회귀 화면)</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">데이터를 차례대로 k조각으로 나눈다 (섞지 않는다) · 회귀의 기본<em> 회귀 해설지 화면</em></p><p class="tq none">8세트엔 직접 문항 없음 · 공식 샘플 회귀 문항11 화면에서 kfold</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">교차 검증 fold 수</span><span class="ko">k</span><span class="chips"><span class="freqb">8세트 중 <b>2</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">몇 조각으로 나눌까 · 기본 10 · 결과표엔 Fold별 점수와 Mean · Std</p><p class="tq"><span class="src">모의고사 1회 문제12</span>“…교차 검증 fold 수 : 2”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>“교차 검증을 이용한 학습 결과의 AUC 평균값(mean)” = Fold별 표의 <b>Mean</b> 행</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제11 화면(stratifiedkfold)·회귀 문항11 화면(kfold) · scikit-learn KFold·StratifiedKFold 문서 · 모의고사 1회 문제12</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">⑦ 딥러닝 · AI 모델 학습 › 딥러닝 학습</p><div class="badges"><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">Epochs · Batch Size · Early Stop</h2>
+<div class="tshot" style="height:535px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>딥러닝 학습(분류#2) · 설정 패널</span></div><div class="frame"><div class="cam" data-w="1253" data-h="721"><img src="img/dl.png" alt="딥러닝 학습(분류#2) · 설정 패널" width="1253" height="721"><svg viewBox="0 0 1253 721" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="466" y="138" width="154" height="80" rx="9" style="stroke-dasharray:468;stroke-dashoffset:468"/><g class="bd"><circle cx="466" cy="138" r="20.4"/><text x="466" y="145" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="466" y="244" width="154" height="62" rx="9" style="stroke-dasharray:432;stroke-dashoffset:432"/><g class="bd"><circle cx="466" cy="244" r="20.4"/><text x="466" y="251" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="466" y="330" width="154" height="66" rx="9" style="stroke-dasharray:440;stroke-dashoffset:440"/><g class="bd"><circle cx="466" cy="330" r="20.4"/><text x="466" y="337" font-size="22">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">Epochs</span><span class="ko">에포크</span><span class="chips"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">전체 데이터를 한 바퀴 학습하는 횟수 (이 화면 15)</p><p class="tq"><span class="src">모의고사 3회 문제15</span>“문항 12번 설정 중 '전체 데이터를 학습하는 횟수'를 50으로 설정한 후 학습한 결과의 Accuracy를 작성하시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">Batch Size</span><span class="ko">배치 크기</span><span class="chips"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">가중치를 한 번 갱신할 때 쓰는 샘플 수 (이 화면 64)</p><p class="tq"><span class="src">모의고사 2회 문제15</span>“문항 12번의 하이퍼 파라미터 중 '1회 학습 시 가중치 업데이트에 사용되는 파라미터'를 64로 설정한 후 학습한 결과의 MSE를 작성하시오.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">Early Stop</span><span class="ko">조기 종료</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">검증 성능이 이 횟수만큼 연속 나아지지 않으면 학습을 멈춘다 (기본 5)</p><p class="tq none">8세트에 직접 문항 없음</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>“학습하는 횟수” = Epochs · “가중치 업데이트에 쓰는” = Batch Size — 용어가 문장으로 풀려 나온다</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제13 화면 · Keras Model.fit 문서(batch_size: Number of samples per gradient update · epochs) · 모의고사 2·3회 문제15</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">⑦ 딥러닝 · AI 모델 학습 › 딥러닝 학습</p><div class="badges"><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">드롭아웃 · FC 레이어 · 활성함수</h2>
+<div class="tshot" style="height:535px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>딥러닝 학습(분류#2) · 설정 패널</span></div><div class="frame"><div class="cam" data-w="1253" data-h="721"><img src="img/dl.png" alt="딥러닝 학습(분류#2) · 설정 패널" width="1253" height="721"><svg viewBox="0 0 1253 721" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="2"><rect x="300" y="248" width="160" height="42" rx="9" style="stroke-dasharray:404;stroke-dashoffset:404"/><g class="bd"><circle cx="300" cy="248" r="20.4"/><text x="300" y="255" font-size="22">3</text></g></g><g class="mk" data-row="1"><rect x="300" y="296" width="160" height="134" rx="9" style="stroke-dasharray:588;stroke-dashoffset:588"/><g class="bd"><circle cx="300" cy="296" r="20.4"/><text x="300" y="303" font-size="22">2</text></g></g><g class="mk" data-row="0"><rect x="300" y="438" width="160" height="49" rx="9" style="stroke-dasharray:418;stroke-dashoffset:418"/><g class="bd"><circle cx="300" cy="438" r="20.4"/><text x="300" y="445" font-size="22">1</text></g></g><g class="mk" data-row="2"><rect x="300" y="512" width="160" height="36" rx="9" style="stroke-dasharray:392;stroke-dashoffset:392"/></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">드롭아웃</span><span class="ko">Dropout</span><span class="chips"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">학습할 때 뉴런 일부를 무작위로 꺼 과적합을 막는다 · 20%는 <b>0.2</b>로 입력</p><p class="tq"><span class="src">공식 회귀 문항15</span>“'모델의 과적합을 방지하기 위한 파라미터'인 드롭아웃을 0.5로 설정하여 MSE를 개선하고 그 값을 작성하시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">FC 레이어 수 · 크기</span><span class="ko">은닉층 수 · 노드 수</span><span class="chips"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">완전연결(FC) 층이 몇 겹이고 한 층에 노드가 몇 개인가</p><p class="tq"><span class="src">분류#2 문제13</span>“활성함수: softmax, FC활성함수: relu, FC레이어수: 2, FC레이어크기: 64, 드롭아웃: 0.3”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">활성함수</span><span class="ko">softmax · relu</span><span class="chips"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">softmax = 분류 출력(확률, 합 1) · relu = 은닉층과 회귀 · 아래 칸 FC 활성함수는 따로</p><p class="tq"><span class="src">모의고사 1회 문제13</span>“활성함수: softmax, FC레이어수: 1, FC레이어크기: 128, 드롭아웃: 0.2”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>“활성함수”는 위 칸 · “FC활성함수”라고 써 있을 때만 아래 칸을 바꾼다</div>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제13 화면 · Keras Dropout·활성함수 문서 · 모의고사 5회 풀이(20%는 0.2) · FC 층은 일반 정의</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">⑦ 딥러닝 · AI 모델 학습 › 딥러닝 학습</p><div class="badges"><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">Early Stop은 best epoch를 알려 준다</h2>
+<div class="tshot" style="height:502px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>딥러닝 학습(회귀) · 학습 로그</span></div><div class="frame"><div class="cam" data-w="1253" data-h="673"><img src="img/dlr.png" alt="딥러닝 학습(회귀) · 학습 로그" width="1253" height="673"><svg viewBox="0 0 1253 673" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="334" y="362" width="118" height="76" rx="9" style="stroke-dasharray:388;stroke-dashoffset:388"/><g class="bd"><circle cx="334" cy="362" r="20.4"/><text x="334" y="369" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="484" y="278" width="576" height="20" rx="9" style="stroke-dasharray:1192;stroke-dashoffset:1192"/><g class="bd"><circle cx="484" cy="278" r="20.4"/><text x="484" y="285" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="484" y="316" width="181" height="20" rx="9" style="stroke-dasharray:402;stroke-dashoffset:402"/><g class="bd"><circle cx="484" cy="316" r="20.4"/><text x="484" y="323" font-size="22">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">Early Stop</span><span class="ko">설정 5</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">검증 성능이 5번 연속 나아지지 않으면 학습을 멈춘다<em> Keras: patience</em></p><p class="tq none">8세트에 직접 문항 없음</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">EARLY STOPPING …</span><span class="ko">멈춘 이유 로그</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">“it has been 5 epochs since last validation improvement” — 5 epoch 동안 개선 없음</p><p class="tq none">8세트에 직접 문항 없음</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">Best validation model epoch</span><span class="ko">가장 좋았던 epoch</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">Epochs를 20으로 했어도 15에서 멈추고 best는 <b>10</b>번째 (15 − 5)</p><p class="tq none">8세트에 직접 문항 없음</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>Keras EarlyStopping의 patience = 개선 없이 기다리는 epoch 수 (Keras 기본 0 · 이 화면 기본 5)</div>
+<footer class="foot">출처: 공식 샘플 회귀 해설지 문항12 화면(Early Stop 5 · best epoch 10) · Keras EarlyStopping 문서(patience) · 8세트엔 직접 문항 없음</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">⑦ 딥러닝 · AI 모델 학습 › 딥러닝 학습</p><div class="badges"><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">loss와 evaluation은 로그 맨 아래</h2>
+<div class="tshot" style="height:502px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>딥러닝 학습(회귀) · 학습 로그</span></div><div class="frame"><div class="cam" data-w="1253" data-h="673"><img src="img/dlr.png" alt="딥러닝 학습(회귀) · 학습 로그" width="1253" height="673"><svg viewBox="0 0 1253 673" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="487" y="142" width="138" height="101" rx="9" style="stroke-dasharray:478;stroke-dashoffset:478"/><g class="bd"><circle cx="487" cy="142" r="20.4"/><text x="487" y="149" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="484" y="531" width="384" height="35" rx="9" style="stroke-dasharray:838;stroke-dashoffset:838"/><g class="bd"><circle cx="484" cy="531" r="20.4"/><text x="484" y="538" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="484" y="563" width="384" height="20" rx="9" style="stroke-dasharray:808;stroke-dashoffset:808"/><g class="bd"><circle cx="484" cy="563" r="20.4"/><text x="484" y="570" font-size="22">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">loss</span><span class="ko">손실</span><span class="chips"><span class="freqb zero">8세트 중 <b>0</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">모델이 얼마나 틀렸나 · train · validation · test 세 값 · 작을수록 좋다</p><p class="tq none">8세트에 직접 문항 없음</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">mean_squared_error</span><span class="ko">= MSE</span><span class="chips"><span class="freqb">8세트 중 <b>2</b>회</span><span class="kind mem">암기</span></span></p><p class="tmean">시험은 “MSE”라고 묻고 화면은 풀네임으로 적는다 (0.4780) · mean_absolute_error = MAE</p><p class="tq"><span class="src">공식 회귀 문항12</span>“…학습된 모델의 MSE를 작성하시오.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">r2</span><span class="ko">결정계수</span><span class="chips"><span class="kind und">이해</span></span></p><p class="tmean">1에 가까울수록 좋다 · 이 모델은 0.5001</p><p class="tq none">8세트에 직접 문항 없음</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>딥러닝 지표는 학습 로그의 <b>evaluation</b> 아래에서 읽는다 · 정답은 네 번째 자리까지 0.4780</div>
+<footer class="foot">출처: 공식 샘플 회귀 해설지 문항12 화면 · 문항12 해설(MSE 0.4780) · 문항15 해설</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">⑦ 딥러닝 · 학습곡선</p><div class="badges"><span class="kind und">이해</span><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">두 선이 벌어지면 과적합이다</h2>
+<div class="lc"><svg viewBox="0 0 1000 600" role="img" aria-label="학습곡선 도식">
+<line x1="90" y1="540" x2="950" y2="540" style="stroke:var(--muted);stroke-width:2"/><line x1="90" y1="540" x2="90" y2="60" style="stroke:var(--muted);stroke-width:2"/>
+<text x="520.0" y="586" text-anchor="middle" font-size="24" style="fill:var(--muted)">epoch</text>
+<text x="34" y="300.0" text-anchor="middle" font-size="24" style="fill:var(--muted)" transform="rotate(-90 34 300.0)">loss (작을수록 좋다)</text>
+<line x1="520.0" y1="60" x2="520.0" y2="540" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:8 8"/>
+<text x="520.0" y="48" text-anchor="middle" font-size="24" font-weight="800" style="fill:var(--ink)">best epoch 10</text>
+<line x1="735.0" y1="60" x2="735.0" y2="540" style="stroke:var(--bad);stroke-width:2;stroke-dasharray:8 8"/>
+<text x="735.0" y="48" text-anchor="middle" font-size="24" font-weight="800" style="fill:var(--bad)">Early Stop</text>
+<polyline points="90.0,50.4 133.0,135.7 176.0,204.2 219.0,259.1 262.0,303.2 305.0,338.6 348.0,367.0 391.0,389.8 434.0,408.1 477.0,422.8 520.0,434.5 563.0,444.0 606.0,451.6 649.0,457.7 692.0,462.5 735.0,466.5" style="fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+<polyline points="90.0,-12.0 133.0,70.7 176.0,138.3 219.0,193.7 262.0,239.1 305.0,276.2 348.0,306.7 391.0,331.6 434.0,351.9 477.0,368.6 520.0,382.3 563.0,383.9 606.0,375.5 649.0,360.2 692.0,339.5 735.0,314.0" style="fill:none;stroke:var(--amber);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+<text x="262.0" y="347.2" font-size="26" font-weight="800" style="fill:var(--accent-ink)">train loss</text>
+<text x="184.6" y="132.3" font-size="26" font-weight="800" style="fill:var(--amber-ink)">validation loss</text>
+<text x="950" y="576" text-anchor="end" font-size="20" style="fill:var(--dim)">도식 · 실제 값 아님</text></svg><ol>
+<li class="row"><b>train loss</b>는 계속 내려간다 · 학습 데이터는 점점 잘 맞춘다</li>
+<li class="row"><b>validation loss</b>는 내려가다 <b>다시 올라간다</b> · 새 데이터에는 약해진다 = 과적합</li>
+<li class="row">벌어지기 시작한 곳이 <b>best epoch</b> · Early Stop이 그 뒤 5 epoch를 기다렸다 멈춘다</li>
+<li class="row">막는 법: <b>드롭아웃</b> · Early Stop · epoch 줄이기</li></ol></div>
+<footer class="foot">출처: 도식(실제 값 아님) · 화면 값 best epoch 10 · Early Stop 5는 공식 샘플 회귀 해설지 문항12 화면 · 차트 보기에서 Learning Curve 확인(강의 영상 해설 기준)</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">⑦ 딥러닝 · 고도화</p><div class="badges"><span class="freqb">8세트 중 <b>5</b>회</span><span class="kind und">이해</span><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">고도화는 파라미터 이름을 문장으로 풀어 쓴다</h2>
+<table class="big-table pat tt"><thead><tr><th>기출 문장</th><th>출처</th><th>가리키는 파라미터</th></tr></thead><tbody><tr class="row"><td>“'모델의 과적합을 방지하기 위한 파라미터'인 드롭아웃을 0.5로 설정하여…”</td><td class="src">공식 회귀 15</td><td class="k">드롭아웃 0.5</td></tr><tr class="row"><td>“…'1회 학습 시 가중치 업데이트에 사용되는 파라미터'를 64로 설정한 후…”</td><td class="src">모의고사 2회 15</td><td class="k">Batch Size 64</td></tr><tr class="row"><td>“…'전체 데이터를 학습하는 횟수'를 50으로 설정한 후…”</td><td class="src">모의고사 3회 15</td><td class="k">Epochs 50</td></tr><tr class="row"><td>“…전체 데이터의 학습 횟수를 50, 학습률을 0.01로 설정한 후…”</td><td class="src">모의고사 4회 15</td><td class="k">Epochs 50 + Learning Rate 0.01</td></tr><tr class="row"><td>“과적합 방지를 위해 일부 뉴런을 무작위로 제외하는 비율을 20%로, 전체 데이터 학습 횟수를 50으로 설정한 후…”</td><td class="src">모의고사 5회 15</td><td class="k">드롭아웃 0.2 + Epochs 50</td></tr></tbody></table>
+<footer class="foot">출처: 공식 샘플 회귀 · 모의고사 2~5회 문제 원문과 풀이 · 강의 영상 해설(용어 정의로 파라미터를 가리키는 고도화 증가)</footer>
+</section>
+<section class="slide term" data-builds="4">
+<p class="eyebrow">⑧ 모델 활용 · AI 모델 활용</p><div class="badges"><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">변수 영향도는 상위 5개 순위</h2>
+<div class="tshot" style="height:502px"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>AI 모델 활용(회귀) · 변수 영향도</span></div><div class="frame"><div class="cam" data-w="1253" data-h="673"><img src="img/imp.png" alt="AI 모델 활용(회귀) · 변수 영향도" width="1253" height="673"><svg viewBox="0 0 1253 673" preserveAspectRatio="none" style="stroke-width:5.2"><g class="mk" data-row="0"><rect x="65" y="331" width="122" height="21" rx="9" style="stroke-dasharray:286;stroke-dashoffset:286"/><g class="bd"><circle cx="65" cy="331" r="20.4"/><text x="65" y="338" font-size="22">1</text></g></g><g class="mk" data-row="1"><rect x="572" y="168" width="664" height="167" rx="9" style="stroke-dasharray:1662;stroke-dashoffset:1662"/><g class="bd"><circle cx="572" cy="168" r="20.4"/><text x="572" y="175" font-size="22">2</text></g></g><g class="mk" data-row="2"><rect x="572" y="380" width="666" height="168" rx="9" style="stroke-dasharray:1668;stroke-dashoffset:1668"/><g class="bd"><circle cx="572" cy="380" r="20.4"/><text x="572" y="387" font-size="22">3</text></g></g></svg></div></div></div></div>
+<ol class="tlist"><li class="trow"><b class="n">1</b><div class="tb"><p class="ten"><span class="en">변수 영향도 확인</span><span class="ko">feature importance</span><span class="chips"><span class="freqb">8세트 중 <b>7</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">저장한 모델이 예측에 많이 쓴 변수 순위를 보는 버튼</p><p class="tq"><span class="src">공식 분류#1 문제12</span>“…예측에 영향을 주는 상위 5개의 변수에 해당하는 변수를 고르시오.”</p></div></li><li class="trow"><b class="n">2</b><div class="tb"><p class="ten"><span class="en">상위 5개 막대</span><span class="ko">그래프</span><span class="chips"><span class="freqb">8세트 중 <b>7</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">막대가 높을수록 영향이 크다 · 보기 변수가 이 5개 안에 있나 본다</p><p class="tq"><span class="src">공식 회귀 문항13</span>“…상위 5개의 변수에 해당하지 않는 것을 고르시오.”</p></div></li><li class="trow"><b class="n">3</b><div class="tb"><p class="ten"><span class="en">영향도 결과</span><span class="ko">값 표</span><span class="chips"><span class="freqb">8세트 중 <b>7</b>회</span><span class="kind und">이해</span></span></p><p class="tmean">0.0000인 변수도 목록엔 나온다 → 값이 아니라 <b>순위</b>로 판단</p><p class="tq"><span class="src">모의고사 5회 문제13</span>“문항 12번 모델 분석 결과, 상위 5개 영향 변수에 해당하지 않는 변수를 고르시오.”</p></div></li></ol>
+<div class="tbot"><span>시험에선</span>입력 변수 이름은 _IM · _OE 이름 · “해당하지 않는”인지 “해당하는”인지 먼저 읽는다</div>
+<footer class="foot">출처: 공식 샘플 회귀 해설지 문항13 화면(prev_fee_IM 2.0313) · 문항13 해설 · 모의고사 1~5회 영향도 문항</footer>
+</section>
+<section class="slide ex" data-builds="3">
+<p class="eyebrow">⑧ 모델 활용 · 시뮬레이션</p><div class="badges"><span class="freqb">8세트 중 <b>8</b>회</span><span class="kind und">이해</span><span class="bookb">교재 6강 p.97~</span></div>
+<h2 class="t">시뮬레이션은 조건만 바꿔 다시 본다</h2>
+<p class="q"><span class="qk">문제</span><span class="src">분류#2 문제15</span>“12번에서 저장한 머신러닝 모델을 활용하여, 아래 기준 조건과 변경 조건에서 예측되는 '10년 내 심혈관질환 발생여부(cvd_10yr)'를 각각 확인하고 그 변화를 바르게 설명한 것을 고르세요.”</p>
+<div class="shot"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>AI 모델 활용(분류#2) · 시뮬레이션</span></div><div class="frame"><div class="cam" data-w="1132" data-h="745"><img src="img/sim.png" alt="AI 모델 활용(분류#2) · 시뮬레이션" width="1132" height="745"><svg viewBox="0 0 1132 745" preserveAspectRatio="none" style="stroke-width:3.6"><g class="mk" data-ph="2" data-i="0" data-box="212,303,352,349"><rect x="212" y="303" width="140" height="46" rx="6" style="stroke-dasharray:372;stroke-dashoffset:372"/><g class="bd"><circle cx="212" cy="303" r="13.6"/><text x="212" y="308" font-size="15">1</text></g></g><g class="mk" data-ph="2" data-i="1" data-box="1093,141,1130,171"><rect x="1093" y="141" width="37" height="30" rx="6" style="stroke-dasharray:134;stroke-dashoffset:134"/><g class="bd"><circle cx="1093" cy="141" r="13.6"/><text x="1093" y="146" font-size="15">2</text></g></g><g class="mk" data-ph="2" data-i="2" data-box="212,617,352,661"><rect x="212" y="617" width="140" height="44" rx="6" style="stroke-dasharray:368;stroke-dashoffset:368"/><g class="bd"><circle cx="212" cy="617" r="13.6"/><text x="212" y="622" font-size="15">3</text></g></g><g class="mk" data-ph="2" data-i="3" data-box="1088,439,1130,469"><rect x="1088" y="439" width="42" height="30" rx="6" style="stroke-dasharray:144;stroke-dashoffset:144"/><g class="bd"><circle cx="1088" cy="439" r="13.6"/><text x="1088" y="444" font-size="15">4</text></g></g></svg></div></div></div></div>
+<aside class="panel">
+<div class="solve"><p class="lab">풀이</p><ol><li data-ph="2"><b class="n">1</b><span><b>기준 조건</b> 입력 · glucose_IM 180</span></li><li data-ph="2"><b class="n">2</b><span>예측 결과 <b>발생</b></span></li><li data-ph="2"><b class="n">3</b><span>glucose_IM만 <b>90</b>으로 변경</span></li><li data-ph="2"><b class="n">4</b><span>예측 결과 <b>미발생</b> → 바뀌었다</span></li></ol>
+<div class="ans b3"><p class="lab">정답</p><p class="av">(2) 미발생으로 변함</p><p class="as">공식 샘플 분류#2 정답</p></div></div>
+<div class="tip b3d"><b>!</b><span>입력 칸 이름은 _IM · _OE · 원핫 이름 (smoking_IM_비흡연) — 원본 이름이 아니다</span></div>
+</aside>
+<footer class="foot">출처: 공식 샘플 분류#2 해설지 문제15 · 문제15 해설 · 모의고사 1~5회 시뮬레이션 문항(8세트 모두)</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">용어 함정 TOP 5</p>
+<h2 class="t">여기서 실제로 틀린다</h2>
+<table class="big-table pat trap"><thead><tr><th>함정</th><th>이렇게 막는다</th><th>근거 (기출)</th></tr></thead><tbody><tr class="row"><td>upper fence를 Q3 + 1.5×IQR로 손계산한다</td><td>화면 툴팁의 upper fence를 그대로 쓴다</td><td>모의고사 1회 문제11 · 계산 15.83 / 화면 13.85</td></tr><tr class="row"><td>“가장 큰 양의 상관”에서 음수를 고른다</td><td>“양의”면 + 값 중 최댓값, “강한”이면 절댓값</td><td>모의고사 1회 문제5 · −0.248 / 0.011</td></tr><tr class="row"><td>오차 지표를 크게 만든다</td><td>MAE · MSE · RMSE는 작을수록</td><td>모의고사 4회 문제11 · MAE 최소</td></tr><tr class="row"><td>원본 열(diet_type)을 읽는다</td><td>가공 뒤엔 _IM · _OE · 원핫 이름의 마지막 열</td><td>모의고사 1회 문제8 · 저장 안 한 실수</td></tr><tr class="row"><td>드롭아웃에 20을 넣는다 · Epochs와 Batch를 바꾼다</td><td>20% → 0.2 · 정의 문장을 이름으로 바꾼다</td><td>모의고사 5회 문제15 · 2회 문제15</td></tr></tbody></table>
+<footer class="foot">출처: 모의고사 1·2·4·5회 정답 및 풀이의 함정 항목</footer>
+</section>
+<section class="slide" data-builds="0">
+<p class="eyebrow">시험장 용어 한 장</p><div class="badges"><span class="kind mem">암기</span></div>
+<h2 class="t">문제의 한글에서 화면의 영어로</h2>
+<div class="two"><table class="big-table pat"><thead><tr><th>문제에서 (한글)</th><th>화면에서 (영어)</th></tr></thead><tbody><tr class="row"><td>표준편차</td><td>sd</td></tr><tr class="row"><td>중앙값 · 중위수</td><td>median</td></tr><tr class="row"><td>1 · 3사분위수</td><td>q1 · q3</td></tr><tr class="row"><td>이상치가 아닌 값의 상한선</td><td>upper fence</td></tr><tr class="row"><td>이상치 중 가장 큰 값</td><td>max (점 위)</td></tr><tr class="row"><td>사분위 범위</td><td>IQR = q3 − q1</td></tr><tr class="row"><td>상관계수</td><td>히트맵 z</td></tr><tr class="row"><td>결측 개수 · 비율</td><td>missing · missing(%)</td></tr><tr class="row"><td>최빈값 · 고객의 수</td><td>최빈값 표 (값 · 빈도 · 비율)</td></tr><tr class="row"><td>결측 대체한 열</td><td>_IM</td></tr></tbody></table><table class="big-table pat"><thead><tr><th>문제에서 (한글)</th><th>화면에서 (영어)</th></tr></thead><tbody><tr class="row"><td>정밀도 · 재현율</td><td>Prec. · Recall</td></tr><tr class="row"><td>설명력</td><td>R2 (클수록)</td></tr><tr class="row"><td>오차 (평균절대 · 평균제곱)</td><td>MAE · MSE (작을수록)</td></tr><tr class="row"><td>이웃의 수</td><td>n_neighbors</td></tr><tr class="row"><td>전체 데이터를 학습하는 횟수</td><td>Epochs</td></tr><tr class="row"><td>가중치 업데이트에 쓰는 묶음</td><td>Batch Size</td></tr><tr class="row"><td>과적합 방지 · 뉴런 제외</td><td>드롭아웃 (0.2)</td></tr><tr class="row"><td>상위 5개 영향 변수</td><td>변수 영향도 확인</td></tr><tr class="row"><td>조건이 달라질 때 결과</td><td>시뮬레이션</td></tr><tr class="row"><td>클래스별 recall · f1</td><td>Classification Report</td></tr></tbody></table></div>
+<footer class="foot">정리: 공식 샘플 3세트 + 모의고사 5회 · 교재 4강 p.71–75 · 5강 p.77~ · 6강 p.97~</footer>
+</section>
+<div id="hot"></div>
+<div id="nav"><button type="button" id="prev" aria-label="이전">&#8592;</button><button type="button" id="next" aria-label="다음">&#8594;</button></div>
+<div id="pg">1 / 41</div>
+<div id="notes"><small>발표자 노트 (N)</small><p id="notetext"></p></div>
+</div>
+<script>
+(function(){
+var NOTES=["오늘은 단어 시험이 아니에요. 시험 문제는 한글로 쓰여 있고, 답은 화면의 영어 이름 옆에 있습니다. \"표준편차가 가장 큰 변수\"를 읽으면 손이 sd 칸으로 가야 해요. 이 짝을 오늘 끝냅니다. 질문: \"재현율\"은 화면 어디에 있죠? (3초) Recall입니다. 그런 식으로 41장 갑니다.", "이 장의 약속이에요. 15문항 중 평균 열한 문항이 오늘 보는 용어를 읽어야 풀려요. 표의 오른쪽 숫자는 8세트 중 몇 세트에서 나왔는지입니다. 기초정보, 박스차트, 전처리, 지표, 딥러닝, 활용은 여덟 세트에 전부 나왔어요. 인코딩과 이상치 행 제거는 한 번뿐이라 짧게 갑니다. 질문: 8세트 전부 나온 묶음이 몇 개죠? (3초) 여섯 개입니다. 많이 나온 것부터 길게 갑니다.", "기초정보분석을 열면 변수마다 표가 나옵니다. 숫자 변수는 기술통계, 분위수, 최빈값 이렇게 표 세 개와 히스토그램이에요. 글자 변수, 그러니까 object는 기술통계와 최빈값, 그리고 바차트. 그래서 범주형에서는 평균이나 표준편차를 찾지 않습니다. 교재 4강 71쪽에서는 표준편차를 std로 쓰지만 화면은 sd예요. 질문: 문자 변수의 평균을 구하라는 문제가 나올 수 있을까요? (3초) 없어요, 표에 칸이 없으니까요.", "size는 행 수예요. 며칠, 몇 명, 몇 건, 이렇게 단위만 바뀌어서 모의고사 2회, 3회, 5회에 하나씩 나왔습니다. 결측이 있는 열의 개수를 쓰면 안 돼요. distinct는 서로 다른 값의 종류 수. 이게 전체 행 수와 같으면, 그러니까 distinct 퍼센트가 100이면 식별자입니다. 모델에서 빼야 해요. 질문: 흡연 상태가 세 종류면 distinct는? (3초) 3, 그리고 원핫을 하면 열이 세 개 생깁니다.", "missing은 개수, 괄호 퍼센트가 붙으면 비율입니다. 분류2 문제7은 결측 개수가 가장 큰 칼럼이라 1,422, 모의고사 3회는 비율을 물었어요. 묻는 게 수냐 비율이냐, 이것만 구분하세요. zeros는 화면에는 있지만 여덟 세트에서 한 번도 안 물었어요. 그래도 화면에서 이름을 알아볼 수 있으면 됩니다. 질문: 결측이 가장 많은 칼럼을 찾을 땐 어떻게 하죠? (3초) 칼럼을 하나씩 눌러 보며 최댓값 후보를 기억합니다.", "여기서부터가 많이 나오는 구간이에요. 평균 mean, 중앙값 median, 표준편차 sd. 모의고사 5회는 sd라는 말을 한 번도 안 쓰고 \"평균을 기준으로 얼마나 퍼져 있는지\"라고 물었어요. 문장을 보고 sd로 번역해야 합니다. median은 기술통계 표에도, 분위수 표에도, 박스 툴팁에도 있어요. 값은 같아요. 교재 71쪽은 std, 화면은 sd. 질문: \"퍼져 있는 정도\"를 나타내는 칸은? (3초) sd입니다.", "maximum은 모의고사 2회처럼 \"가장 많았던 날의 사용량\"으로 나와요. 그런데 \"정상 거래 중 가장 높은\"처럼 조건이 붙으면 기초정보가 아니라 박스차트로 가야 합니다. 합계 sum과 왜도 skewness는 여덟 세트에서 한 번도 안 물었어요. 왜도가 2.65면 오른쪽으로 꼬리가 길다, 이 정도만 알면 됩니다. 질문: min과 minimum은 다른 값일까요? (3초) 같은 값입니다, 표만 두 개예요.", "q1은 아래서 25퍼센트 지점, q3는 75퍼센트 지점이에요. 박스차트의 상자 아랫변과 윗변이 바로 이 둘입니다. 그래서 q1, q3는 박스차트 문제로 이어져요. 5th와 95th는 5퍼센트, 95퍼센트 지점인데 출제는 한 번도 없었어요. 이 변수는 대부분이 0이라서 q1부터 q3까지 전부 0.00이고 95th만 17이에요. 질문: q3가 3이라는 건 무슨 뜻이죠? (3초) 75퍼센트가 3 이하라는 뜻입니다.", "범주형 변수의 최빈값 표는 값, 빈도, 비율 세 칸이에요. 공식 샘플 회귀 문제4, VVIP 고객이 몇 명이냐는 빈도 칸의 719입니다. 같은 줄에 7.99퍼센트가 있어요. 수를 묻는지 비율을 묻는지, 단위를 먼저 보세요. 모의고사 4회, 5회는 \"최빈값 비율이 가장 큰 변수\"처럼 비율 칸을 비교하게 했습니다. 교재 72쪽은 이걸 count, distinct, top, freq로 설명해요. 질문: 90퍼센트 이상 몰린 변수는 모델에 넣을까요? (3초) 빼는 쪽이 정답이었습니다.", "정리합니다. 시험 문장은 항목 이름을 거의 안 써요. 퍼진 정도는 sd, 가장 많았던 날은 maximum, 몇 명은 size, 차지하는 비율은 missing 퍼센트, 몰려 있다는 최빈값 비율, 고객의 수는 최빈값 빈도. 여섯 줄을 눈으로 한 번만 읽으세요. 이 단원에서 모의고사 기준 두세 문항을 가져갑니다. 질문: \"몇 건의 거래 기록\"은 어느 항목이죠? (3초) size입니다.", "박스 위에 마우스를 올리면 괄호 안에 범주 이름과 항목 이름이 나와요. 위에서부터 max, upper fence, q3, median. 이 중 헷갈리는 게 upper fence예요. \"이상치가 아닌 값의 상한선\"이라고 써도 upper fence, \"이상치 기준값\"이라고 써도 upper fence입니다. 같은 걸 표현만 바꿔 물어요. max는 이상치 점까지 포함한 가장 큰 값이라 fence보다 큽니다. 질문: 이상치 중 가장 큰 값은 fence일까요 max일까요? (3초) max입니다.", "아래쪽 세 개는 q1, lower fence, min이에요. 이 그림은 아래 이상치가 없어서 lower fence와 min이 둘 다 55입니다. 그리고 IQR. 화면에는 IQR이라는 칸이 없어요. q3 빼기 q1을 손으로 빼야 합니다. 117 빼기 86은 31. 기억하세요, Q3 빼기 Q1이에요. 질문: 상자가 가장 높은 범주의 IQR은 어떻다? (3초) 가장 큽니다, 상자 높이가 IQR이니까요.", "여섯 줄이에요. IQR 기준 이상치가 OO보다 크다, 이상치가 아닌 값의 상한선, 둘 다 upper fence입니다. 이상치 중 가장 큰 값은 max. 사분위가 가장 낮다면 q1. IQR은 q3 빼기 q1. 중앙값은 median. 질문: \"이상치 중 가장 큰 값\"에서 upper fence 값을 쓰면? (3초) 오답입니다. 점 위에 올려서 max를 읽어야 해요.", "여기서 이 단원 마무리 문제 하나. 상자 높이 비교예요. q3 117, q1 86, 그러면 IQR 31. 그런데 팁 보세요. 117 더하기 1.5 곱하기 31은 163.5인데 화면의 upper fence는 163이에요. 경계 안에 들어오는 실제 값 중 가장 큰 값이 수염 끝이라서요. 모의고사 1회 11번도 계산하면 15.83, 화면은 13.85였고 정답은 화면 값입니다. 질문: 계산값과 화면 값이 다르면 어느 쪽? (3초) 화면입니다.", "히트맵 칸의 숫자가 상관계수예요. 마이너스 1에서 1 사이이고 피어슨, 보통 말하는 상관계수입니다. 마우스를 올리면 x, y, z 세 줄이 나오는데 z가 값이에요. 소수점 여섯 자리까지 나오지만 문제는 보통 셋째 자리를 요구해서 0.801이 정답입니다. 대각선은 항상 1이에요. 자기 자신이니까요. 정답 후보가 아닙니다. 교재 74쪽 히트맵 설명 참고하세요. 질문: 모의고사 2회처럼 보기에 season이 있으면? (3초) 범주형이라 히트맵에 없어요, 지웁니다.", "표현이 세 가지예요. 가장 큰 양의 상관은 플러스 값 중 최대. 가장 큰 음의 상관은 마이너스 값 중 절댓값이 최대, 그러니까 가장 작은 값. 가장 강한 상관은 부호를 무시한 절댓값 최대. 모의고사 1회는 건강 점수가 마이너스 0.248로 가장 세지만 양의 상관을 물었으니 정답은 0.011인 화면 사용 시간이에요. 질문: \"가장 큰 음의 상관\"에서 −0.47과 −0.02 중 정답은? (3초) −0.47입니다.", "가공 메뉴는 결측값 대체, Scale 조정, 데이터 변환, 데이터 필터링 네 칸입니다. 그리고 끝에 가공데이터 저장. 결측 대체는 여덟 세트 전부 나오고, 변환과 필터링은 새 샘플인 분류2에서 한 번씩만 나왔어요. 스케일링은 여덟 세트 모두 \"불필요\"라고 적혀 있어서 안 건드립니다. 전처리에서 틀리면 뒤에 모델 문제가 줄줄이 틀려요. 질문: 보기만 누르고 적용을 안 누르면? (3초) 아무것도 안 바뀝니다.", "네 가지예요. mean, median, most_frequent, constant. 평균과 중앙값은 숫자 변수에만 쓸 수 있고, 최빈값은 글자도 되고 숫자도 돼요. 모의고사 5회는 숫자 변수에도 최빈값을 쓰게 했습니다. 상수는 모의고사 4회의 Auto, 5회의 PC처럼 문제가 정해 준 글자를 그대로 넣어요. 여덟 세트 모두 결측 대체 문항이 있습니다. 질문: 수치형은 평균일까요 중앙값일까요? (3초) 문제마다 달라요, 지시를 읽으세요.", "이름 끝에 붙는 글자가 처리 이력입니다. _IM은 결측을 채운 새 열, _OE는 순서 인코딩한 열, 원핫은 원본 이름 뒤에 범주 이름이 붙어요. 그리고 저장하면 데이터 이름이 processed로 끝납니다. 분류2 문제15 시뮬레이션은 입력 칸 이름이 전부 이 이름이에요. 원본 이름 칸을 찾아 헤매면 안 됩니다. 질문: 한 변수에 처리를 두 번 했으면 어느 열을 쓰죠? (3초) 가장 마지막 이름입니다.", "분류2 문제10이에요. 순서 인코딩 대상이 세 개, 한 변수당 열이 하나니까 세 개. 원핫 대상은 흡연 상태 하나인데 범주가 세 종류라서 열이 세 개. 합쳐서 여섯. 정답 6개입니다. sklearn 문서도 순서 인코더는 변수당 정수 열 하나, 원핫은 범주마다 이진 열 하나라고 해요. 딥러닝의 sparse는 같은 이름이지만 설정칸이에요. 범주형 입력을 하나하나 sparse로 바꾸라는 지시가 여덟 세트에 다 있습니다. 질문: 범주가 네 개인 변수를 원핫하면? (3초) 열 네 개.", "스케일링은 두 가지만 알면 돼요. 최소 최대로 0에서 1에 맞추는 Min-Max, 평균 0 표준편차 1로 맞추는 Standard. 그런데 여덟 세트 모두 문제 첫머리에 \"별도의 스케일링 처리 불필요\"라고 적혀 있어요. 건드리지 말라는 뜻입니다. 질문: 이 지시를 무시하고 스케일링을 하면? (3초) 값이 달라져 답이 틀립니다. 새 샘플에서 스케일링이 나올 가능성은 열어 두되, 지금은 이름만 알면 충분합니다.", "새 샘플에 처음 들어온 유형이에요. 데이터 필터링에서 iqr_filter를 고르고 multiplier를 1.5로. 보기를 눌러 제거될 행을 확인하고 적용합니다. 40,000행이 39,463행으로 줄어요. 행 삭제는 새 열을 만들지 않아서 이후 통계는 원래 이름 hdl로 읽습니다. 대상이 HDL 콜레스테롤이라는 것 꼭 확인하세요. 질문: 열을 지우는 버튼과 행을 지우는 메뉴는 같을까요? (3초) 달라요, 필터링이 행입니다.", "결과표 열 이름이 곧 지표 이름이에요. Accuracy, AUC, Recall, Prec., F1. 한글로 정밀도라고 쓰면 Prec. 열, 재현율이라고 쓰면 Recall 열입니다. 정밀도는 참이라 한 것 중 진짜 참, 재현율은 진짜 참 중에서 찾아낸 것. F1은 둘의 조화평균이에요. 질문: \"재현율\"은 어느 열? (3초) Recall입니다. 한글로 문제가 나오고 화면은 영어니까, 이 짝이 오늘의 핵심이에요.", "AUC는 ROC 곡선 아래 면적이에요. 1에 가까울수록 좋습니다. 분류2 문제11은 LightGBM이 0.8685로 가장 커서 정답이었어요. 화면의 sort를 AUC로 바꿔 두면 1등이 맨 위로 올라옵니다. Kappa, MCC, TT는 읽을 필요 없어요. 여덟 세트에서 한 번도 안 물었습니다. 질문: 열이 아홉 개나 되는데 다 외워야 할까요? (3초) 문제에 나온 지표 이름 하나만 찾으세요.", "혼동행렬 한 장이에요. 분류2 문제13 딥러닝 결과 로그의 숫자를 그대로 썼습니다. 미발생을 기준으로 맞게 찾은 5197, 놓친 286, 잘못 찾은 1166, 맞게 거른 1187. 정확도는 대각선 두 개 더한 것을 전체로 나눠 0.8147. 정밀도는 세로, 재현율은 가로. F1은 0.8774, 문제 정답은 소수 셋째 자리까지 0.877이에요. 화면 로그의 accuracy, precision, recall, f1_score와 똑같이 나옵니다. 질문: 정밀도는 가로로 읽을까요 세로로 읽을까요? (3초) 예측 열, 세로입니다. 이 표는 AI 모델 활용 차트 보기에도 탭으로 있어요.", "새 샘플의 신유형이에요. AI 모델 활용에서 저장한 모델을 고르고 모델 학습 결과 탭의 Classification Report. 가로는 precision, recall, f1-score, 세로는 클래스예요. 문제가 \"미발생 클래스의 Recall\"이라고 하면 미발생 행의 recall 칸, 0.9338을 읽어 셋째 자리로 0.934. 클래스 이름부터 정하세요. 다른 클래스 행을 읽으면 틀립니다. support는 클래스의 실제 표본 수예요. 질문: \"발생 클래스의 recall\"이면? (3초) 아래 행, 0.461입니다.", "회귀는 분류와 열이 달라요. MAE, MSE, RMSE, R2. 앞의 셋은 이름 끝이 에러, 오차예요. 오차는 작을수록 좋습니다. R2만 설명력이라 1에 가까울수록 좋아요. 공식 샘플 회귀 문항11은 세 모델 중 MAE가 가장 낮은 랜덤 포레스트가 정답이었어요. 질문: MAE가 가장 큰 모델이 정답일까요? (3초) 아니요, 가장 작은 모델입니다. 모의고사 4회의 함정이 정확히 이거예요.", "점수표 숫자는 크면 좋은 것과 작으면 좋은 것, 딱 두 종류예요. 이름에 에러, 오차가 들어가면 작을수록. 나머지는 클수록. 이 한 줄이면 모델 고르기 문제 여섯 개를 처리합니다. 질문: R2는 어느 쪽? (3초) 클수록, 1에 가까울수록입니다. 이 단원에서 모의고사 기준 두 문항 확보예요.", "모델은 여섯 개 이름만 알면 됩니다. 로지스틱 회귀는 이름에 회귀가 있어도 분류예요, 이게 단골 함정입니다. 선형 회귀는 회귀. KNN, 의사결정나무, 랜덤 포레스트, LightGBM은 분류도 회귀도 되고, 회귀에서는 이름 끝에 Regressor가 붙어요. 화면 목록은 다섯 종이라 XGBoost는 안 나옵니다. 지시대로 고르면 되니까 어떤 모델이 더 좋은지 외울 필요는 없어요. 질문: Logistic Regression은 분류일까 회귀일까? (3초) 분류.", "이웃의 수라는 문장이 n_neighbors예요. KNN을 단독으로 고르면 모델 파라미터 칸이 열리고, 3과 10을 넣어 각각 학습해서 Mean 행의 AUC를 읽습니다. 0.7592와 0.8203, 높은 쪽 0.8203이 정답이고 그 모델을 저장해야 뒤 문제에서 씁니다. sklearn 기본값은 5예요. 질문: 모델을 세 개 고르면 파라미터 칸이 보일까요? (3초) 안 보여요, 하나만 골라야 합니다.", "교차 검증 유형 칸이 두 가지로 나와요. 분류 화면은 기본이 stratifiedkfold, 회귀 화면은 kfold. stratified는 클래스 비율을 조각마다 같게 맞춘다는 뜻이에요. 모의고사 1회는 fold 수를 2로 바꾸라고 했어요. 슬라이더나 입력칸에 2를 넣으면 됩니다. 시험에서는 유형 이름을 외우기보다 지시가 있으면 그 칸을 찾아 바꾸는 게 핵심이에요. 질문: fold 수 기본값은? (3초) 10입니다.", "딥러닝 설정칸 중 가장 많이 나오는 세 개예요. Epochs는 전체 데이터를 몇 바퀴 도느냐, Batch Size는 한 번에 몇 개씩 떠먹느냐, Early Stop은 몇 번 연속 안 나아지면 멈추느냐. Keras 문서도 batch size를 \"가중치 한 번 갱신에 쓰는 샘플 수\"라고 설명합니다. 여덟 세트 모두 Epochs와 Batch Size 값을 지시했고, 고도화 문제에서는 이름 대신 설명이 나와요. 질문: 배치를 절반으로 줄이면 갱신 횟수는? (3초) 두 배.", "드롭아웃은 학습할 때 뉴런을 무작위로 꺼서 과적합을 막아요. Keras 문서 정의 그대로입니다. 입력은 비율이라 20퍼센트면 0.2, 20을 넣으면 안 돼요. FC 레이어 수는 은닉층이 몇 겹인지, 크기는 한 층에 노드가 몇 개인지. 활성함수는 분류면 softmax, 회귀면 relu가 기본이고, FC 활성함수는 은닉층용이라 문제가 그렇게 쓸 때만 바꿔요. 질문: 드롭아웃 20퍼센트를 칸에 어떻게 쓰죠? (3초) 0.2.", "학습이 끝나면 로그 맨 아래를 한 번 보세요. 얼리 스탑핑 문구와 best validation model epoch. 이 화면은 Epochs 20으로 설정했는데 5번 연속 개선이 없어서 15에서 멈췄고, 가장 좋았던 건 10번째예요. 여덟 세트에는 문항이 없지만 고도화에서 epoch를 늘릴지 정할 때 이 줄이 힌트가 됩니다. best가 마지막이면 epoch를 늘리면 좋아지고, best가 초반이면 늘려도 소용없어요. 질문: best가 10번째인데 Epochs를 40으로 늘리면 좋아질까요? (3초) 또 같은 곳에서 멈춥니다.", "딥러닝 결과는 오른쪽 로그에 텍스트로 나와요. 위쪽에 train, validation, test 손실 표가 있고, 맨 아래 evaluation에 지표가 있습니다. 시험은 MSE라고 묻는데 화면은 mean_squared_error라고 풀네임으로 써요. 이 모델은 0.4780. 손실 함수가 MSE라서 loss와 같은 값이 나옵니다. 질문: MAE는 화면에 뭐라고 나올까요? (3초) mean_absolute_error입니다.", "학습곡선은 epoch마다 손실을 이은 선이에요. 파란 train은 계속 내려가는데 노란 validation이 내려가다 다시 올라가면 과적합입니다. 학습 데이터에만 맞춰진 거예요. 올라가기 시작한 지점이 best epoch이고, Early Stop이 5 epoch를 더 기다렸다 멈춥니다. 이 그림은 도식이에요, 실제 값이 아닙니다. 실제 화면에서는 차트 보기에서 이 곡선을 볼 수 있어요. 질문: 과적합을 막는 파라미터는? (3초) 드롭아웃입니다. 고도화 문제의 단골 답이에요.", "고도화 문제는 파라미터 이름을 안 쓰고 정의로 풀어 써요. 과적합을 방지하는 파라미터는 드롭아웃, 1회 학습 시 가중치 업데이트에 쓰는 건 배치 사이즈, 전체 데이터를 학습하는 횟수는 에포크, 뉴런을 무작위로 제외하는 비율도 드롭아웃. 두 개를 한꺼번에 바꾸라는 문제도 있으니 바꾼 개수를 세세요. 20퍼센트는 0.2. 질문: \"학습률\"은 화면에서 뭐죠? (3초) Learning Rate입니다.", "모델 활용 메뉴에서 작업 데이터와 저장한 모델을 고르고 변수 영향도 확인. 막대 다섯 개가 상위 다섯 변수예요. 여덟 세트 중 일곱 세트에 나왔어요. 문제는 \"해당하는\"과 \"해당하지 않는\", 둘 중 하나입니다. 읽을 때 부정이 들어 있는지 꼭 체크하세요. 아래 값 표에는 영향도 0.0000인 변수도 나오니 값이 아니라 막대 순서로 보세요. 질문: 모델을 저장 안 했으면 영향도를 볼 수 있을까요? (3초) 없어요, 딥러닝 뒤에 모델 저장이 필수입니다.", "시뮬레이션은 조건을 넣고 결과를 보는 기능이에요. 분류2 문제15는 기준 조건을 다 넣으면 발생, 혈당 하나만 180에서 90으로 바꾸면 미발생이 돼요. 입력 칸 이름이 전부 가공된 이름이라서 원본 이름 칸을 찾아 헤매면 안 됩니다. 값 하나라도 잘못 넣으면 결과가 바뀌니 칸 이름, 문제의 값, 입력한 값을 손가락으로 짚으세요. 여덟 세트 모두 나온 유형이에요. 질문: \"조건이 달라질 때 결과\"는 어느 메뉴? (3초) 시뮬레이션.", "용어 함정 다섯 개만 가져가세요. 화면 값을 계산으로 대체하지 않기, 양의 상관과 강한 상관 구분, 오차는 작을수록, 가공 뒤에는 새 이름, 드롭아웃은 소수. 이 다섯이 모의고사 풀이에서 실제로 반복해서 지적된 실수들이에요. 질문: 가장 위 함정의 정답은 15.83일까요 13.85일까요? (3초) 13.85, 화면 값입니다.", "마지막 한 장이에요. 왼쪽은 분석과 전처리, 오른쪽은 모델과 딥러닝. 한글 문장에서 화면의 영어 이름으로 곧장 번역되면 반은 맞은 거예요. 이 한 장을 시험 전에 한 번만 소리 내어 읽으세요. 숙제는 하나. 공식 샘플 세 세트를 풀면서 문제 문장에 밑줄 치고 오른쪽 칸의 영어 이름을 옆에 적어 보세요. 한 번에 합격하세요. 방금 이 장에서 기출 기준 열한 문항을 확보했습니다."];
+var stage=document.getElementById('stage');
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var cur=0,b=0,timers=[];
+// 일반 슬라이드 클래스와 들어오기 순서
+slides.forEach(function(s){
+  if(!s.classList.contains('ex')&&!s.classList.contains('sec')&&!s.classList.contains('cover')&&!s.classList.contains('term'))s.classList.add('flow');
+  var k=0;[].forEach.call(s.children,function(c){if(c.tagName==='FOOTER')return;if(c.classList.contains('freq')||c.tagName==='TABLE'||c.classList.contains('sum')||c.classList.contains('quotes')||c.classList.contains('lines')||c.classList.contains('badges')||c.classList.contains('tbot')||c.classList.contains('tlist'))return;c.classList.add('enter','e'+Math.min(5,++k));});
+});
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')';}
+addEventListener('resize',fit);fit();
+function later(fn,ms){timers.push(setTimeout(fn,ms));}
+function clearT(){timers.forEach(clearTimeout);timers=[];}
+function camInfo(s){
+  var cam=s.querySelector('.cam');if(!cam)return null;
+  var fr=cam.parentNode,FW=fr.clientWidth,FH=fr.clientHeight;var w=+cam.dataset.w,h=+cam.dataset.h,s0=Math.min(FW/w,FH/h),dw=w*s0,dh=h*s0;
+  return {cam:cam,w:w,h:h,s0:s0,dw:dw,dh:dh,l:(FW-dw)/2,t:(FH-dh)/2,fw:FW,fh:FH};
+}
+function layoutCam(s){var c=camInfo(s);if(!c)return;var st=c.cam.style;st.left=c.l+'px';st.top=c.t+'px';st.width=c.dw+'px';st.height=c.dh+'px';st.transform='none';}
+function zoom(s,on){
+  var c=camInfo(s);if(!c)return;
+  if(!on){c.cam.style.transform='none';return;}
+  var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9,any=false;
+  [].forEach.call(s.querySelectorAll('.mk[data-ph="2"]'),function(m){var v=m.dataset.box.split(',').map(Number);any=true;x1=Math.min(x1,v[0]);y1=Math.min(y1,v[1]);x2=Math.max(x2,v[2]);y2=Math.max(y2,v[3]);});
+  if(!any)return;
+  var bw=(x2-x1)*c.s0,bh=(y2-y1)*c.s0,fx=(x1+x2)/2*c.s0,fy=(y1+y2)/2*c.s0;
+  var FW=c.fw,FH=c.fh;var z=Math.min(FW/(bw+380),FH/(bh+300),1.8);z=Math.max(z,1.1);
+  function axis(F,D,L,f){var tx=F/2-L-f*z;if(D*z>=F){tx=Math.min(-L,Math.max(F-L-D*z,tx));}else{tx=(F-D*z)/2-L;}return tx;}
+  var tx=axis(FW,c.dw,c.l,fx),ty=axis(FH,c.dh,c.t,fy);
+  c.cam.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';
+}
+function countUp(el){
+  var to=parseFloat(el.dataset.to),dec=+el.dataset.dec,suf=el.dataset.suf||'',t0=null;
+  function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(f);else el.textContent=el.dataset.to+suf;}
+  requestAnimationFrame(f);
+}
+function items(s,ph){ // 번호 순서대로 [표시, 단계]
+  var out={};
+  [].forEach.call(s.querySelectorAll('.mk[data-ph="'+ph+'"]'),function(m){var n=m.querySelector('.bd text');var k=n?+n.textContent:99;(out[k]=out[k]||[]).push(m);});
+  [].forEach.call(s.querySelectorAll('li[data-ph="'+ph+'"]'),function(li){var k=+li.querySelector('.n').textContent;(out[k]=out[k]||[]).push(li);});
+  return Object.keys(out).map(Number).sort(function(a,b){return a-b;}).map(function(k){return out[k];});
+}
+function hasPh1(s){return !!s.querySelector('[data-ph="1"]');}
+function setState(s,bb,animate){
+  clearT();
+  if(s.classList.contains('term')){
+    var tr=[].slice.call(s.querySelectorAll('.trow')),mk=[].slice.call(s.querySelectorAll('.mk')),nT=tr.length;
+    tr.forEach(function(r,i){r.classList.toggle('on',bb>i);r.classList.toggle('cur',bb===i+1);});
+    mk.forEach(function(m){m.classList.toggle('on',bb>+m.dataset.row);});
+    var tb=s.querySelector('.tbot');if(tb)tb.classList.toggle('on',bb>nT);
+    return;
+  }
+  if(s.classList.contains('ex')){
+    [1,2].forEach(function(ph){
+      var groups=items(s,ph),show=bb>=ph;
+      if(!show){groups.forEach(function(g){g.forEach(function(e){e.classList.remove('on');});});return;}
+      if(!animate||bb!==ph){groups.forEach(function(g){g.forEach(function(e){e.classList.add('on');});});return;}
+      var base=ph===2?1050:150;
+      groups.forEach(function(g,i){later(function(){g.forEach(function(e){e.classList.add('on');});},base+i*620);});
+    });
+    zoom(s,bb>=2);
+    var a=s.querySelector('.ans'),tp=s.querySelector('.tip');
+    if(bb>=3){
+      if(animate&&bb===3){a.classList.add('on');var c=a.querySelector('.count');if(c)countUp(c);later(function(){tp.classList.add('on');},900);}
+      else{a.classList.add('on');tp.classList.add('on');}
+    }else{a.classList.remove('on');tp.classList.remove('on');}
+  }else{
+    var rows=[].slice.call(s.querySelectorAll('.row'));
+    var gap=rows.length>12?90:260;
+    rows.forEach(function(r,i){if(animate&&bb===0)later(function(){r.classList.add('on');},500+i*gap);else r.classList.add('on');});
+    [].forEach.call(s.querySelectorAll('.b1'),function(e){e.classList.toggle(e.classList.contains('one')?'on':'lit',bb>=1);});
+    [].forEach.call(s.querySelectorAll('.b2'),function(e){e.classList.toggle('on',bb>=2);});
+  }
+}
+function builds(s){return +s.dataset.builds||0;}
+function go(i,bb,animate){
+  if(i<0||i>=slides.length)return;
+  slides.forEach(function(s,k){s.classList.toggle('cur',k===i);s.classList.toggle('past',k<i);});
+  cur=i;b=bb;var s=slides[i];layoutCam(s);
+  if(!animate){var cam=s.querySelector('.cam');if(cam){cam.style.transition='none';}}
+  setState(s,b,animate);
+  var cam2=s.querySelector('.cam');if(cam2&&!animate){cam2.getBoundingClientRect();cam2.style.transition='';}
+  document.getElementById('pg').textContent=(i+1)+' / '+slides.length;
+  document.getElementById('notetext').textContent=NOTES[i]||'';
+  if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
+}
+function next(){var s=slides[cur];if(b<builds(s)){b++;if(s.classList.contains('ex')&&b===1&&!hasPh1(s))b=2;setState(s,b,true);}else if(cur<slides.length-1)go(cur+1,0,true);}
+function prev(){var s=slides[cur];if(b>0){b--;if(s.classList.contains('ex')&&b===1&&!hasPh1(s))b=0;setState(s,b,false);}else if(cur>0){var p=slides[cur-1];go(cur-1,builds(p),false);}}
+addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next();}
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+  else if(k==='Home'){go(0,0,true);}else if(k==='End'){go(slides.length-1,0,true);}
+  else if(k==='n'||k==='N'){document.getElementById('notes').classList.toggle('show');}
+});
+document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();next();});
+document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();prev();});
+stage.addEventListener('click',function(e){if(e.target.closest('#nav')||e.target.closest('#notes')||e.target.closest('a'))return;next();});
+var h=parseInt((location.hash||'').slice(1),10);
+go(h>0&&h<=slides.length?h-1:0,0,true);
+})();
+</script>
+</body>
+</html>

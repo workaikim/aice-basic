@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그래프 고르기 트레이너 · AICE Basic</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --tint:#eef2fb; --tint2:#e6ecf8;
+  --ink:#0d1420; --ink2:#2c3644; --muted:#5d6878; --dim:#8b95a3; --line:#e3e7ee;
+  --accent:#2f5bff; --accent-ink:#1d3fd6; --accent-soft:rgba(47,91,255,.08);
+  --teal:#00a99a; --amber:#f5b72e; --amber-soft:#fff4d6;
+  --shadow:0 1px 2px rgba(13,20,32,.04),0 12px 32px -18px rgba(13,20,32,.22);
+  --shadow-lg:0 2px 6px rgba(13,20,32,.05),0 40px 80px -40px rgba(23,45,120,.35);
+  --font:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --r:20px;
+  --bad:#e5484d; --good:#12a150;
+  --pos:#8e1b4f; --neg:#1f4fd1;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+html.proj{font-size:24px}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--accent-ink);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(247,248,250,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.back{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.back:hover{color:var(--accent-ink)}
+.prog{flex:1;height:8px;background:var(--tint2);border-radius:99px;overflow:hidden;min-width:60px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#6f8dff);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.stat{font-size:.8rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat b{color:var(--ink);font-size:1rem}
+.combo{font-weight:800;color:var(--accent);font-size:.85rem;opacity:0;transform:scale(.6);transition:.3s;white-space:nowrap}
+.combo.on{opacity:1;transform:scale(1)}
+.combo.hot{color:#ff5a1f;animation:pulse .6s ease}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;height:36px;min-width:36px;padding:0 10px;cursor:pointer;font-size:.8rem;color:var(--ink2)}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* screens */
+.screen{display:none;padding:28px 0 60px}
+.screen.on{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.25)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.shake{animation:shake .4s}
+
+/* intro */
+.hero{text-align:center;padding:30px 0 10px}
+.kicker{display:inline-block;font-size:.75rem;letter-spacing:.12em;color:var(--accent-ink);background:var(--accent-soft);padding:6px 12px;border-radius:99px;font-weight:700}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:18px 0 10px;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(47,91,255,.22) 0);padding:0 4px}
+.hero p{color:var(--muted);margin:0 auto;max-width:560px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;opacity:0;animation:rise .6s forwards}
+.rule:nth-child(2){animation-delay:.12s}.rule:nth-child(3){animation-delay:.24s}
+.rule:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.rule svg{width:100%;height:92px;display:block;margin-bottom:12px}
+.rule .words{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rule .words span{font-size:.75rem;background:var(--amber-soft);color:#8a5a00;padding:3px 9px;border-radius:99px;font-weight:600}
+.rule h3{margin:0;font-size:1.15rem}
+.rule h3 small{display:block;color:var(--muted);font-size:.78rem;font-weight:500;margin-top:2px}
+.start-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:14px 26px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 12px 24px -12px rgba(47,91,255,.7)}
+.btn.primary:hover{background:var(--accent-ink)}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink2)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.note{font-size:.78rem;color:var(--dim);text-align:center;margin-top:18px}
+
+/* question */
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.badge{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--tint);color:var(--accent-ink)}
+.qnum{font-size:.8rem;color:var(--muted)}
+.qtext{font-size:1.35rem;font-weight:700;line-height:1.5;letter-spacing:-.01em;margin:4px 0 14px}
+.qtext code,.mono{font-family:var(--mono);font-size:.88em;background:var(--tint);padding:1px 6px;border-radius:6px;color:var(--accent-ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.chip{font-size:.72rem;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:4px 8px;display:flex;gap:6px;align-items:baseline}
+.chip b{font-family:var(--mono);font-weight:600;font-size:.95em}
+.chip span{color:var(--muted)}
+.chip i{font-style:normal;font-family:var(--mono);font-size:.85em;padding:0 5px;border-radius:5px}
+.chip i.num{background:#e5f6f3;color:#00776c}
+.chip i.obj{background:var(--amber-soft);color:#8a5a00}
+
+.steps{display:flex;gap:8px;margin-bottom:14px}
+.steps div{flex:1;font-size:.75rem;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--dim);font-weight:600;transition:.3s}
+.steps div.cur{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.steps div.done{color:var(--good);border-color:rgba(18,161,80,.3);background:rgba(18,161,80,.06)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h4{margin:0 0 14px;font-size:1rem}
+.panel h4 small{color:var(--muted);font-weight:500;margin-left:6px;font-size:.8rem}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gcard{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:16px;cursor:pointer;text-align:center;transition:transform .18s,border-color .18s,box-shadow .18s}
+.gcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.gcard svg{width:100%;height:70px}
+.gcard b{display:block;font-size:1.05rem;margin-top:6px}
+.gcard.ok{border-color:var(--good);background:rgba(18,161,80,.06)}
+.gcard.no{border-color:var(--bad);opacity:.55}
+.fb{min-height:1.6em;margin-top:12px;font-size:.9rem;font-weight:600}
+.fb.bad{color:var(--bad)}.fb.good{color:var(--good)}
+
+/* AIDU-like settings */
+.aidu{display:grid;grid-template-columns:220px 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.aidu .side{background:#f3f5f9;border-right:1px solid var(--line);padding:14px;font-size:.78rem}
+.aidu .side .t{font-weight:700;color:var(--muted);margin-bottom:8px;font-size:.72rem;letter-spacing:.05em}
+.aidu .side div.it{padding:7px 10px;border-radius:8px;margin-bottom:4px;color:var(--ink2)}
+.aidu .side div.it.sel{background:var(--accent);color:#fff;font-weight:700}
+.aidu .body{padding:16px;display:grid;gap:14px}
+.field label{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+.field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-family:var(--mono);font-size:.85rem}
+.field select.err,.radio.err{outline:2px solid var(--bad);outline-offset:2px}
+.radios{display:grid;gap:8px}
+.radio{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:.88rem}
+.radio:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.range{display:flex;min-width:0;align-items:center;gap:12px}
+.range input{flex:1;min-width:0;accent-color:var(--accent);height:28px}
+.range output{font-family:var(--mono);font-weight:700;min-width:120px;text-align:right;font-size:.85rem}
+.range output.low{color:var(--bad)}
+.range-note{font-size:.72rem;color:var(--dim);margin-top:4px}
+.warn{display:none;margin-top:10px;background:#fff1f1;border:1px solid #ffc9c9;color:#b3261e;border-radius:12px;padding:12px 14px;font-size:.88rem;font-weight:600}
+.warn.on{display:block;animation:rise .3s}
+.row-end{display:flex;justify-content:flex-end;margin-top:14px;gap:10px}
+
+/* chart + read */
+.read-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.chart-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.chart-box svg{width:100%;height:auto;display:block}
+.chart-cap{font-size:.7rem;color:var(--dim);text-align:right;margin-top:4px}
+.opts{display:grid;gap:8px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;text-align:left;cursor:pointer;font-size:.9rem;transition:.15s;display:flex;gap:10px;align-items:center}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{font-family:var(--mono);font-size:.75rem;color:var(--accent-ink);background:var(--tint);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.opt.ok{border-color:var(--good);background:rgba(18,161,80,.08);font-weight:700}
+.opt.no{border-color:var(--bad);color:var(--bad);opacity:.7}
+.opt:disabled{cursor:default}
+
+/* svg highlight */
+.hlp{opacity:0;transition:opacity .35s}
+.hlp.on{opacity:1}
+.glow{filter:drop-shadow(0 0 6px rgba(47,91,255,.9))}
+.glow-bad{filter:drop-shadow(0 0 6px rgba(229,72,77,.9))}
+.blink{animation:blink 1s ease 2}
+@keyframes blink{50%{opacity:.35}}
+
+/* explain */
+.explain{display:none;border-radius:var(--r);background:linear-gradient(180deg,#fff, #f9fbff);border:1px solid #cfdaff;padding:22px;box-shadow:var(--shadow-lg);margin-top:16px}
+.explain.on{display:block;animation:rise .4s}
+.explain .head{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:800;font-size:1.1rem}
+.explain .sig{font-size:1rem;line-height:1.7;margin:6px 0 12px;color:var(--ink2)}
+.explain mark{background:linear-gradient(transparent 50%,#ffe17a 0);padding:0 2px;color:var(--ink);font-weight:700}
+.explain ul{margin:6px 0 12px;padding-left:20px;color:var(--ink2);font-size:.92rem}
+.tip{background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font-size:.95rem;display:flex;gap:10px;align-items:flex-start}
+.tip b{color:#9fb4ff;white-space:nowrap}
+.trap{background:var(--amber-soft);border-radius:12px;padding:10px 14px;font-size:.88rem;color:#6d4700;margin-bottom:12px}
+
+/* result */
+.res-hero{text-align:center;padding:20px 0}
+.big{font-size:clamp(3rem,10vw,5.5rem);font-weight:900;letter-spacing:-.04em;line-height:1;background:linear-gradient(135deg,var(--accent),#7a5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bar-row{display:grid;grid-template-columns:90px 1fr 60px;gap:10px;align-items:center;margin:10px 0;font-size:.9rem}
+.bar-row .b{height:14px;background:var(--tint2);border-radius:99px;overflow:hidden}
+.bar-row .b i{display:block;height:100%;width:0;border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar-row .v{font-family:var(--mono);text-align:right;font-weight:700}
+.wrong-list{display:grid;gap:8px}
+.wrong-list button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font-size:.86rem}
+.wrong-list button:hover{border-color:var(--accent)}
+.padlet{margin-top:18px;text-align:center;background:var(--amber-soft);border-radius:16px;padding:16px;font-weight:700;color:#6d4700}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.75rem;color:var(--dim);text-align:center}
+footer a{color:var(--muted)}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:800;opacity:0;transition:.35s;z-index:40;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:820px){
+  .rules,.cards3{grid-template-columns:1fr}
+  .rule svg{height:70px}
+  .read-grid,.res-grid{grid-template-columns:1fr}
+  .aidu{display:block}
+  .aidu .body{min-width:0;padding:12px}
+  .range output{min-width:0}
+  .aidu .side{display:none}
+  .qtext{font-size:1.15rem}
+  .stat.hide-m{display:none}
+  .back-t,.proj-t{display:none}
+  .top .wrap{gap:8px;padding:0 12px}
+  .chip span{display:none}
+  .steps div{font-size:.68rem;padding:6px}
+}
+@media (max-width:420px){
+  html{font-size:16px}
+  .cards3{grid-template-columns:repeat(3,1fr);gap:8px}
+  .gcard{padding:10px 6px}.gcard svg{height:44px}.gcard b{font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v2 : 큼직하게 (v1 위에 덮어쓰기) ===== */
+html{font-size:20px}
+.wrap{max-width:1560px;padding:0 clamp(16px,3vw,48px)}
+.top .wrap{height:54px;gap:16px}
+.back{font-size:.8rem}
+.meta{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);white-space:nowrap;margin-left:auto;font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink)}
+.meta .combo{font-size:.78rem}
+.meta .combo:not(.on){display:none}
+.icon-btn{height:30px;min-width:30px;padding:0 6px;border-radius:9px;font-size:.8rem}
+.prog{flex:1;max-width:none}
+.screen{padding:20px 0 40px}
+/* hero / intro */
+.hero h1{font-size:clamp(2.4rem,5vw,4rem)}
+.hero p{font-size:1.2rem;max-width:820px}
+.kicker{font-size:.85rem}
+.rules{gap:24px}
+.rule{padding:28px}
+.rule svg{height:clamp(110px,16vh,170px)}
+.rule .words span{font-size:.9rem;padding:4px 12px}
+.rule h3{font-size:1.5rem}.rule h3 small{font-size:.9rem}
+.btn{font-size:1.15rem;padding:16px 34px;border-radius:16px}
+.btn.big{font-size:1.5rem;padding:20px 28px;flex:1}
+#nextBtn{flex:1.5}
+.note{font-size:.9rem}
+/* sticky question card */
+.qsticky{position:sticky;top:54px;z-index:15;background:var(--bg);padding:10px 0 10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.qhead{margin-bottom:4px}
+.badge{font-size:.85rem;padding:5px 14px}
+.qnum{font-size:.95rem}
+.qtext{font-size:1.5rem;line-height:1.45;margin:2px 0 0;transition:font-size .2s}
+.qsticky.small .qhead{display:none}
+.qsticky.small .qtext{font-size:1.1rem;line-height:1.4}
+.qtext code,.mono{font-size:.85em}
+.qbody{padding-bottom:12px}
+.chips{gap:8px;margin-bottom:20px}
+.chip{font-size:.8rem;padding:5px 10px;border-radius:10px}
+.steps{gap:10px;margin-bottom:16px}
+.steps div{font-size:.95rem;padding:10px 14px}
+.panel{padding:30px;margin-bottom:20px;scroll-margin-top:var(--stk,200px)}
+.panel h4{font-size:1.3rem;margin-bottom:18px}
+.panel h4 small{font-size:.85rem}
+.explain{scroll-margin-top:var(--stk,200px)}
+.cards3{gap:22px}
+.gcard{padding:26px 20px;border-radius:22px}
+.gcard svg{height:clamp(110px,18vh,200px)}
+.gcard b{font-size:1.6rem;margin-top:10px}
+.fb{font-size:1.1rem;min-height:1.8em;margin-top:14px}
+.aidu{grid-template-columns:260px 1fr}
+.aidu .side{font-size:.95rem;padding:18px}
+.aidu .side .t{font-size:.8rem}
+.aidu .side div.it{padding:10px 12px}
+.aidu .body{padding:22px;gap:18px}
+.field label{font-size:.9rem;margin-bottom:6px}
+.field select{font-size:1rem;padding:14px 14px}
+.radio{font-size:1.1rem;padding:16px 18px}
+.range output{font-size:1rem;min-width:170px}
+.range-note{font-size:.85rem}
+.warn{font-size:1.05rem;padding:16px 18px}
+.read-grid{grid-template-columns:1.6fr 1fr;gap:24px}
+.chart-box{padding:14px}
+.chart-cap{font-size:.8rem}
+.opts{gap:12px}
+.opt{font-size:1.2rem;padding:18px 20px;border-radius:14px}
+.opt .k{font-size:.9rem;padding:3px 9px}
+.explain{padding:32px}
+.explain .head{font-size:1.6rem}
+.explain .sig{font-size:1.25rem}
+.explain ul{font-size:1.15rem;padding-left:24px}
+.explain li{margin-bottom:6px}
+.tip{font-size:1.15rem;padding:18px 22px}
+.trap{font-size:1.1rem;padding:14px 18px}
+/* bottom nav */
+.qnav{position:sticky;bottom:0;z-index:15;display:flex;gap:16px;padding:14px 0 16px;background:linear-gradient(180deg,rgba(247,248,250,0),var(--bg) 28%)}
+.qnav .btn:disabled{opacity:.3}
+#nextBtn.ready{animation:pulseBtn 1.4s ease 2}
+@keyframes pulseBtn{50%{box-shadow:0 0 0 8px rgba(47,91,255,.22)}}
+#cfgFields{display:grid;gap:18px}
+/* result */
+.res-grid{gap:24px}
+.bar-row{font-size:1.1rem;grid-template-columns:130px 1fr 70px;margin:14px 0}
+.bar-row .b{height:20px}
+.wrong-list button{font-size:1.1rem;padding:16px 20px}
+.padlet{font-size:1.2rem;padding:22px}
+footer{font-size:.8rem}
+@media (max-width:1000px){.read-grid,.res-grid{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .qtext{font-size:1.3rem}
+  .qsticky.small .qtext{font-size:1rem}
+  .aidu{display:block}
+  .panel,.explain{padding:20px}
+  .btn.big{font-size:1.25rem;padding:16px 16px}
+  .meta .sep{display:none}
+}
+@media (max-height:760px){
+  .qtext{font-size:1.25rem}
+  .qsticky{padding:6px 0}
+  .btn.big{padding:12px 20px;font-size:1.3rem}
+  .qnav{padding:8px 0 10px}
+  .gcard svg{height:90px}
+}
+@media (max-width:420px){html{font-size:17px}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../../index.html">← <span class="back-t">교안</span></a>
+    <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+    <span class="meta"><span id="qCount">0 / 0</span><span class="sep">·</span><span><b id="score">0</b>점</span><span class="combo" id="combo">🔥 0</span><button class="icon-btn" id="muteBtn" title="효과음 켜기/끄기">🔊</button></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ========== INTRO ========== -->
+<section class="screen on" id="intro">
+  <div class="hero">
+    <span class="kicker">AICE BASIC · 시각화 5~10번 대비</span>
+    <h1>문제 한 줄 읽고<br><em>그래프를 고르세요</em></h1>
+    <p>시험의 시각화 문제는 단어 세 개로 갈립니다. 그래프 고르기 → AIDU 설정 → 읽을 값 찾기, 세 단계를 손에 익혀 봅시다.</p>
+  </div>
+  <div class="rules">
+    <div class="rule">
+      <svg viewBox="0 0 200 92" aria-hidden="true" id="ruleHeat"></svg>
+      <div class="words"><span>상관관계</span><span>양의 상관</span><span>음의 상관</span></div>
+      <h3>히트맵<small>Heatmap · 기준 변수 + 보기 변수</small></h3>
+    </div>
+    <div class="rule">
+      <svg viewBox="0 0 200 92" aria-hidden="true" id="ruleBox"></svg>
+      <div class="words"><span>IQR</span><span>사분위수</span><span>중앙값</span><span>이상치</span><span>상한선</span></div>
+      <h3>박스차트<small>Box plot · Y = 수치형</small></h3>
+    </div>
+    <div class="rule">
+      <svg viewBox="0 0 200 92" aria-hidden="true" id="ruleDist"></svg>
+      <div class="words"><span>구간</span><span>범위</span><span>개수·건수</span><span>최빈값</span><span>0인·1건인</span></div>
+      <h3>분포차트<small>Distribution · X = 쪼갤 수치형</small></h3>
+    </div>
+  </div>
+  <div class="start-row">
+    <button class="btn primary" id="startAll">전체 24문항 시작</button>
+    <button class="btn ghost" id="startQuick">빠른 10문항</button>
+  </div>
+  <p class="note">차트 그림은 원리 설명용 모형이고, 숫자는 예시 값입니다. 실제 값은 AIDU ez 화면에서 확인합니다.</p>
+</section>
+
+<!-- ========== QUESTION ========== -->
+<section class="screen" id="quiz">
+  <div class="qsticky" id="qsticky">
+    <div class="qhead">
+      <span class="badge" id="dsBadge"></span>
+      <span class="qnum" id="qNum"></span>
+    </div>
+    <div class="qtext" id="qText"></div>
+  </div>
+  <div id="qhost"></div>
+  <template id="qtpl"><div class="qbody">
+  <div class="chips" id="chips"></div>
+
+  <div class="steps">
+    <div id="st1">① 그래프 고르기</div>
+    <div id="st2">② AIDU 설정</div>
+    <div id="st3">③ 읽을 값</div>
+  </div>
+
+  <div class="panel" id="p1">
+    <h4>어떤 그래프로 확인할까요?</h4>
+    <div class="cards3" id="gcards"></div>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <div class="panel" id="p2" hidden>
+    <h4>AIDU ez 시각화 설정 <small>실제 화면을 단순화한 모형</small></h4>
+    <div class="aidu">
+      <div class="side">
+        <div class="t">차트 종류</div>
+        <div class="it">산점도</div>
+        <div class="it" data-g="heat">히트맵</div>
+        <div class="it" data-g="box">박스차트</div>
+        <div class="it" data-g="dist">분포차트</div>
+        <div class="it">워드클라우드</div>
+      </div>
+      <div class="body">
+        <div id="cfgFields"></div>
+        <div class="field">
+          <label>데이터 범위</label>
+          <div class="range">
+            <input type="range" id="rng" min="1" max="100" value="20">
+            <output id="rngOut"></output>
+          </div>
+          <div class="range-note">← 처음 · 끝 →</div>
+        </div>
+      </div>
+    </div>
+    <div class="warn" id="warn"></div>
+    <div class="fb" id="fb2"></div>
+    <div class="row-end"><button class="btn primary" id="apply">차트 그리기</button></div>
+  </div>
+
+  <div class="panel" id="p3" hidden>
+    <h4>그래프에서 어디를 읽어야 할까요?</h4>
+    <div class="read-grid">
+      <div>
+        <div class="chart-box" id="chart"></div>
+        <div class="chart-cap">원리 설명용 모형 · 숫자는 예시 값</div>
+      </div>
+      <div>
+        <div class="opts" id="opts"></div>
+        <div class="fb" id="fb3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="explain" id="explain">
+    <div class="head" id="exHead"></div>
+    <div class="sig" id="exSig"></div>
+    <div class="trap" id="exTrap" hidden></div>
+    <ul id="exList"></ul>
+    <div class="tip"><b>체크포인트</b><span id="exTip"></span></div>
+  </div>
+  </div></template>
+  <div class="qnav">
+    <button class="btn ghost big" id="prevBtn">← 이전</button>
+    <button class="btn primary big" id="nextBtn">다음 →</button>
+  </div>
+</section>
+
+<!-- ========== RESULT ========== -->
+<section class="screen" id="result">
+  <div class="res-hero">
+    <span class="kicker">결과</span>
+    <div class="big" id="rScore">0</div>
+    <p id="rLine" style="color:var(--muted)"></p>
+  </div>
+  <div class="res-grid">
+    <div class="panel">
+      <h4>그래프별 정답률 <small>세 단계를 한 번에 맞힌 문항</small></h4>
+      <div id="rByChart"></div>
+    </div>
+    <div class="panel">
+      <h4>어느 단계에서 많이 틀렸나 <small>틀린 횟수</small></h4>
+      <div id="rByStep"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h4>틀린 문항 다시 보기</h4>
+    <div class="wrong-list" id="rWrong"></div>
+  </div>
+  <div class="padlet">📸 결과 화면을 캡처해서 패들렛 ‘시각화’ 칸에 올려 주세요.</div>
+  <div class="start-row" style="margin-top:20px">
+    <button class="btn primary" id="retryWrong">틀린 문항만 다시</button>
+    <button class="btn ghost" id="home">처음으로</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  AICE Basic 교사연수 · 김정은 · <a href="../../index.html">교안 모음으로</a>
+</footer>
+
+<script src="../../assets/aice-sound.js"></script>
+<script>
+"use strict";
+/* ================= DATA ================= */
+const DS = {
+  tel:{name:"통신 요금 · 회귀", cols:[
+    ["label_fee","납부 예정 금액","int64"],["agreement_month","잔여 약정 개월수","int64"],
+    ["extra_info1","부가정보1","int64"],["extra_info2","부가정보2","int64"],
+    ["prev_fee","이전 달 납부 금액","int64"],["installment_yn","할부 여부","object"],
+    ["customer_class","고객 등급","object"],["customer_level","고객 관리 수준","object"],
+    ["service_category","서비스 구분","object"]]},
+  con:{name:"콘텐츠 취향 · 분류", cols:[
+    ["label_horror","호러 선호 Y/N","object"],["total_buy_ol","총 콘텐츠 구매 건수","int64"],
+    ["total_amount","총 구매 금액","int64"],["action_amount","액션 구매 금액","int64"],
+    ["drama_amount","드라마 구매 금액","int64"],["romc_amount","멜로 구매 금액","int64"],
+    ["comedy_amount","코미디 구매 금액","int64"],["horror_amount","호러 구매 금액","int64"],
+    ["age_group","연령 그룹","object"],["customer_type","고객 유형","object"],["sex","성별","object"]]},
+  cvd:{name:"심혈관 질환 · 분류", cols:[
+    ["patient_id","환자 번호","object"],["age","나이","int64"],["bmi","체질량지수","float64"],
+    ["bpmeds","혈압약 복용","object"],["cigsperday","하루 흡연량","int64"],["diabetes","당뇨 여부","object"],
+    ["diabp","이완기 혈압","int64"],["gender","성별","object"],["glucose","공복혈당","int64"],
+    ["hdl","HDL 콜레스테롤","int64"],["smoking","흡연 상태","object"],["sysbp","수축기 혈압","int64"],
+    ["total_chol","총 콜레스테롤","int64"],["cvd_10yr","10년 내 발생 여부","object"]]}
+};
+const CATVALS = {
+  customer_class:["VIP","일반","Gold","Silver","White","VVIP"], customer_level:["A","B","C"],
+  installment_yn:["Y","N"], service_category:["상품A","상품B"],
+  customer_type:["개인","개인사업자","법인사업자","공공기관"], sex:["M","F"],
+  age_group:["A03","A04","A05","A06"], label_horror:["Y","N"],
+  smoking:["비흡연","과거흡연","현재흡연"], gender:["M","F"], diabetes:["0","1"], cvd_10yr:["0","1"]
+};
+const GNAME = {heat:"히트맵", box:"박스차트", dist:"분포차트"};
+
+/* read options */
+const READ = {
+  box:[["median","가운데 선","median (중앙값)"],["q1","상자 아랫면","q1 (제1사분위수)"],["q3","상자 윗면","q3 (제3사분위수)"],
+       ["iqr","상자 높이","q3 − q1 (IQR)"],["fence","위 수염 끝","upper fence (상한선)"],["max","맨 위 점","max (이상치 중 가장 큰 값)"],
+       ["lowout","펜스 밖 맨 아래 점","이상치 중 가장 작은 값"]],
+  dist:[["top","가장 높은 막대","전체에서 가장 높은 막대의 구간"],["binTop","해당 구간","그 구간에서 가장 높은 막대"],
+        ["binhue","해당 구간 + 지정 색","그 구간에서 지정 범주 색 막대"],["first","첫 막대","첫 구간에서 가장 높은 색"],
+        ["hueTop","지정 색","지정 범주 색 막대가 가장 높은 구간"]],
+  heat:[["pos","+1 쪽","+1에 가장 가까운 값 (가장 큰 양의 상관)"],["neg","−1 쪽","−1에 가장 가까운 값 (가장 큰 음의 상관)"],
+        ["abs","절댓값","부호 무관, 절댓값이 가장 큰 값"]]
+};
+const HEATMODE = [["all","전체 변수 그대로"],["sel","기준 변수 + 보기 변수만 선택"],["view","보기 변수만 선택"]];
+
+/* questions
+ g: heat|box|dist ; y, cats(box) ; x, hue(dist) ; heat:{target,vars,vals} ; read ; focus (box category) ; hv (dist hue value) ; compare
+*/
+const Q = [
+ {ds:"tel", t:"고객 등급(customer_class)별 납부 예정 금액(label_fee)을 시각화했을 때, 제1사분위수(Q1)가 가장 낮은 고객 등급은?",
+  sig:["고객 등급(customer_class)별","제1사분위수(Q1)"], g:"box", y:"label_fee", cats:["customer_class"], read:"q1", compare:true,
+  why:"‘사분위수’가 나오면 박스차트. 등급마다 상자가 하나씩 생기고, 상자 아랫면(q1)이 가장 낮은 상자를 찾습니다.",
+  tip:"여러 상자를 비교할 땐 눈으로 후보를 고르고, 마우스를 올려 q1 숫자로 확정."},
+ {ds:"tel", t:"고객 등급별 잔여 약정 개월수(agreement_month)를 시각화했을 때, VVIP 고객의 IQR은?",
+  sig:["IQR","고객 등급별"], g:"box", y:"agreement_month", cats:["customer_class"], read:"iqr", focus:"VVIP",
+  why:"IQR은 박스차트. IQR = Q3 − Q1 = 상자 높이입니다. 툴팁의 q3와 q1을 빼서 씁니다.",
+  tip:"IQR은 Q3 − Q1. Q2(중앙값)를 빼는 게 아닙니다."},
+ {ds:"tel", t:"서비스 구분(service_category)별 이전 달 납부 금액(prev_fee)을 시각화했을 때, 상품A의 이상치 중 가장 큰 값은?",
+  sig:["이상치 중 가장 큰 값"], g:"box", y:"prev_fee", cats:["service_category"], read:"max", focus:"상품A",
+  why:"‘이상치’는 박스차트. 이상치는 펜스(수염 끝) 밖의 점이고, 가장 큰 값은 맨 위 점(max)입니다.",
+  trap:"위 수염 끝(upper fence)은 이상치가 아닙니다. 이상치는 ‘점’입니다.",
+  tip:"점이 겹쳐 보이면 확대해서 확인하고, 집 모양 버튼으로 원래 크기로 돌아옵니다."},
+ {ds:"tel", t:"이전 달 납부 금액(prev_fee)이 최빈값인 범위는?",
+  sig:["최빈값인 범위"], g:"dist", x:"prev_fee", hue:null, read:"top",
+  why:"‘범위’, ‘최빈값’은 분포차트. 최빈값인 범위 = 가장 긴 막대의 구간입니다.",
+  tip:"분포차트는 X에 구간으로 쪼갤 수치형 변수를 넣습니다."},
+ {ds:"tel", t:"납부 예정 금액(label_fee)이 62k 이상 63.9k 이하인 고객 중 고객 등급이 Gold인 고객 수는?",
+  sig:["62k 이상 63.9k 이하","Gold인 고객 수"], g:"dist", x:"label_fee", hue:"customer_class", read:"binhue", hv:"Gold",
+  why:"구간 + 개수 → 분포차트. 등급별로 나눠 세야 하니 Hue에 customer_class를 넣고, 해당 구간에서 Gold 색 막대를 읽습니다.",
+  trap:"그 구간에서 가장 높은 막대는 VIP입니다. 묻는 건 Gold! 범례 색으로 대상 범주를 확인하세요.",
+  tip:"분포차트가 복잡하면 범례에서 필요 없는 색을 꺼 버리세요. 원하는 막대만 남습니다."},
+ {ds:"tel", t:"납부 예정 금액(label_fee)과 가장 높은 양의 상관관계를 가진 변수는? (보기: agreement_month, extra_info1, extra_info2, prev_fee)",
+  sig:["가장 높은 양의 상관관계"], g:"heat", read:"pos",
+  heat:{target:"label_fee", vars:["agreement_month","extra_info1","extra_info2","prev_fee"], vals:[-0.21,0.08,0.15,0.71]},
+  why:"‘상관관계’는 히트맵. 양의 상관이 가장 높다 = +1에 가장 가까운 값입니다.",
+  tip:"기준 변수(label_fee)를 꼭 포함해서 보기 변수와 함께 선택합니다. 자기 자신과의 1은 무시."},
+ {ds:"tel", t:"고객 관리 수준(customer_level)이 B이고 할부 여부(installment_yn)가 Y인 고객의 납부 예정 금액(label_fee) 중앙값은?",
+  sig:["고객 관리 수준(customer_level)이 B","할부 여부(installment_yn)가 Y","중앙값"], g:"box", y:"label_fee", cats:["customer_level","installment_yn"], read:"median", focus:"B · Y",
+  why:"조건이 두 개(관리 수준 B + 할부 Y)라 X와 Hue를 함께 씁니다. 중앙값은 상자 가운데 선(median).",
+  tip:"변수가 세 개면 Y = 수치형, X = 범주 하나, Hue = 범주 하나. X와 Hue는 바꿔 넣어도 같은 박스입니다."},
+ {ds:"tel", t:"잔여 약정 개월수(agreement_month)가 0인 데이터 중 가장 많은 고객 등급은?",
+  sig:["0인 데이터","가장 많은 고객 등급"], g:"dist", x:"agreement_month", hue:"customer_class", read:"first",
+  why:"값이 0인 개수를 등급별로 비교 → 분포차트, Hue = customer_class. 0은 첫 번째 막대입니다.",
+  trap:"‘구간’이라는 말이 없어도, 값 하나(0)를 세는 건 구간 크기 1인 분포차트입니다.",
+  tip:"‘~가 0인’, ‘1건인’ 이 나오면 분포차트의 첫 막대를 봅니다."},
+ {ds:"tel", t:"고객 등급별 납부 예정 금액의 분포를 확인하고, IQR이 가장 큰 고객 등급은?",
+  sig:["분포를 확인하고","IQR이 가장 큰"], g:"box", y:"label_fee", cats:["customer_class"], read:"iqr", compare:true,
+  why:"‘분포’라는 말이 있어도 IQR이 나왔으니 박스차트입니다. 상자 높이가 가장 큰 등급을 찾습니다.",
+  trap:"‘분포’라는 단어에 끌려 분포차트로 가면 IQR을 읽을 수 없습니다.",
+  tip:"단어가 겹치면 ‘무엇을 읽어야 하는가’가 이깁니다. IQR = 박스."},
+ {ds:"con", t:"고객 유형(customer_type)이 개인일 때, 드라마 구매 금액(drama_amount)이 얼마보다 크면 IQR 기준 이상치인가?",
+  sig:["얼마보다 크면 IQR 기준 이상치"], g:"box", y:"drama_amount", cats:["customer_type"], read:"fence", focus:"개인",
+  why:"‘이 값보다 크면 이상치’ = 위쪽 경계, upper fence(상한선)를 묻는 것입니다. 위 수염 끝입니다.",
+  tip:"수염 끝이 펜스, 펜스 밖의 점이 이상치. AIDU 툴팁의 upper fence 값을 그대로 씁니다."},
+ {ds:"con", t:"호러 선호(label_horror)가 Y인 고객의 총 콘텐츠 구매 건수(total_buy_ol)에서 이상치가 아닌 값의 상한선은?",
+  sig:["이상치가 아닌 값의 상한선"], g:"box", y:"total_buy_ol", cats:["label_horror"], read:"fence", focus:"Y",
+  why:"‘이상치가 아닌 값의 상한선’도 upper fence입니다. 표현만 다르고 묻는 값은 같습니다.",
+  trap:"max(맨 위 점)는 이상치입니다. ‘이상치가 아닌’ 값의 끝은 수염 끝.",
+  tip:"같은 값을 다른 말로 묻는 문제가 반복 출제됩니다. ‘상한선 = upper fence’로 외우세요."},
+ {ds:"con", t:"고객 유형(customer_type)별 총 콘텐츠 구매 건수(total_buy_ol)를 볼 때, 구매 건수가 1건인 고객이 가장 많은 고객 유형은?",
+  sig:["1건인 고객이 가장 많은"], g:"dist", x:"total_buy_ol", hue:"customer_type", read:"first",
+  why:"‘1건인’ 고객 수를 유형별로 비교 → 분포차트, X = total_buy_ol, Hue = customer_type. 1건은 첫 막대입니다.",
+  tip:"구간이 안 보이면 구간 크기 1. 첫 막대에서 가장 높은 색을 범례로 확인합니다."},
+ {ds:"con", t:"멜로 구매 금액(romc_amount)이 0 이상 100 미만인 고객 중 여성(F)의 수는?",
+  sig:["0 이상 100 미만","여성(F)의 수"], g:"dist", x:"romc_amount", hue:"sex", read:"binhue", hv:"F",
+  why:"구간 + 사람 수 → 분포차트. 성별로 나눠야 하니 Hue = sex, 해당 구간의 F 색 막대를 읽습니다.",
+  tip:"툴팁에 범주·구간·count가 함께 뜹니다. 세 개가 모두 맞는지 확인."},
+ {ds:"con", t:"호러 구매 금액(horror_amount)과 가장 큰 양의 상관관계를 가진 변수는? (보기: total_amount, action_amount, drama_amount, comedy_amount)",
+  sig:["가장 큰 양의 상관관계"], g:"heat", read:"pos",
+  heat:{target:"horror_amount", vars:["total_amount","action_amount","drama_amount","comedy_amount"], vals:[0.58,-0.12,0.05,0.21]},
+  why:"상관관계 → 히트맵. 양의 상관 = +1에 가까운 진한 자주색 칸.",
+  tip:"색보다 숫자. 마우스를 올려 z값을 확인합니다."},
+ {ds:"con", t:"액션 구매 금액(action_amount)과 가장 큰 음의 상관관계를 가진 변수는? (보기: total_amount, drama_amount, romc_amount, horror_amount)",
+  sig:["가장 큰 음의 상관관계"], g:"heat", read:"neg",
+  heat:{target:"action_amount", vars:["total_amount","drama_amount","romc_amount","horror_amount"], vals:[0.33,-0.41,-0.18,-0.07]},
+  why:"음의 상관 = −1에 가장 가까운 값, 진한 파란색 칸입니다.",
+  tip:"‘가장 큰 음의 상관’은 숫자가 가장 작은(−1 쪽) 값입니다."},
+ {ds:"con", t:"호러 선호(label_horror)가 Y인 고객의 총 구매 금액(total_amount) 중앙값은?",
+  sig:["중앙값"], g:"box", y:"total_amount", cats:["label_horror"], read:"median", focus:"Y",
+  why:"범주별 중앙값 → 박스차트. 상자 가운데 선이 median입니다.",
+  tip:"변수가 하나뿐이면 기초정보분석의 중앙값으로 보지만, 범주로 나누면 박스차트입니다."},
+ {ds:"con", t:"연령 그룹(age_group)별 드라마 구매 금액(drama_amount)을 볼 때, A04 그룹의 이상치 중 가장 작은 값은?",
+  sig:["이상치 중 가장 작은 값"], g:"box", y:"drama_amount", cats:["age_group"], read:"lowout", focus:"A04",
+  why:"이상치는 펜스 밖의 점. 그중 가장 작은 값은 펜스 바로 위, 맨 아래 점입니다.",
+  trap:"upper fence(수염 끝)는 이상치가 아닙니다. 그 위로 처음 나오는 점이 답.",
+  tip:"점이 촘촘하면 확대해서 하나씩 마우스를 올려 봅니다."},
+ {ds:"cvd", t:"수축기 혈압(sysbp)과 가장 강한 상관관계를 가진 컬럼의 상관계수는? (소수 셋째 자리까지)",
+  sig:["가장 강한 상관관계","상관계수"], g:"heat", read:"abs", anyMode:true,
+  heat:{target:"sysbp", vars:["age","bmi","diabp","glucose","total_chol"], vals:[0.39,0.33,0.78,0.14,0.21]},
+  why:"‘가장 강한’에는 방향이 없습니다. 부호와 상관없이 절댓값이 가장 큰 값을 고르고, 그 숫자를 씁니다.",
+  tip:"최신 출제 경향: 변수 이름이 아니라 상관계수 값을 쓰라고 합니다. 소수 자릿수 지시를 꼭 확인."},
+ {ds:"cvd", t:"흡연 상태(smoking)별 공복혈당(glucose)을 시각화했을 때, IQR이 가장 큰 흡연 상태는?",
+  sig:["IQR이 가장 큰"], g:"box", y:"glucose", cats:["smoking"], read:"iqr", compare:true,
+  why:"IQR → 박스차트. 세 상자 중 높이(Q3 − Q1)가 가장 큰 것.",
+  tip:"눈으로 후보 두 개를 고르고, 툴팁 숫자로 계산해 확정."},
+ {ds:"cvd", t:"성별(gender)에 따른 HDL 콜레스테롤(hdl)의 중앙값이 더 높은 성별은?",
+  sig:["성별(gender)에 따른","중앙값"], g:"box", y:"hdl", cats:["gender"], read:"median", compare:true,
+  why:"범주별 중앙값 비교 → 박스차트, 가운데 선 높이를 비교합니다.",
+  tip:"Y에는 수치형(hdl), X에는 범주형(gender). 반대로 넣으면 차트가 안 그려집니다."},
+ {ds:"cvd", t:"나이(age) 분포에서 가장 많은 사람이 속한 구간은?",
+  sig:["가장 많은 사람이 속한 구간"], g:"dist", x:"age", hue:null, read:"top",
+  why:"구간 + 사람 수 → 분포차트. 가장 높은 막대의 구간을 읽습니다.",
+  tip:"데이터 범위를 끝까지 밀지 않으면 가장 높은 막대가 바뀔 수 있습니다."},
+ {ds:"cvd", t:"10년 내 발생 여부(cvd_10yr)별 수축기 혈압(sysbp) 분포를 볼 때, 발생 그룹(1)에서 사람이 가장 많은 구간은?",
+  sig:["발생 그룹(1)에서","가장 많은 구간"], g:"dist", x:"sysbp", hue:"cvd_10yr", read:"hueTop", hv:"1",
+  why:"그룹별 구간 비교 → 분포차트, Hue = cvd_10yr. 발생(1) 색 막대가 가장 높은 구간을 찾습니다.",
+  trap:"전체에서 가장 높은 막대는 0(미발생) 그룹일 가능성이 큽니다. 범례에서 0을 꺼 보세요.",
+  tip:"범례 클릭으로 0을 끄면 1 막대만 남아 바로 보입니다."},
+ {ds:"cvd", t:"공복혈당(glucose)과 상관관계가 가장 큰 변수는? (보기: age, bmi, smoking, sysbp)",
+  sig:["상관관계가 가장 큰"], g:"heat", read:"pos",
+  heat:{target:"glucose", vars:["age","bmi","smoking","sysbp"], vals:[0.12,0.09,null,0.14]},
+  why:"상관관계 → 히트맵. 보기 중 +1에 가장 가까운 값을 찾습니다.",
+  trap:"smoking은 범주형(object)이라 히트맵에 나오지 않습니다. 보기에 있어도 정답이 될 수 없습니다.",
+  tip:"히트맵은 수치형끼리만. 변수 칩의 자료형(object)을 먼저 보세요."},
+ {ds:"cvd", t:"당뇨 여부(diabetes)별 공복혈당(glucose)을 시각화했을 때, 당뇨(1) 그룹의 Q3는?",
+  sig:["Q3"], g:"box", y:"glucose", cats:["diabetes"], read:"q3", focus:"1",
+  why:"사분위수 → 박스차트. Q3는 상자 윗면입니다.",
+  tip:"문제가 ‘IQR의 Q3’처럼 꼬아 말해도 결국 그 그룹의 q3 하나를 읽으면 됩니다."}
+];
+
+/* ================= STATE ================= */
+let order=[], qi=0, step=1, score=0, combo=0, cur=null, mistakes={1:0,2:0,3:0};
+let qs=[]; // 문항별 화면·진행 상태(이전/다음 이동 시 유지)
+let log=[]; // {idx, perfect, errs:{1,2,3}}
+let curErr={1:0,2:0,3:0};
+const $=id=>document.getElementById(id);
+
+/* ================= SOUND (공통 aice-sound.js) ================= */
+const sfx={
+  ok(){AiceSound.ok()}, bad(){AiceSound.bad()}, click(){AiceSound.tick()},
+  combo(n){AiceSound.combo(n)}, warn(){AiceSound.warn()}, end(){AiceSound.finish()}
+};
+/* 예약 동작: 이동할 때 바로 실행해서 상태가 어긋나지 않게 */
+let pend=null;
+function later(fn,ms){flush();const p={fn,h:setTimeout(()=>{if(pend===p){pend=null;fn()}},ms)};pend=p}
+function flush(){if(pend){const p=pend;pend=null;clearTimeout(p.h);p.fn()}}
+
+/* ================= CONFETTI ================= */
+const cv=$("confetti"), cx=cv.getContext("2d"); let parts=[], raf=null;
+function confetti(n=120){
+  cv.width=innerWidth; cv.height=innerHeight;
+  const cols=["#2f5bff","#f5b72e","#00a99a","#7a5cff","#ff5a1f"];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,
+    s:Math.random()*7+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],life:0});
+  if(!raf) loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.life++;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();});
+  parts=parts.filter(p=>p.y<cv.height+40&&p.life<240);
+  raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,cv.width,cv.height),null);
+}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1400)}
+
+/* ================= ICONS ================= */
+function iconHeat(w=200,h=92){
+  const c=["#8e1b4f","#d77a9e","#f3dbe5","#c9d6f5","#1f4fd1"]; let s="";
+  const m=[[0,1,3,2,4],[1,0,2,3,3],[3,2,0,1,2],[2,3,1,0,1],[4,3,2,1,0]];
+  const n=5, cs=Math.min((h-8)/n,(w-8)/n), ox=(w-cs*n)/2;
+  m.forEach((r,i)=>r.forEach((v,j)=>s+=`<rect x="${ox+j*cs}" y="${4+i*cs}" width="${cs-2}" height="${cs-2}" rx="3" fill="${c[v]}"/>`));
+  return s;
+}
+function iconBox(w=200,h=92){
+  const xs=[w*.22,w*.5,w*.78]; let s=`<line x1="10" y1="${h-6}" x2="${w-10}" y2="${h-6}" stroke="#e3e7ee"/>`;
+  [[30,50,62,14,78,8],[22,40,56,8,72,null],[38,52,66,26,82,16]].forEach((d,i)=>{
+    const x=xs[i]; s+=`<line x1="${x}" y1="${d[3]}" x2="${x}" y2="${d[4]}" stroke="#5d6878" stroke-width="2"/>
+    <rect x="${x-16}" y="${d[0]}" width="32" height="${d[2]-d[0]}" rx="4" fill="#eef2fb" stroke="#2f5bff" stroke-width="2"/>
+    <line x1="${x-16}" y1="${d[1]}" x2="${x+16}" y2="${d[1]}" stroke="#2f5bff" stroke-width="3"/>`;
+    if(d[5]!=null) s+=`<circle cx="${x}" cy="${d[5]}" r="3.5" fill="#f5b72e"/>`;});
+  return s;
+}
+function iconDist(w=200,h=92){
+  const hs=[18,40,66,78,58,34,20,10], bw=(w-24)/hs.length; let s="";
+  hs.forEach((v,i)=>s+=`<rect x="${12+i*bw+2}" y="${h-6-v}" width="${bw-4}" height="${v}" rx="3" fill="${i==3?"#2f5bff":"#b9c7f7"}"/>`);
+  return s;
+}
+$("ruleHeat").innerHTML=iconHeat(); $("ruleBox").innerHTML=iconBox(); $("ruleDist").innerHTML=iconDist();
+
+/* ================= FLOW ================= */
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo({top:0,behavior:"smooth"})}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(list){
+  order=list; qi=0; score=0; combo=0; mistakes={1:0,2:0,3:0}; log=[]; qs=[]; $("qhost").textContent="";
+  $("score").textContent=0; setCombo(); show("quiz"); load();
+}
+$("startAll").onclick=()=>{sfx.click();start(shuffle(Q.map((_,i)=>i)))};
+$("startQuick").onclick=()=>{sfx.click();
+  // 10 = 박스 4, 분포 3, 히트맵 3
+  const by=g=>shuffle(Q.map((q,i)=>q.g===g?i:-1).filter(i=>i>=0));
+  start(shuffle([...by("box").slice(0,4),...by("dist").slice(0,3),...by("heat").slice(0,3)]))};
+$("home").onclick=()=>show("intro");
+$("retryWrong").onclick=()=>{const w=log.filter(l=>!l.perfect).map(l=>l.idx); if(w.length) start(shuffle(w)); else show("intro")};
+
+function colsOf(ds){return DS[ds].cols}
+function typeOf(ds,c){const f=colsOf(ds).find(x=>x[0]===c);return f?f[2]:"object"}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function fmtQ(t){return esc(t).replace(/\(([a-z][a-z_0-9]*)\)/g,'(<code>$1</code>)')}
+
+function bindBody(){
+  $("rng").addEventListener("input",updRng);
+  $("apply").onclick=applyCfg;
+}
+function leave(){const s=qs[qi];if(s)s.step=step}
+function load(){
+  flush(); leave();
+  const host=$("qhost"); host.textContent="";
+  let s=qs[qi];
+  if(!s){
+    s={cur:Q[order[qi]],step:1,curErr:{1:0,2:0,3:0},done:false,perfect:false,
+       el:document.getElementById("qtpl").content.firstElementChild.cloneNode(true)};
+    qs[qi]=s; host.appendChild(s.el); cur=s.cur; step=1; curErr=s.curErr; bindBody(); fresh();
+  }else{
+    host.appendChild(s.el); cur=s.cur; step=s.step; curErr=s.curErr;
+  }
+  head(); setSteps(); nav();
+  scrollTo({top:0});
+}
+function head(){
+  const done=qs.filter(x=>x&&x.done).length;
+  $("progBar").style.width=(done/order.length*100)+"%";
+  $("qCount").textContent=`${qi+1} / ${order.length}`;
+  $("dsBadge").textContent=DS[cur.ds].name;
+  $("qNum").textContent=`문항 ${qi+1}`;
+  $("qText").innerHTML=fmtQ(cur.t);
+}
+function nav(){
+  $("prevBtn").disabled=qi===0;
+  const nb=$("nextBtn"); nb.textContent=qi===order.length-1?"결과 보기 →":"다음 →";
+  nb.classList.toggle("ready",!!(qs[qi]&&qs[qi].done));
+}
+function fresh(){
+  $("chips").innerHTML=colsOf(cur.ds).map(c=>`<span class="chip"><b>${c[0]}</b><span>${c[1]}</span><i class="${c[2]==="object"?"obj":"num"}">${c[2]}</i></span>`).join("");
+  $("gcards").innerHTML=["heat","box","dist"].map(g=>`<button class="gcard" data-g="${g}"><svg viewBox="0 0 200 92">${g==="heat"?iconHeat():g==="box"?iconBox():iconDist()}</svg><b>${GNAME[g]}</b></button>`).join("");
+  $("gcards").querySelectorAll(".gcard").forEach(b=>b.onclick=()=>pickGraph(b));
+}
+function go(d){
+  flush();
+  const n=qi+d;
+  if(n<0) return;
+  sfx.click();
+  if(n>=order.length){leave();results();return}
+  leave(); qi=n; load();
+}
+$("prevBtn").onclick=()=>go(-1);
+$("nextBtn").onclick=()=>go(1);
+function setSteps(){[1,2,3].forEach(i=>{const e=$("st"+i);e.className=i<step?"done":i===step?"cur":""})}
+
+const WRONG1={
+  heat:{box:"상관관계는 박스로 못 봅니다. 두 변수가 함께 움직이는 정도는 히트맵.",dist:"분포차트는 구간별 개수만 보여 줍니다. 상관은 히트맵."},
+  box:{heat:"히트맵은 상관계수만 보여 줍니다. 사분위·중앙값·이상치는 박스차트.",dist:"분포차트로는 Q1·Q3·펜스를 읽을 수 없습니다. 박스차트."},
+  dist:{heat:"히트맵은 상관만 보여 줍니다. 구간별 개수는 분포차트.",box:"박스차트는 구간별 ‘개수’를 보여 주지 않습니다. 개수·범위는 분포차트."}
+};
+function pickGraph(b){
+  const g=b.dataset.g;
+  if(g===cur.g){
+    b.classList.add("ok"); sfx.ok(); $("fb1").className="fb good"; $("fb1").textContent=`정답! ${GNAME[g]}입니다.`;
+    $("gcards").querySelectorAll(".gcard").forEach(x=>x.disabled=true);
+    later(()=>{step=2;setSteps();buildCfg();$("p2").hidden=false;$("p2").scrollIntoView({behavior:"smooth",block:"start"})},500);
+  }else{
+    curErr[1]++; b.classList.add("no","shake"); sfx.bad(); b.disabled=true;
+    $("fb1").className="fb bad"; $("fb1").textContent=WRONG1[cur.g][g]; resetCombo();
+  }
+}
+
+/* ---- step 2 ---- */
+function opt(v,l){return `<option value="${v}">${l}</option>`}
+function buildCfg(){
+  document.querySelectorAll(".aidu .side .it").forEach(e=>e.classList.toggle("sel",e.dataset.g===cur.g));
+  const cols=colsOf(cur.ds), num=cols.filter(c=>c[2]!=="object"), obj=cols.filter(c=>c[2]==="object");
+  const none=opt("","없음");
+  let h="";
+  if(cur.g==="box"){
+    h=`<div class="field"><label>Y 컬럼 (수치형)</label><select id="fY">${opt("","선택")}${num.map(c=>opt(c[0],c[0])).join("")}</select></div>
+       <div class="field"><label>X 컬럼</label><select id="fX">${none}${obj.map(c=>opt(c[0],c[0])).join("")}</select></div>
+       <div class="field"><label>Hue 컬럼</label><select id="fH">${none}${obj.map(c=>opt(c[0],c[0])).join("")}</select></div>`;
+  }else if(cur.g==="dist"){
+    h=`<div class="field"><label>X 컬럼</label><select id="fX">${opt("","선택")}${cols.map(c=>opt(c[0],c[0])).join("")}</select></div>
+       <div class="field"><label>Hue 컬럼</label><select id="fH">${none}${obj.map(c=>opt(c[0],c[0])).join("")}</select></div>`;
+  }else{
+    h=`<div class="field"><label>변수 선택 방식 <span style="font-weight:500">· 기준 변수: <span class="mono">${cur.heat.target}</span></span></label><div class="radios">${
+      HEATMODE.map(m=>`<label class="radio"><input type="radio" name="hm" value="${m[0]}"> ${m[1]}</label>`).join("")}</div></div>`;
+  }
+  $("cfgFields").innerHTML=h;
+  $("cfgFields").querySelectorAll("select,input").forEach(e=>e.addEventListener("change",()=>{sfx.click();e.classList.remove("err")}));
+  const r=$("rng"); r.value=20; updRng();
+  $("warn").classList.remove("on"); $("fb2").textContent=""; $("apply").disabled=false;
+}
+const TOTAL={tel:"7,900",con:"9,000",cvd:"4,200"};
+function updRng(){
+  const v=+$("rng").value, o=$("rngOut");
+  o.textContent=v>=100?`전체 (100%)`:`처음 ~ ${v}% 지점`;
+  o.classList.toggle("low",v<100);
+}
+function checkCfg(){
+  const errs=[]; let el=[];
+  if(cur.g==="box"){
+    const y=$("fY").value, x=$("fX").value, hh=$("fH").value;
+    if(y!==cur.y){errs.push(y?`Y에는 문제의 수치형 변수 ${cur.y}가 들어가야 합니다.`:"Y 컬럼을 고르세요.");el.push("fY")}
+    const got=[x,hh].filter(Boolean).sort().join("|"), want=cur.cats.slice().sort().join("|");
+    if(got!==want){
+      errs.push(cur.cats.length===1?`범주 변수 ${cur.cats[0]}를 X 또는 Hue에 넣습니다.`:`범주 변수 두 개(${cur.cats.join(", ")})를 X와 Hue에 하나씩 넣습니다.`);
+      el.push("fX","fH");
+    }
+  }else if(cur.g==="dist"){
+    const x=$("fX").value, hh=$("fH").value;
+    if(x!==cur.x){errs.push(`X에는 구간으로 쪼갤 수치형 변수 ${cur.x}가 들어갑니다.`);el.push("fX")}
+    if((hh||null)!==cur.hue){errs.push(cur.hue?`범주별로 나눠 세야 하니 Hue에 ${cur.hue}를 넣습니다.`:`나눠 볼 범주가 없으니 Hue는 ‘없음’입니다.`);el.push("fH")}
+  }else{
+    const m=(document.querySelector('input[name="hm"]:checked')||{}).value;
+    if(!m){errs.push("변수 선택 방식을 고르세요.")}
+    else if(m==="view"){errs.push("기준 변수가 빠지면 비교할 줄이 없습니다. 기준 변수 + 보기 변수를 선택합니다.")}
+    else if(m==="all"&&!cur.anyMode){cur._allNote=true}
+    if(errs.length) el.push("radio");
+  }
+  return {errs,el};
+}
+function applyCfg(){
+  const {errs,el}=checkCfg(), rv=+$("rng").value;
+  document.querySelectorAll(".err").forEach(e=>e.classList.remove("err"));
+  const w=$("warn");
+  if(errs.length){
+    curErr[2]++; sfx.bad(); resetCombo(); $("p2").classList.add("shake"); setTimeout(()=>$("p2").classList.remove("shake"),400);
+    el.forEach(id=>{if(id==="radio")document.querySelectorAll(".radio").forEach(r=>r.classList.add("err"));else $(id).classList.add("err")});
+    $("fb2").className="fb bad"; $("fb2").innerHTML=errs.join("<br>"); w.classList.remove("on"); return;
+  }
+  if(rv<100){
+    curErr[2]++; sfx.warn(); resetCombo();
+    w.innerHTML=`⚠ 데이터의 ${rv}%만 분석했어요 — 값이 달라집니다. AIDU 데이터 범위는 처음에 약 20%로 잡혀 있습니다. 슬라이더를 <u>끝까지</u>밀고 다시 그리세요.`;
+    w.classList.add("on"); $("fb2").textContent=""; $("rng").focus(); return;
+  }
+  w.classList.remove("on"); sfx.ok();
+  $("fb2").className="fb good";
+  $("fb2").textContent=cur._allNote?"차트가 그려졌습니다. 전체로 그려도 되지만, 기준+보기 변수만 고르면 칸이 줄어 실수가 줄어요.":"설정 완료! 차트가 그려졌습니다.";
+  cur._allNote=false; $("apply").disabled=true;
+  $("cfgFields").querySelectorAll("select,input").forEach(e=>e.disabled=true); $("rng").disabled=true;
+  later(()=>{step=3;setSteps();buildRead();$("p3").hidden=false;$("p3").scrollIntoView({behavior:"smooth",block:"start"})},450);
+}
+
+/* ---- step 3 : charts ---- */
+const W=560,H=330;
+function axisText(x,y,t,anchor="middle",size=12,fill="#5d6878",weight=500){return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" fill="${fill}" font-weight="${weight}" font-family="Pretendard Variable,Pretendard,sans-serif">${esc(t)}</text>`}
+function hl(id,inner){return `<g class="hlp" data-hl="${id}">${inner}</g>`}
+
+function drawBox(){
+  let cats;
+  if(cur.cats.length===2){ // pairs
+    const a=CATVALS[cur.cats[0]], b=CATVALS[cur.cats[1]];
+    cats=[`${a[0]} · ${b[0]}`,`${a[1]} · ${b[0]}`,`${a[1]} · ${b[1]}`,`${a[2]} · ${b[0]}`];
+  }else{
+    const vals=CATVALS[cur.cats[0]]||["A","B","C"];
+    cats=vals.slice(0,4);
+    if(cur.focus&&!cats.includes(cur.focus)) cats[cats.length-1]=cur.focus;
+  }
+  const fi=cur.compare?-1:Math.max(0,cats.indexOf(cur.focus));
+  const n=cats.length, left=56, right=W-20, top=20, bottom=H-46, step=(right-left)/n;
+  // shapes per box: q1,med,q3,lo,hi(fence),outs
+  const shapes=[
+    {q1:200,med:178,q3:140,lo:250,hi:92,outs:[70,56,38]},
+    {q1:214,med:186,q3:166,lo:256,hi:124,outs:[104,88]},
+    {q1:192,med:160,q3:118,lo:244,hi:62,outs:[48,30]},
+    {q1:230,med:204,q3:184,lo:266,hi:150,outs:[132,112,96]}
+  ];
+  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  for(let i=0;i<=5;i++){const y=top+i*(bottom-top)/5;s+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#eef1f5"/>`;s+=axisText(left-8,y+4,["400","320","240","160","80","0"][i],"end",11,"#8b95a3")}
+  s+=axisText(16,(top+bottom)/2,cur.y,"middle",12,"#2c3644",700).replace("<text",`<text transform="rotate(-90 16 ${(top+bottom)/2})"`);
+  s+=axisText((left+right)/2,H-8,cur.cats.length===2?`${cur.cats[0]}  ·  Hue: ${cur.cats[1]}`:cur.cats[0],"middle",12,"#2c3644",700);
+  cats.forEach((c,i)=>{
+    const d=shapes[i%4], x=left+step*(i+.5), bw=Math.min(54,step*.5), focus=(i===fi), col=focus?"#2f5bff":"#9fb0d9";
+    const fill=focus?"#eef2fb":"#f6f8fc";
+    s+=`<g opacity="${fi<0||focus?1:.55}">
+      <line x1="${x}" y1="${d.hi}" x2="${x}" y2="${d.q3}" stroke="#5d6878" stroke-width="1.6"/>
+      <line x1="${x}" y1="${d.q1}" x2="${x}" y2="${d.lo}" stroke="#5d6878" stroke-width="1.6"/>
+      <line x1="${x-bw*.3}" y1="${d.hi}" x2="${x+bw*.3}" y2="${d.hi}" stroke="#5d6878" stroke-width="1.6"/>
+      <line x1="${x-bw*.3}" y1="${d.lo}" x2="${x+bw*.3}" y2="${d.lo}" stroke="#5d6878" stroke-width="1.6"/>
+      <rect x="${x-bw/2}" y="${d.q3}" width="${bw}" height="${d.q1-d.q3}" rx="4" fill="${fill}" stroke="${col}" stroke-width="2"/>
+      <line x1="${x-bw/2}" y1="${d.med}" x2="${x+bw/2}" y2="${d.med}" stroke="${col}" stroke-width="3"/>
+      ${d.outs.map(o=>`<circle cx="${x}" cy="${o}" r="4" fill="#fff" stroke="#f5b72e" stroke-width="2"/>`).join("")}
+    </g>`;
+    s+=axisText(x,bottom+18,c,"middle",12,focus?"#1d3fd6":"#5d6878",focus?800:500);
+    if(fi<0||focus){
+      const L=x+bw/2+8, G="#2f5bff";
+      const mk=(id,inner)=>s+=hl(id+"_"+i,inner);
+      mk("median",`<line x1="${x-bw/2-4}" y1="${d.med}" x2="${x+bw/2+4}" y2="${d.med}" stroke="${G}" stroke-width="6" class="glow"/>${fi>=0?axisText(L,d.med+4,"median","start",12,G,800):""}`);
+      mk("q1",`<line x1="${x-bw/2-4}" y1="${d.q1}" x2="${x+bw/2+4}" y2="${d.q1}" stroke="${G}" stroke-width="6" class="glow"/>${fi>=0?axisText(L,d.q1+4,"q1","start",12,G,800):""}`);
+      mk("q3",`<line x1="${x-bw/2-4}" y1="${d.q3}" x2="${x+bw/2+4}" y2="${d.q3}" stroke="${G}" stroke-width="6" class="glow"/>${fi>=0?axisText(L,d.q3+4,"q3","start",12,G,800):""}`);
+      mk("iqr",`<rect x="${x-bw/2-3}" y="${d.q3-3}" width="${bw+6}" height="${d.q1-d.q3+6}" rx="6" fill="rgba(47,91,255,.18)" stroke="${G}" stroke-width="3" class="glow"/>${fi>=0?`<line x1="${L}" y1="${d.q3}" x2="${L}" y2="${d.q1}" stroke="${G}" stroke-width="2"/>`+axisText(L+6,(d.q1+d.q3)/2+4,"IQR = q3 − q1","start",12,G,800):""}`);
+      mk("fence",`<line x1="${x-bw*.45}" y1="${d.hi}" x2="${x+bw*.45}" y2="${d.hi}" stroke="${G}" stroke-width="6" class="glow"/>${fi>=0?axisText(L,d.hi+4,"upper fence","start",12,G,800):""}`);
+      mk("max",`<circle cx="${x}" cy="${d.outs[d.outs.length-1]}" r="8" fill="none" stroke="${G}" stroke-width="3" class="glow"/>${fi>=0?axisText(L,d.outs[d.outs.length-1]+4,"max (이상치)","start",12,G,800):""}`);
+      mk("lowout",`<circle cx="${x}" cy="${d.outs[0]}" r="8" fill="none" stroke="${G}" stroke-width="3" class="glow"/>${fi>=0?axisText(L,d.outs[0]+4,"가장 작은 이상치","start",12,G,800):""}`);
+    }
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="박스차트 모형">${s}</svg>`;
+}
+
+function drawDist(){
+  const hues=cur.hue?(()=>{let v=(CATVALS[cur.hue]||["A","B"]).slice(0,3);if(cur.hv&&!v.includes(cur.hv))v[1]=cur.hv;return v})():[null];
+  const hv=cur.hv?hues.indexOf(cur.hv):-1;
+  const palette=["#2f5bff","#f5b72e","#00a99a"];
+  const nb=8, left=56, right=W-20, top=34, bottom=H-46, bwAll=(right-left)/nb;
+  // heights per bin per hue (0-1)
+  const base=[.30,.55,.82,1,.74,.46,.26,.12];
+  const mult=[1,.62,.4];
+  // special: first-bin, hue index 2 tallest in bin0 for "first" (teach: not the overall tallest hue)
+  const H2=(b,h)=>{
+    let v=base[b]*mult[h];
+    if(b===0&&h===2&&cur.read==="first") v=.42;
+    if(h===hv&&cur.read==="hueTop") v=[.05,.12,.2,.28,.34,.48,.3,.14][b];
+    return v;
+  };
+  const tb=3; // target bin
+  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  for(let i=0;i<=4;i++){const y=top+i*(bottom-top)/4;s+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#eef1f5"/>`;s+=axisText(left-8,y+4,["800","600","400","200","0"][i],"end",11,"#8b95a3")}
+  s+=axisText(16,(top+bottom)/2,"count","middle",12,"#2c3644",700).replace("<text",`<text transform="rotate(-90 16 ${(top+bottom)/2})"`);
+  s+=axisText((left+right)/2,H-8,cur.x+" (구간)","middle",12,"#2c3644",700);
+  if(cur.read==="binhue"||cur.read==="binTop") s+=`<rect x="${left+tb*bwAll}" y="${top-6}" width="${bwAll}" height="${bottom-top+6}" fill="rgba(245,183,46,.13)" rx="6"/>`+axisText(left+tb*bwAll+bwAll/2,top-12,"문제의 구간","middle",11,"#8a5a00",800);
+  if(cur.read==="first") s+=`<rect x="${left}" y="${top-6}" width="${bwAll}" height="${bottom-top+6}" fill="rgba(245,183,46,.13)" rx="6"/>`+axisText(left+bwAll/2,top-12,"값 0·1건","middle",11,"#8a5a00",800);
+  // legend
+  if(cur.hue){hues.forEach((h,i)=>{const lx=right-90*(hues.length-i);s+=`<rect x="${lx}" y="8" width="12" height="12" rx="3" fill="${palette[i]}"/>`+axisText(lx+17,18,h,"start",11,"#2c3644",i===hv?800:500)})}
+  const geo={}; // geo[b][h]={x,y,w,h}
+  for(let b=0;b<nb;b++){
+    geo[b]={};
+    const n=hues.length, gw=bwAll-6, w=gw/n;
+    hues.forEach((h,hi)=>{
+      const v=H2(b,hi), bh=v*(bottom-top-10), x=left+b*bwAll+3+hi*w, y=bottom-bh;
+      geo[b][hi]={x,y,w:w-1,h:bh};
+      s+=`<rect x="${x}" y="${y}" width="${w-1}" height="${bh}" rx="2" fill="${palette[hi]}" opacity="${cur.hue?.85:.9}"/>`;
+    });
+    s+=axisText(left+b*bwAll+bwAll/2,bottom+16,cur.read==="first"&&b===0?(cur.x==="total_buy_ol"?"1":"0"):`구간${b+1}`,"middle",10,"#8b95a3");
+  }
+  const G="#1d3fd6";
+  const box=(r,lab)=>`<rect x="${r.x-3}" y="${r.y-3}" width="${r.w+6}" height="${r.h+6}" rx="4" fill="none" stroke="${G}" stroke-width="3" class="glow"/>`+axisText(r.x+r.w/2,r.y-10,lab,"middle",12,G,800);
+  // tallest overall
+  let best=[0,0,-1];for(let b=0;b<nb;b++)hues.forEach((_,hi)=>{if(geo[b][hi].h>best[2])best=[b,hi,geo[b][hi].h]});
+  // top: overall tallest bin (sum if no hue)
+  s+=hl("top",box(geo[best[0]][best[1]],"가장 높은 막대"));
+  let bt=0;hues.forEach((_,hi)=>{if(geo[tb][hi].h>geo[tb][bt].h)bt=hi});
+  s+=hl("binTop",box(geo[tb][bt],"구간에서 가장 높음"));
+  if(hv>=0) s+=hl("binhue",box(geo[tb][hv],`${cur.hv} 막대`));
+  let f0=0;hues.forEach((_,hi)=>{if(geo[0][hi].h>geo[0][f0].h)f0=hi});
+  s+=hl("first",box(geo[0][f0],"첫 막대 최고"));
+  if(hv>=0){let hb=0;for(let b=0;b<nb;b++)if(geo[b][hv].h>geo[hb][hv].h)hb=b;s+=hl("hueTop",box(geo[hb][hv],`${cur.hv} 최고 구간`))}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="분포차트 모형">${s}</svg>`;
+}
+
+function heatColor(v){
+  if(v==null) return "#f1f3f6";
+  const a=Math.min(1,Math.abs(v));
+  const c=v>=0?[142,27,79]:[31,79,209];
+  const m=x=>Math.round(255+(x-255)*a);
+  return `rgb(${m(c[0])},${m(c[1])},${m(c[2])})`;
+}
+function drawHeat(){
+  const {target,vars,vals}=cur.heat;
+  const shown=vars.filter((v,i)=>vals[i]!=null);
+  const names=[target,...shown];
+  const n=names.length, left=118, top=16, size=Math.min((W-left-70)/n,(H-top-70)/n);
+  // matrix
+  const M=names.map((a,i)=>names.map((b,j)=>{
+    if(i===j) return 1;
+    if(i===0) return vals[vars.indexOf(b)];
+    if(j===0) return vals[vars.indexOf(a)];
+    const seed=(a.length*7+b.length*13+i*j)%9; return [0.04,-0.06,0.11,0.18,-0.02,0.07,0.25,-0.13,0.02][seed];
+  }));
+  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  M.forEach((r,i)=>r.forEach((v,j)=>{
+    const x=left+j*size, y=top+i*size;
+    s+=`<rect x="${x+1}" y="${y+1}" width="${size-2}" height="${size-2}" rx="3" fill="${heatColor(v)}"/>`;
+    s+=axisText(x+size/2,y+size/2+4,v.toFixed(2),"middle",Math.max(10,Math.min(13,size/4)),Math.abs(v)>.5?"#fff":"#2c3644",i===0||j===0?700:400);
+  }));
+  names.forEach((nm,i)=>{
+    s+=axisText(left-8,top+i*size+size/2+4,nm,"end",11,i===0?"#1d3fd6":"#2c3644",i===0?800:500);
+    s+=`<text transform="translate(${left+i*size+size/2},${top+n*size+10}) rotate(35)" font-size="11" fill="${i===0?"#1d3fd6":"#2c3644"}" font-weight="${i===0?800:500}" font-family="Pretendard Variable,sans-serif">${esc(nm)}</text>`;
+  });
+  // row frame
+  s+=`<rect x="${left}" y="${top}" width="${n*size}" height="${size}" rx="4" fill="none" stroke="#1d3fd6" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  // colorbar
+  const cbx=left+n*size+22;
+  for(let k=0;k<20;k++){const v=1-k/9.5;s+=`<rect x="${cbx}" y="${top+k*(n*size/20)}" width="14" height="${n*size/20+1}" fill="${heatColor(v)}"/>`}
+  s+=axisText(cbx+20,top+10,"+1","start",11)+axisText(cbx+20,top+n*size/2+4,"0","start",11)+axisText(cbx+20,top+n*size,"−1","start",11);
+  // highlights on row 0
+  const row=M[0].slice(1);
+  const idx=(f)=>{let b=0;row.forEach((v,i)=>{if(f(v,row[b]))b=i});return b+1};
+  const pos=idx((v,b)=>v>b), neg=idx((v,b)=>v<b), ab=idx((v,b)=>Math.abs(v)>Math.abs(b));
+  const cell=(j,lab)=>`<rect x="${left+j*size-1}" y="${top-1}" width="${size+2}" height="${size+2}" rx="5" fill="none" stroke="#f5b72e" stroke-width="4" class="glow"/>`+axisText(left+j*size+size/2,top+size+16,lab,"middle",12,"#8a5a00",800);
+  s+=hl("pos",cell(pos,"+1에 가장 가까움"))+hl("neg",cell(neg,"−1에 가장 가까움"))+hl("abs",cell(ab,"절댓값 최대"));
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="히트맵 모형">${s}</svg>`;
+}
+
+function buildRead(){
+  $("chart").innerHTML=cur.g==="box"?drawBox():cur.g==="dist"?drawDist():drawHeat();
+  const list=READ[cur.g].filter(o=>!(cur.g==="dist"&&!cur.hue&&["binhue","hueTop","first"].includes(o[0])) && !(cur.g==="dist"&&cur.hue&&!cur.hv&&["binhue","hueTop"].includes(o[0])));
+  $("opts").innerHTML=shuffle(list).map(o=>`<button class="opt" data-r="${o[0]}"><span class="k">${o[1]}</span>${o[2]}</button>`).join("");
+  $("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickRead(b));
+  $("fb3").textContent="";
+}
+function lightOn(id,good){
+  document.querySelectorAll("#chart .hlp").forEach(g=>{
+    const k=g.dataset.hl.split("_")[0];
+    if(k===id){g.classList.add("on");if(!good){g.querySelectorAll(".glow").forEach(e=>{e.classList.add("glow-bad");e.setAttribute("stroke","#e5484d")})}}
+  });
+}
+function lightOff(id,root){(root||document).querySelectorAll(".hlp").forEach(g=>{if(g.dataset.hl.split("_")[0]===id)g.classList.remove("on")})}
+const WHY3={
+  box:{median:"가운데 선은 중앙값(median)입니다.",q1:"상자 아랫면은 q1(제1사분위수)입니다.",q3:"상자 윗면은 q3(제3사분위수)입니다.",iqr:"상자 높이는 IQR(q3 − q1)입니다.",
+       fence:"위 수염 끝은 upper fence(상한선)입니다. 이상치가 아닙니다.",max:"맨 위 점은 이상치 중 가장 큰 값(max)입니다.",lowout:"펜스 밖 맨 아래 점은 이상치 중 가장 작은 값입니다."},
+  dist:{top:"전체에서 가장 높은 막대 = 최빈 구간입니다.",binTop:"그 구간에서 가장 높은 막대지만, 묻는 범주가 아닐 수 있어요.",binhue:"그 구간의 지정 범주 색 막대입니다.",
+        first:"첫 막대(값 0·1건)에서 가장 높은 색입니다.",hueTop:"지정 범주 색이 가장 높은 구간입니다."},
+  heat:{pos:"+1에 가장 가까운 값, 가장 큰 양의 상관입니다.",neg:"−1에 가장 가까운 값, 가장 큰 음의 상관입니다.",abs:"부호와 상관없이 가장 강한 상관입니다."}
+};
+function pickRead(b){
+  const r=b.dataset.r;
+  if(r===cur.read){
+    b.classList.add("ok"); sfx.ok(); lightOn(r,true);
+    $("opts").querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    $("fb3").className="fb good"; $("fb3").textContent="정답! "+WHY3[cur.g][r];
+    later(finishQ,650);
+  }else{
+    curErr[3]++; sfx.bad(); resetCombo(); b.classList.add("no","shake"); b.disabled=true;
+    lightOn(r,false); const ch=$("chart"); setTimeout(()=>lightOff(r,ch),1400);
+    $("fb3").className="fb bad"; $("fb3").textContent="그건 "+WHY3[cur.g][r].replace(/입니다\.$/,"예요.").replace(/이에요\.$/,"예요.");
+  }
+}
+
+/* ---- finish ---- */
+function setCombo(){const c=$("combo");c.textContent=`🔥 ${combo} 콤보`;c.classList.toggle("on",combo>=2);c.classList.toggle("hot",combo>=3);if(combo>=3){c.classList.remove("hot");void c.offsetWidth;c.classList.add("hot")}}
+function resetCombo(){combo=0;setCombo()}
+function finishQ(){
+  const perfect=curErr[1]+curErr[2]+curErr[3]===0;
+  const pts=[1,2,3].reduce((a,i)=>a+(curErr[i]===0?1:0),0);
+  [1,2,3].forEach(i=>mistakes[i]+=curErr[i]);
+  log.push({idx:order[qi],perfect,errs:{...curErr}}); qs[qi].done=true; qs[qi].perfect=perfect; qs[qi].step=4; head(); nav();
+  let gain=pts*10+(perfect?10:0);
+  if(perfect){combo++;gain+=Math.min(combo-1,5)*5;if(combo>=3){sfx.combo(combo);toast(`🔥 ${combo}연속 완벽!`)}if(combo===5||combo===10)confetti(160)}else{combo=0}
+  setCombo(); animScore(score,score+gain); score+=gain;
+  step=4; setSteps();
+  renderExplain(cur,perfect);
+  $("explain").classList.add("on"); $("explain").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function animScore(a,b){const el=$("score"),t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/500);el.textContent=Math.round(a+(b-a)*p);if(p<1)requestAnimationFrame(f)})(t0)}
+function mark(t,sig){let h=esc(t);sig.forEach(s=>{h=h.split(esc(s)).join(`<mark>${esc(s)}</mark>`)});return h.replace(/\(([a-z][a-z_0-9]*)\)/g,'(<code>$1</code>)')}
+function cfgText(q){
+  if(q.g==="box") return `Y = <span class="mono">${q.y}</span>, ${q.cats.length===1?`X(또는 Hue) = <span class="mono">${q.cats[0]}</span>`:`X = <span class="mono">${q.cats[0]}</span>, Hue = <span class="mono">${q.cats[1]}</span> (바꿔도 정답)`}`;
+  if(q.g==="dist") return `X = <span class="mono">${q.x}</span>, Hue = ${q.hue?`<span class="mono">${q.hue}</span>`:"없음"}`;
+  return `기준 변수 <span class="mono">${q.heat.target}</span> + 보기 변수 선택`;
+}
+function renderExplain(q,perfect){
+  $("exHead").innerHTML=perfect?"✅ 세 단계 모두 한 번에!":"📝 해설";
+  $("exSig").innerHTML="신호 단어: "+mark(q.t,q.sig);
+  const tr=$("exTrap"); if(q.trap){tr.hidden=false;tr.innerHTML="⚠ 함정 — "+esc(q.trap)}else tr.hidden=true;
+  $("exList").innerHTML=`<li><b>그래프</b>: ${GNAME[q.g]} — ${esc(q.why)}</li><li><b>설정</b>: ${cfgText(q)}, 데이터 범위 끝까지</li><li><b>읽을 값</b>: ${READ[q.g].find(o=>o[0]===q.read)[2]}</li>`;
+  $("exTip").textContent=q.tip;
+}
+
+function results(){
+  order.forEach((qidx,i)=>{if(!(qs[i]&&qs[i].done)&&!log.some(l=>l.idx===qidx))log.push({idx:qidx,perfect:false,skipped:true,errs:{1:0,2:0,3:0}})});
+  $("progBar").style.width="100%";
+  show("result"); sfx.end();
+  const total=log.length, perf=log.filter(l=>l.perfect).length;
+  $("rScore").textContent=`${perf} / ${total}`;
+  $("rLine").textContent=`세 단계를 한 번에 맞힌 문항 · 점수 ${score}점`+(log.some(l=>l.skipped)?` · 건너뜀 ${log.filter(l=>l.skipped).length}`:"");
+  if(perf/total>=.8) setTimeout(()=>confetti(220),300);
+  const by=g=>{const L=log.filter(l=>Q[l.idx].g===g);return [L.filter(l=>l.perfect).length,L.length]};
+  const col={heat:"#8e1b4f",box:"#2f5bff",dist:"#00a99a"};
+  $("rByChart").innerHTML=["heat","box","dist"].map(g=>{const [a,b]=by(g);const p=b?Math.round(a/b*100):0;
+    return `<div class="bar-row"><span>${GNAME[g]}</span><div class="b"><i style="background:${col[g]}" data-w="${p}"></i></div><span class="v">${b?p+"%":"–"}</span></div>`}).join("");
+  const mx=Math.max(1,mistakes[1],mistakes[2],mistakes[3]);
+  const names={1:"① 그래프",2:"② 설정",3:"③ 읽을 값"};
+  const worst=[1,2,3].sort((a,b)=>mistakes[b]-mistakes[a])[0];
+  $("rByStep").innerHTML=[1,2,3].map(i=>`<div class="bar-row"><span>${names[i]}</span><div class="b"><i style="background:${i===worst&&mistakes[i]?"#e5484d":"#9fb0d9"}" data-w="${mistakes[i]/mx*100}"></i></div><span class="v">${mistakes[i]}회</span></div>`).join("")
+    +(mistakes[worst]?`<p style="font-size:.85rem;color:var(--muted);margin:12px 0 0">${worst===1?"신호 단어 세 개(상관·IQR·구간)를 다시 보세요.":worst===2?"데이터 범위를 끝까지 밀었는지, Y에 수치형을 넣었는지 확인하세요.":"박스의 선·수염·점이 각각 무엇인지 다시 짚어 보세요."}</p>`:"");
+  setTimeout(()=>document.querySelectorAll("#result .b i").forEach(i=>i.style.width=i.dataset.w+"%"),100);
+  const wr=log.filter(l=>!l.perfect);
+  $("rWrong").innerHTML=wr.length?wr.map((l,k)=>`<button data-k="${l.idx}">${l.skipped?"⏭ (건너뜀) ":"❌ "}${esc(Q[l.idx].t)}</button>`).join(""):`<p style="color:var(--good);font-weight:700;margin:0">틀린 문항이 없습니다. 🎉</p>`;
+  $("rWrong").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const q=Q[+b.dataset.k];
+    if(b.nextElementSibling&&b.nextElementSibling.classList.contains("explain")){b.nextElementSibling.remove();return}
+    const d=document.createElement("div");d.className="explain on";
+    d.innerHTML=`<div class="sig">신호 단어: ${mark(q.t,q.sig)}</div>${q.trap?`<div class="trap">⚠ 함정 — ${esc(q.trap)}</div>`:""}<ul><li><b>그래프</b>: ${GNAME[q.g]} — ${esc(q.why)}</li><li><b>설정</b>: ${cfgText(q)}, 데이터 범위 끝까지</li><li><b>읽을 값</b>: ${READ[q.g].find(o=>o[0]===q.read)[2]}</li></ul><div class="tip"><b>체크포인트</b><span>${esc(q.tip)}</span></div>`;
+    b.after(d);
+  });
+}
+
+/* toggles */
+$("muteBtn").textContent=AiceSound.isMuted()?"🔇":"🔊";
+$("muteBtn").onclick=()=>{AiceSound.setMuted(!AiceSound.isMuted());$("muteBtn").textContent=AiceSound.isMuted()?"🔇":"🔊";if(!AiceSound.isMuted())sfx.click()};
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&$("quiz").classList.contains("on")&&qs[qi]&&qs[qi].done&&document.activeElement.tagName!=="BUTTON")$("nextBtn").click()});
+/* 스크롤하면 문제 카드 글자만 조금 작게 */
+(function(){const st=$("qsticky");
+  const upd=()=>{const y=scrollY;if(y>140)st.classList.add("small");else if(y<40)st.classList.remove("small");document.documentElement.style.setProperty("--stk",(st.offsetHeight+54+14)+"px")};
+  addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
+  if(window.ResizeObserver)new ResizeObserver(upd).observe(st);
+})();
+
+/* self-check (console) */
+(function(){
+  const bad=[];
+  Q.forEach((q,i)=>{
+    const cols=DS[q.ds].cols.map(c=>c[0]);
+    if(!READ[q.g].some(o=>o[0]===q.read)) bad.push(i+1+": read");
+    if(q.g==="box"){if(!cols.includes(q.y)||typeOf(q.ds,q.y)==="object")bad.push(i+1+": y");q.cats.forEach(c=>{if(typeOf(q.ds,c)!=="object")bad.push(i+1+": cat "+c)})}
+    if(q.g==="dist"){if(!cols.includes(q.x))bad.push(i+1+": x");if(q.hue&&typeOf(q.ds,q.hue)!=="object")bad.push(i+1+": hue")}
+    if(q.g==="heat"){if(typeOf(q.ds,q.heat.target)==="object")bad.push(i+1+": target")}
+  });
+  window.__selfcheck=bad; if(bad.length) console.warn("문항 검사 오류",bad); else console.log("문항 검사 통과:",Q.length);
+})();
+</script>
+</body>
+</html>

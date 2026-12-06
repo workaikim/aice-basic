@@ -1,0 +1,59 @@
+/* =========================================================
+   AICE Basic 교안 공통 테마 (v1 · 기본 "클린" 디자인)
+   - 모든 교안 페이지는 이 파일을 <link>로 불러 쓴다.
+   - 페이지 CSS에서는 색·글꼴·둥근 정도·그림자를 직접 쓰지 말고
+     아래 변수(var(--...))만 쓴다. 디자인을 바꿀 때는 이 파일만 고친다.
+   - 다른 디자인을 시험할 때는 <html data-theme="이름">을 붙이고
+     맨 아래 [data-theme="이름"] 블록에서 변수만 덮어쓴다.
+   ========================================================= */
+:root{
+  /* 바탕과 면 */
+  --bg:#f7f8fa; --surface:#ffffff; --tint:#eef2fb; --tint2:#e6ecf8;
+  /* 글자 */
+  --ink:#0d1420; --ink2:#2c3644; --muted:#5d6878; --dim:#8b95a3; --line:#e3e7ee;
+  /* 강조색 */
+  --accent:#2f5bff; --accent-ink:#1d3fd6; --accent-soft:rgba(47,91,255,.08);
+  --accent-grad:linear-gradient(90deg,#2f5bff,#6f8dff);
+  --teal:#00a99a; --amber:#f5b72e; --amber-soft:#fff4d6; --amber-ink:#8a5a00;
+  /* 상태 */
+  --good:#12a150; --good-soft:rgba(18,161,80,.07);
+  --bad:#e5484d;  --bad-soft:#fff1f1;
+  /* 차트 */
+  --pos:#8e1b4f; --neg:#1f4fd1;
+  --cat1:#2f5bff; --cat2:#f5b72e; --cat3:#00a99a; --cat4:#7a5cff;
+  /* 형광펜 */
+  --mark:#ffe17a;
+  /* 해설 하단 체크포인트 박스 */
+  --tip-bg:#0d1420; --tip-ink:#ffffff; --tip-label:#9fb4ff;
+  /* 그림자·모서리·글꼴 */
+  --shadow:0 1px 2px rgba(13,20,32,.04),0 12px 32px -18px rgba(13,20,32,.22);
+  --shadow-lg:0 2px 6px rgba(13,20,32,.05),0 40px 80px -40px rgba(23,45,120,.35);
+  --r:20px; --r-sm:12px;
+  --font:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  /* 상단 바 높이(문제 카드 sticky 위치 계산용) */
+  --topbar-h:58px;
+  color-scheme:light;
+}
+
+/* ---- 공통 기본 ---- */
+*{box-sizing:border-box}
+html{font-size:18px}
+html.proj{font-size:24px}            /* 프로젝터 모드 */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--accent-ink);text-decoration:none}
+mark{background:linear-gradient(transparent 50%,var(--mark) 0);color:inherit;padding:0 2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{html{font-size:12pt}.no-print{display:none!important}}
+
+/* =========================================================
+   다른 디자인 시험용 자리 (변수만 덮어쓴다)
+   예) <html data-theme="sample">
+   ========================================================= */
+/*
+[data-theme="sample"]{
+  --accent:#ff6b2c; --accent-ink:#c4481a; --accent-soft:rgba(255,107,44,.08);
+  --accent-grad:linear-gradient(90deg,#ff6b2c,#ffa36c);
+}
+*/
