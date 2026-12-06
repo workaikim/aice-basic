@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AICE Basic 시험 10분 전 핸드아웃</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@page{size:A4;margin:0}
+:root{--navy:#0f2557;--ink:#14213d;--ink2:#33405a;--muted:#5d6878;--line:#c9d3e6;--soft:#eef2fb;--blue:#2f5bff;--blue-ink:#1d3fd6;
+  --font:"Pretendard Variable","Pretendard","Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:#e6e9ef;font-size:10.5pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact;word-break:keep-all}
+.page{width:210mm;height:297mm;margin:8mm auto;background:#fff;padding:0 10mm 11mm;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;page-break-after:always;break-after:page}}
+.band{margin:0 -10mm 2.6mm;padding:2.6mm 10mm 2.2mm;background:var(--navy);color:#fff;display:flex;align-items:baseline;gap:4mm}
+.band .no{font-size:15pt;font-weight:800;color:#9fb4ff}
+.band h2{margin:0;font-size:15pt;font-weight:800;letter-spacing:-.02em}
+.band .sub{margin-left:auto;font-size:9pt;color:#c9d4f5}
+.foot{position:absolute;left:10mm;right:10mm;bottom:4mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--muted);border-top:1px solid var(--line);padding-top:1.2mm}
+.foot b{color:var(--navy)}
+h3{margin:2mm 0 1.1mm;font-size:11.5pt;color:var(--navy);border-left:1.2mm solid var(--blue);padding-left:2mm;line-height:1.2}
+h3:first-child{margin-top:0}
+h3 .b{vertical-align:2px}
+p{margin:0 0 1.2mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.box{border:1px solid var(--line);border-radius:1.6mm;padding:2mm 2.6mm;margin-bottom:2mm}
+.box.blue{background:var(--soft);border-color:#b8c7ef}
+.box.key{border:1.4px solid var(--blue)}
+table{width:100%;border-collapse:collapse;margin:0 0 1.5mm;font-size:10pt;line-height:1.25}
+th,td{border:1px solid var(--line);padding:.55mm 1.2mm;vertical-align:top;text-align:left}
+th{background:var(--soft);color:var(--navy);font-weight:700}
+td.c,th.c{text-align:center}
+code,.m{font-family:"JetBrains Mono","Noto Sans Mono CJK KR",ui-monospace,monospace;font-size:9.6pt;color:var(--blue-ink)}
+b,strong{color:var(--navy)}
+.hl{background:#dfe7ff;padding:0 .6mm;border-radius:.6mm;font-weight:700;color:var(--navy)}
+.b{display:inline-block;font-size:7.6pt;font-weight:700;color:var(--blue-ink);border:1px solid #a9bbf2;border-radius:1mm;padding:0 1mm;line-height:1.35;white-space:nowrap;vertical-align:1px}
+.b.new{background:var(--blue);color:#fff;border-color:var(--blue)}
+ol,ul{margin:0 0 1.2mm;padding-left:5mm}
+li{margin:0 0 .3mm}
+.small{font-size:9pt;color:var(--muted)}
+.x{color:#9a2b2b;text-decoration:line-through;text-decoration-thickness:1px}
+.ok{color:var(--blue-ink);font-weight:700}
+.lead{font-size:10.5pt;color:var(--ink2);margin-bottom:2mm}
+.legend{font-size:8.6pt;color:var(--muted)}
+.cm td,.cm th{text-align:center}
+.flow{display:flex;flex-wrap:wrap;gap:1mm;align-items:center;margin:0 0 1.6mm}
+.flow span{background:var(--soft);border:1px solid #b8c7ef;border-radius:1mm;padding:.4mm 1.6mm;font-weight:700;color:var(--navy);font-size:10pt}
+.flow i{font-style:normal;color:var(--blue);font-weight:800}
+.tight td,.tight th{padding:.4mm 1.1mm}
+.idx{font-size:10pt;line-height:1.2}
+.idx td,.idx th{padding:.35mm 1mm}
+</style>
+</head>
+<body>
+
+<!-- ===================== 1쪽 ===================== -->
+<section class="page" id="p1">
+  <div class="band"><span class="no">1</span><h2>시험 구조 · 풀이 루틴 · 답안 형식</h2><span class="sub">AICE Basic 시험 10분 전 핸드아웃</span></div>
+  <p class="lead">공식 샘플 3세트 + 모의고사 5회 = <b>기출 8세트 120문항</b>에서 확인한 것만 담았습니다. 작은 표시 <span class="b">기출 5회</span> = 8세트 중 그 내용을 물은 세트 수. <span class="b new">11월</span> = 2026-11-17 샘플 개편 신유형.</p>
+
+  <div class="cols">
+    <div>
+      <h3>시험 구조</h3>
+      <table class="tight">
+        <tr><th>항목</th><th>내용</th></tr>
+        <tr><td>문항 · 시간</td><td><b>15문항 · 60분</b> · 100점 만점 <b>80점 이상 합격</b></td></tr>
+        <tr><td>형식</td><td>단답형 · 객관식만 (서술형 · 코딩 없음)</td></tr>
+        <tr><td>채점</td><td><span class="hl">결과 일치만 본다 · 부분점수 없음</span></td></tr>
+        <tr><td>데이터</td><td>표 데이터 1개 · 분류형 또는 회귀형</td></tr>
+        <tr><td>도구</td><td>AIDU ez (노코드) · <b>PC 계산기 사용 가능</b></td></tr>
+      </table>
+      <table class="tight">
+        <tr><th>영역</th><th class="c">문항</th><th class="c">배점</th></tr>
+        <tr><td>데이터 분석</td><td class="c">4</td><td class="c">20점</td></tr>
+        <tr><td>데이터 전처리 · 시각화</td><td class="c">6</td><td class="c">40점</td></tr>
+        <tr><td>AI 모델링 · 성능평가</td><td class="c">5</td><td class="c">40점</td></tr>
+      </table>
+      <p class="small">배점은 응시 가이드북 기준 — 회차마다 조금 다를 수 있음.</p>
+
+      <h3>문항 번호 지도 <span class="b">기출 8회</span></h3>
+      <p>8세트 모두 <b>읽기 → 분석 → 가공 → 학습 → 활용</b> 순서로 나온다.</p>
+      <table class="tight">
+        <tr><th class="c">번호</th><th>단원</th><th>대표 질문</th></tr>
+        <tr><td class="c">1~2</td><td>문제 이해</td><td>분류/회귀 · 종속변수</td></tr>
+        <tr><td class="c">3~4</td><td>기초정보분석</td><td>평균 · 퍼짐 · 몇 건 · 결측 · 유형</td></tr>
+        <tr><td class="c">5~10</td><td>시각화</td><td>상관 / IQR · 이상치 / 구간 · 몇 명</td></tr>
+        <tr><td class="c">7~10</td><td>전처리</td><td>결측 대체 · 이상치 행 · 인코딩 · 저장</td></tr>
+        <tr><td class="c">11~12</td><td>머신러닝</td><td>AUC · F1 · MAE · R2 · 이웃의 수</td></tr>
+        <tr><td class="c">12~15</td><td>딥러닝 · 고도화</td><td>학습 횟수 · 가중치 업데이트 · 과적합 방지</td></tr>
+        <tr><td class="c">13~15</td><td>모델 활용</td><td>상위 5개 영향 변수 · 조건일 때 예측</td></tr>
+      </table>
+      <p class="small">시각화는 세트마다 2~6문항(38문항: 박스 20 · 분포 13 · 히트맵 5). 실제 시험엔 가공 문항이 샘플보다 많을 수 있다(강의 영상 해설).</p>
+    </div>
+
+    <div>
+      <h3>풀이 루틴 — 이 순서 그대로</h3>
+      <ol>
+        <li><b>과제 개요 먼저</b>: ① 무엇을 예측하나 ② 분류인가 회귀인가 ③ 종속변수는 어느 칼럼인가.</li>
+        <li><b>1번부터 풀지 말고 15번까지 1분 훑기</b> — 문항마다 "기초 · 히트맵 · 박스 · 분포 · 가공 · ML · DL · 활용"을 표시. <span class="hl">모델 저장 지시가 어디 있는지, 마지막에 고도화가 있는지</span> 확인.</li>
+        <li><b>데이터 범위는 매번 끝까지</b>. 기본값은 전체가 아니다(약 20%: 40,000 중 8,000). 문제가 범위를 주면 그 숫자 그대로(모의 5회 10번: 2000). 그 밖의 설정은 기본값 그대로.</li>
+        <li><b>지시문은 한 줄씩</b>: 시킨 건 하나도 빼지 않고, 안 시킨 건 하나도 하지 않는다.</li>
+        <li><b>가공이 끝나면 가공 데이터 저장</b> → 이름 끝 <code>_processed</code> → 이후 학습 · 시각화는 전부 이 데이터.</li>
+        <li><b>딥러닝 학습 → 모델 저장 → 바로 고도화 → 그다음 모델 활용</b>(영향도 · 시뮬레이션).</li>
+        <li><b>한 문항 끝날 때마다 확인하고 넘어간다</b> — 11월 문제는 길어서 끝에 검산할 시간이 없다고 생각.</li>
+      </ol>
+      <div class="box key">
+        <b>훑을 때 찾는 출제 신호</b>
+        <ul style="margin-top:.8mm">
+          <li>"<b>모델을 저장</b>하라" = 뒤에서 그 모델을 다시 부른다(영향도 · 시뮬레이션 · Classification Report).</li>
+          <li>딥러닝 모델 저장 지시가 없으면 딥러닝 후속 문항은 없다고 본다.</li>
+          <li>"○번에서 저장한 데이터 사용" = 그 문항까지 가공 · 저장이 끝나 있어야 한다.</li>
+        </ul>
+      </div>
+      <div class="box blue">
+        <b>시험 당일 체크</b>
+        <ul style="margin-top:.8mm">
+          <li>사전 점검은 <b>시험 볼 그 자리 · 같은 복장</b>으로. 시험 환경 체험(시험일 7일 전~1일 전) 꼭 해 보기.</li>
+          <li>책상엔 모니터 · 카메라 · 키보드 · 마우스만. 휴대폰은 비행기 모드.</li>
+          <li>계산기는 <b>PC 탑재 계산기</b>만. 다 풀면 제출하고 나와도 된다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <h3>답안 형식 규칙 — 부분점수가 없으니 형식이 곧 점수 <span class="b">기출 8회</span></h3>
+    <table class="tight"><colgroup><col style="width:38%"><col style="width:36%"><col style="width:26%"></colgroup>
+      <tr><th>지시 · 상황</th><th>이렇게</th><th>틀리는 모양</th></tr>
+      <tr><td>"소수점 둘째자리까지. 예시) 50.31k"</td><td class="ok">129.93k</td><td class="x">129.93 · 129931</td></tr>
+      <tr><td>"소수점 세 번째 자리까지" <span class="b new">11월</span></td><td class="ok">0.877 · 0.934</td><td class="x">0.8774 · 0.9338</td></tr>
+      <tr><td>"소수점 네 번째 자리까지" (끝의 0 살림)</td><td class="ok">0.8203 · 0.4780</td><td class="x">0.82 · 0.478</td></tr>
+      <tr><td>"정답은 정수로 작성 (예: 123)"</td><td class="ok">1422 · 51668</td><td class="x">1,422 · 1422개</td></tr>
+      <tr><td>"00.00 형식" 비율(%)</td><td class="ok">15.96</td><td class="x">15.96% · 0.1596</td></tr>
+      <tr><td>개수 · 차이를 묻는 단답</td><td class="ok">3</td><td class="x">3개 · 세 개</td></tr>
+      <tr><td>수인지 비율인지</td><td>수 → 빈도 719 · 비율 → 7.99</td><td class="x">둘을 바꿔 씀</td></tr>
+      <tr><td>범주 · 변수 이름 답</td><td>화면 철자 그대로 <code>high_protein</code></td><td class="x">한글로 바꿔 씀</td></tr>
+      <tr><td>객관식</td><td>보기 안에서 고른다(보기에 없는 '값없음' 등 제외) · 등급을 물으면 등급 이름</td><td class="x">값(18k)을 씀</td></tr>
+    </table>
+    <p class="small">딥러닝 결과는 실행마다 조금 달라질 수 있다(모의고사 정답표: 근삿값 · ±5% 인정). 숫자를 쓰기 전에 <b>예시를 한 번 더</b> 본다.</p>
+  <div class="foot"><span>출처: AICE 응시 가이드북(구조 · 배점 · 채점) · 공식 샘플 해설지 3종 · 모의고사 1~5회 지시문과 정답표</span><b>1 / 8</b></div>
+</section>
+
+<!-- ===================== 2쪽 ===================== -->
+<section class="page" id="p2">
+  <div class="band"><span class="no">2</span><h2>문제 이해 · 기초정보분석</h2><span class="sub">1~4번 · 데이터 분석 영역</span></div>
+
+  <div class="cols">
+    <div>
+      <h3>분류 / 회귀 판정 <span class="b">기출 7회</span></h3>
+      <div class="box key">
+        <b>종속변수 값이 숫자(금액 · 사용량)면 회귀, 범주(여부 · 위험 · 탐지)면 분류.</b><br>
+        숫자 <b>0/1이어도 뜻이 "위험/정상"이면 분류</b>. 정답은 지금까지 분류 · 회귀뿐 — 군집 · 시계열은 <span class="b">기출 0회</span>.
+      </div>
+      <table class="tight">
+        <tr><th>세트</th><th>예측하려는 것</th><th>종속변수</th><th class="c">유형</th></tr>
+        <tr><td>공식 분류#1</td><td>호러 장르 선호여부</td><td><code>label_horror</code> (Y/N)</td><td class="c">분류</td></tr>
+        <tr><td>공식 분류#2</td><td>10년 내 심혈관질환 발생 여부</td><td><code>cvd_10yr</code></td><td class="c">분류</td></tr>
+        <tr><td>공식 회귀</td><td>다음달 납부예정금액</td><td><code>label_fee</code></td><td class="c">회귀</td></tr>
+        <tr><td>모의 1회</td><td>번아웃 위험 여부 (1/0)</td><td><code>burnout_risk</code></td><td class="c">분류</td></tr>
+        <tr><td>모의 2회</td><td>일일 전력 사용량 kWh</td><td><code>daily_energy_kwh</code></td><td class="c">회귀</td></tr>
+        <tr><td>모의 3회</td><td>잠재 건강 위험군 여부</td><td><code>label_latent_risk</code></td><td class="c">분류</td></tr>
+        <tr><td>모의 4회</td><td>에너지 사용량</td><td><code>energy_kwh</code></td><td class="c">회귀</td></tr>
+        <tr><td>모의 5회</td><td>이상 거래 탐지 (Yes/No)</td><td><code>label_fraud</code></td><td class="c">분류</td></tr>
+      </table>
+      <p><b>기출 문장</b> — 분류#1 문제1 "본 과제 해결에 알맞은 <b>알고리즘의 유형</b>을 고르시오. (1) 분류모형 (2) 회귀모형 (3) 군집모형 (4) 시계열모형" · 분류#2 문제1 "어떤 칼럼이 <b>종속변수</b>로 가장 적절한지 고르세요."</p>
+      <ul>
+        <li>종속변수 = <b>과제가 예측하려는 단어가 들어간 칼럼</b>. 끝까지 안 바뀐다.</li>
+        <li>컬럼 설명은 한글 · 영문을 짝지어 읽는다: 고객 등급 = <code>customer_class</code> (<span class="x">customer_level</span>).</li>
+        <li>AIDU에서는 <b>Output에 종속변수를 올리는 순간</b> 데이터 유형 · 모델 유형이 자동으로 정해진다.</li>
+      </ul>
+
+      <h3>화면 구조 — 기초정보분석</h3>
+      <ul>
+        <li><b>모두 해제 → 문제 변수만 선택 → 범위 끝까지 → 분석하기</b>.</li>
+        <li>상단 '전체' 표: 행 수 <code>num_of_obs</code> · 변수 수 <code>num_of_var</code> · 유형별 개수(<code>numeric</code> · <code>object</code>).</li>
+        <li><b>수치형</b> = 기술통계 + 분위수 + <b>히스토그램</b> / <b>범주형</b> = 기술통계 + 최빈값 + <b>바차트</b> (범주형엔 mean · sd 없음).</li>
+        <li>자료형: <code>int</code> · <code>float</code> = 수치형, <code>object</code> = 범주형. "유형이 다른 것" <span class="b">기출 3회</span>은 이 표시로.</li>
+      </ul>
+
+      <h3>모의고사 문장 → 보는 칸 → 정답 <span class="b">기출 5회</span></h3>
+      <table class="tight">
+        <tr><th>기출 문장 (원문 요약)</th><th>보는 칸</th><th>정답</th></tr>
+        <tr><td>"며칠 동안"(2회 3) · "총 몇 명"(3회 4) · "총 몇 건"(5회 2)</td><td>전체 행 수</td><td>1000 · 3600 · 5000</td></tr>
+        <tr><td>"입력 변수는 몇 개"(1회 3) · "outside_temp 삭제 시 입력 변수"(4회 4)</td><td>열 − 종속 − 삭제</td><td>13 · 10</td></tr>
+        <tr><td>"가장 많이 사용된 결제 수단"(5회 3) · "최빈값 비율이 가장 큰 변수"(4회 3)</td><td>최빈값 표 첫 줄 · 비율</td><td>Card · time_block</td></tr>
+        <tr><td>"사용량이 가장 많았던 날"(2회 4)</td><td>max</td><td>667.29</td></tr>
+        <tr><td>"주당 근무시간의 평균값"(1회 4) · "평균 기준 퍼짐"(5회 4)</td><td>mean · sd</td><td>39.90 · 88.70</td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3>기초정보 표 항목 — 화면 표기 그대로</h3>
+      <table class="tight">
+        <tr><th>화면</th><th>뜻</th><th>자주 묻는 문장 (기출)</th></tr>
+        <tr><td><code>size</code></td><td>행 수 (결측 포함 전체)</td><td>"며칠 동안" · "총 몇 명" · "총 몇 건" <span class="b">기출 3회</span></td></tr>
+        <tr><td><code>distinct</code></td><td>고유값 개수 = 범주 수 = 원핫 열 수</td><td>"각 행을 구분하고 관리하기 위한 값" <span class="b">기출 1회</span></td></tr>
+        <tr><td><code>distinct(%)</code></td><td>distinct ÷ size × 100</td><td>100이면 모든 행이 다름 = 식별자</td></tr>
+        <tr><td><code>missing</code></td><td>결측 개수</td><td>"결측치가 가장 많은 칼럼의 결측치 개수" → 1422</td></tr>
+        <tr><td><code>missing(%)</code></td><td>결측 비율</td><td>"결측치가 차지하는 비율"</td></tr>
+        <tr><td><code>zeros</code> · <code>zeros(%)</code></td><td>값이 정확히 0인 행 수 · 비율</td><td><span class="b">기출 0회</span></td></tr>
+        <tr><td><code>mean</code></td><td>평균</td><td>"주당 근무시간의 평균값" <span class="b">기출 3회</span></td></tr>
+        <tr><td><code>median</code></td><td>중앙값 · 중위수 (50%)</td><td>"중위수" · "중앙값" <span class="b">기출 5회</span></td></tr>
+        <tr><td><code>sd</code></td><td>표준편차 (교재는 <code>std</code>)</td><td>"평균을 기준으로 얼마나 퍼져 있는지" <span class="b">기출 4회</span></td></tr>
+        <tr><td><code>min</code> · <code>max</code></td><td>최솟값 · 최댓값</td><td>"가장 많았던 날의 전력 사용량" <span class="b">기출 6회</span></td></tr>
+        <tr><td><code>sum</code> · <code>skewness</code></td><td>합계 · 왜도(0이면 대칭)</td><td><span class="b">기출 0회</span></td></tr>
+        <tr><td><code>q1</code> · <code>q3</code></td><td>25% · 75% 지점 (분위수 표)</td><td>"Q3가 가장 작은 변수" · 박스차트로 이어짐</td></tr>
+        <tr><td><code>5th_per</code> · <code>95th_per</code></td><td>5% · 95% 지점</td><td><span class="b">기출 0회</span></td></tr>
+        <tr><td>최빈값 표 · <b>값</b></td><td>가장 자주 나온 값 (맨 위 1등)</td><td>"가장 많이 사용된 결제 수단" <span class="b">기출 5회</span></td></tr>
+        <tr><td>최빈값 표 · <b>빈도</b></td><td>그 값의 개수</td><td>"'VVIP'인 고객의 수" → 719</td></tr>
+        <tr><td>최빈값 표 · <b>비율</b></td><td>빈도 ÷ size × 100</td><td>"90% 이상 몰려 있는 변수" · "최빈값 비율" <span class="b">기출 6회</span></td></tr>
+      </table>
+
+      <h3>판정 규칙 다섯 개</h3>
+      <table class="tight">
+        <tr><th>묻는 것</th><th>판정</th></tr>
+        <tr><td><b>식별자</b> <span class="b">기출 2회</span></td><td><code>distinct</code> = 행 수 (<code>distinct(%)</code> 100) → 모델링 제외 (분류#2: <code>patient_id</code> 40,000)</td></tr>
+        <tr><td><b>결측 비율</b></td><td>missing ÷ size × 100 (611 ÷ 40,000 = 1.53). 개수를 물으면 <code>missing</code>, 비율이면 <code>missing(%)</code></td></tr>
+        <tr><td><b>쏠림</b> <span class="b">기출 3회</span></td><td>최빈값 <b>비율 90% 이상</b> → 다음 문항 "모델링 시 제외해야 하는 변수"의 답</td></tr>
+        <tr><td><b>수치형 − 범주형 개수</b></td><td>'전체' 유형 표 숫자 그대로 뺀다 (뜻 따지지 않음) → 답 <b>3</b></td></tr>
+        <tr><td><b>입력 변수 개수</b></td><td>전체 열 − 종속변수 − (삭제 · 식별자 열) — 종속변수까지 세지 않기</td></tr>
+      </table>
+      <p class="small">조건이 붙은 통계('VVIP만', 'urban인')는 기초정보분석으로 못 구한다 → 박스차트(3쪽).</p>
+    </div>
+  </div>
+  <div class="foot"><span>출처: 공식 샘플 분류#1·#2·회귀 1~7번 · 모의고사 1~5회 1~4번 · 교재 4강 p.70–72</span><b>2 / 8</b></div>
+</section>
+
+<!-- ===================== 3쪽 ===================== -->
+<section class="page" id="p3">
+  <div class="band"><span class="no">3</span><h2>시각화 — 단어가 차트를 정한다</h2><span class="sub">기출 38문항 · 박스 20 · 분포 13 · 히트맵 5</span></div>
+
+  <table>
+    <tr><th>문제에 이 단어</th><th>차트</th><th>설정</th><th>읽을 값</th><th class="c">기출</th></tr>
+    <tr><td>상관 · 상관계수 · 양의 / 음의 / 가장 강한</td><td><b>히트맵</b></td><td>컬럼 선택: <b>기준 변수 + 보기 변수</b></td><td>툴팁 <code>z</code> (부호 · 절댓값 구분)</td><td class="c"><span class="b">5회</span></td></tr>
+    <tr><td>IQR · 사분위(Q1 · Q3) · 중앙값 · 이상치 · 상한선 · 가장 높은 값</td><td><b>박스차트</b></td><td><b>Y = 수치형</b> · X 또는 Hue = 범주형</td><td><code>q3 − q1</code> · <code>upper fence</code> · <code>max</code> · <code>median</code></td><td class="c"><span class="b">8회</span></td></tr>
+    <tr><td>구간 · 범위 · 몇 명 · 몇 건 · 가장 많은 · '1건인' · '0인'</td><td><b>분포차트</b></td><td><b>X = 수치형</b> · Hue = 조건 범주</td><td>구간 이름 · <code>count</code> (범례로 대상만)</td><td class="c"><span class="b">7회</span></td></tr>
+  </table>
+  <p>공통 5단계: <b>데이터 분석 → 시각화 분석 → 시각화 유형 → 컬럼(Y · X · Hue) → 데이터 범위 끝까지 → 마우스로 툴팁</b>. 처음 뜨는 <b>산점도는 시험에 쓰지 않는다</b>. "~의 <b>분포</b>를 시각화하고 <b>IQR</b>" → '분포'보다 IQR이 이긴다 → 박스차트. <b>Hue에는 범주형만</b>.</p>
+
+  <div class="cols">
+    <div>
+      <h3>박스차트 툴팁 7줄 — 위에서부터</h3>
+      <table class="tight">
+        <tr><th>화면</th><th>뜻 · 위치</th><th>기출 문장 → 이 값</th></tr>
+        <tr><td><code>max</code></td><td>이상치 점까지 포함한 가장 큰 값 (맨 위 점)</td><td>"이상치 중 가장 큰 값" · "가장 높은 값" <span class="b">5회</span></td></tr>
+        <tr><td><code>upper fence</code></td><td>이상치 아닌 값의 위쪽 끝 = <b>수염 끝</b></td><td>"○○보다 크면 IQR 기준 이상치" · "이상치가 아닌 값의 상한선" · "이상치 기준값" <span class="b">3회</span></td></tr>
+        <tr><td><code>q3</code></td><td>상자 윗변 (75%)</td><td>"제3사분위수(Q3)" · "Q3 값의 차"</td></tr>
+        <tr><td><code>median</code></td><td>상자 안 가운데 선</td><td>"urban인 직원의 중앙값" <span class="b">4회</span></td></tr>
+        <tr><td><code>q1</code></td><td>상자 아랫변 (25%)</td><td>"Q1이 가장 낮은 고객등급"</td></tr>
+        <tr><td><code>lower fence</code></td><td>이상치 아닌 값의 아래쪽 끝</td><td><span class="b">0회</span></td></tr>
+        <tr><td><code>min</code></td><td>가장 작은 값 (아래 이상치 없으면 lower fence와 같음)</td><td><span class="b">0회</span></td></tr>
+      </table>
+
+      <div class="box key">
+        <b>IQR = q3 − q1 = 상자 높이</b> <span class="b">3회</span> — 화면에 IQR 값은 없다, 직접 뺀다. <span class="x">Q3 − Q2</span> 아님.<br>
+        <b>이상치</b> = q1 − 1.5×IQR 보다 작거나 q3 + 1.5×IQR 보다 큰 값 = <b>펜스 밖 점</b>.<br>
+        <b>화면 upper fence</b> = 그 경계 안에 있는 <b>실제 최댓값</b> → 손계산과 다르다. <span class="hl">화면값을 그대로 쓴다.</span><br>
+        <span class="small">분류#1 문제6: q3 2500 · q1 0 → 손계산 6250, 화면 upper fence <b>6000 = 정답</b>.</span>
+      </div>
+      <ul>
+        <li>X 대신 Hue에 범주를 넣어도 같은 상자가 색으로 나뉜다(회귀 해설 방식). 조건이 두 개면 <b>X + Hue</b> 함께 (모의 3회 10번: Regular · Low 상자의 max).</li>
+        <li>X 없이 Y만 → 상자 1개 (모의 3회 5번 upper fence 9.39).</li>
+        <li>"가장 큰 IQR" = 상자 높이 비교 후 툴팁으로 확인. 점이 겹치면 확대, 집 버튼으로 복귀.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>분포차트 — 막대 하나가 구간 하나</h3>
+      <ul>
+        <li>툴팁: <b>범주 · 구간 · count</b>. "가장 많은 / 최빈값인 범위" = <b>가장 높은 막대</b> <span class="b">3회</span>.</li>
+        <li>"○○ 중 / ○○일 때 / ○○인 고객의 수" = <b>Hue에 조건 범주</b> → <b>범례를 눌러 대상 외 범주를 끈다</b> <span class="b">6회</span>.</li>
+        <li>함정: 그 구간에서 가장 높은 막대가 묻는 범주가 아닐 수 있다(Gold를 묻는데 가장 높은 건 VIP) → <b>범례 색 확인</b>.</li>
+        <li>"'1'건인" · "0의 값을 가지는" → 구간이 안 보여도 분포차트 (분류#1 8번: 개인 3766).</li>
+        <li>변형: "<b>두 번째로</b> 많은 구간"(모의 3회 9번) · "작물마다 최빈 구간을 찾아 <b>건수 합</b>"(모의 4회 6번 → 176) · Hue에 종속변수를 넣고 Yes 막대 비교(모의 5회 6번).</li>
+        <li>보기 힘들면 확대 · X축 범위 조정. 결측 대체 뒤 문항은 <code>_processed</code> 데이터의 <code>_IM</code> 변수로.</li>
+      </ul>
+
+      <h3>히트맵 — 기준 변수 한 줄만 읽는다</h3>
+      <table class="tight">
+        <tr><th>문제 표현</th><th>읽는 법</th><th>기출 예</th></tr>
+        <tr><td>가장 큰 <b>양의</b> 상관</td><td>+ 값 중 최대</td><td>분류#1 5번 → 0.189</td></tr>
+        <tr><td>가장 큰 <b>음의</b> 상관</td><td>− 값 중 절댓값 최대</td><td>모의 2회 5번 → −0.471</td></tr>
+        <tr><td>가장 <b>강한</b> 상관</td><td>부호 무시 절댓값 최대</td><td>분류#2 4번 → 0.801</td></tr>
+      </table>
+      <ul>
+        <li>색: <b>붉은 계열 = 양(+1 쪽)</b>, <b>파란색 = 음(−1 쪽)</b>, 진할수록 강하다. 색보다 <b>마우스로 z값</b> 확인.</li>
+        <li>대각선 <b>1</b>(자기 자신)은 빼고 읽는다.</li>
+        <li>상관계수 <b>값</b>을 쓰라면 툴팁 <code>z</code>: 0.801074 → <b>0.801</b> <span class="b new">11월</span>.</li>
+        <li><b>범주형 변수는 히트맵에 없다</b> → 보기에 섞인 <code>season</code> · <code>operation_mode</code>는 먼저 지운다.</li>
+        <li>함정: "가장 큰 양의 상관"에 −0.248(절댓값 최대)을 고른다 → 정답은 양수 0.011 (모의 1회 5번).</li>
+      </ul>
+
+      <div class="box blue">
+        <b>시각화 함정 세 가지</b>
+        <ol style="margin-top:.6mm">
+          <li>데이터 범위를 끝까지 안 밀었다 (해설지 매 문항 "데이터 범위를 최대로"). 범위를 주면 그 숫자 — 모의 5회 10번: 2000 → 580.69, 최대면 687.74.</li>
+          <li>upper fence · max · 손계산을 섞었다.</li>
+          <li>답을 예시 모양대로 안 썼다 (129.93k처럼 k까지).</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>출처: 공식 샘플 3종 · 모의고사 1~5회 시각화 38문항 해설 · 교재 4강 p.74–75 · plotly 박스플롯 펜스 정의</span><b>3 / 8</b></div>
+</section>
+
+<!-- ===================== 4쪽 ===================== -->
+<section class="page" id="p4">
+  <div class="band"><span class="no">4</span><h2>데이터 전처리 — 틀리면 모델 문항이 같이 넘어진다</h2><span class="sub">7~10번 · 데이터 분석 › 데이터 가공</span></div>
+
+  <div class="cols">
+    <div>
+      <h3>가공 화면 네 칸</h3>
+      <table class="tight">
+        <tr><th>메뉴</th><th>화면 이름</th><th>하는 일</th><th class="c">기출</th></tr>
+        <tr><td>결측값 대체</td><td><code>basic_imputer</code></td><td>빈칸 채우기 → 새 열 <code>_IM</code></td><td class="c"><span class="b">8회</span></td></tr>
+        <tr><td>데이터 변환</td><td><code>ordinal_encoder</code> · <code>onehot_encoder</code></td><td>범주형 → 숫자 열</td><td class="c"><span class="b">1회</span></td></tr>
+        <tr><td>데이터 필터링</td><td><code>missing_filter</code> · <code>iqr_filter</code></td><td>조건에 맞지 않는 <b>행</b> 삭제</td><td class="c"><span class="b">1회</span></td></tr>
+        <tr><td>Scale 조정</td><td>Min-Max Scaler · Standard Scaler</td><td>값 범위 맞추기</td><td class="c"><span class="b">0회</span></td></tr>
+      </table>
+      <p class="small">범주형 변수에는 <b>인코더</b>, 수치형 변수에는 <b>스케일러</b>가 짝.</p>
+
+      <h3>결측 대체 — 방법은 네 가지뿐 <span class="b">기출 8회</span></h3>
+      <table class="tight">
+        <tr><th>strategy</th><th>한글</th><th>쓰는 변수</th><th class="c">세트</th></tr>
+        <tr><td><code>mean</code></td><td>평균값</td><td>수치형만</td><td class="c">4</td></tr>
+        <tr><td><code>median</code></td><td>중앙값</td><td>수치형만</td><td class="c">3</td></tr>
+        <tr><td><code>most_frequent</code></td><td>최빈값</td><td>범주형 (수치형도 가능)</td><td class="c">7</td></tr>
+        <tr><td><code>constant</code></td><td>지정한 상수</td><td>'Auto' · 'PC'처럼 <b>철자 · 대소문자 그대로</b></td><td class="c">2</td></tr>
+      </table>
+      <table class="tight">
+        <tr><th>세트 · 문항</th><th>수치형</th><th>범주형</th><th>묻는 값 → 정답</th></tr>
+        <tr><td>분류#1 10</td><td>중앙값</td><td>최빈값</td><td>age_group 최빈값 비율 15.96</td></tr>
+        <tr><td>분류#2 8</td><td>중앙값</td><td>최빈값</td><td>glucose_IM 평균 102.21</td></tr>
+        <tr><td>회귀 10</td><td>평균값</td><td>최빈값</td><td>agreement_month 표준편차 13.54</td></tr>
+        <tr><td>모의 1회 8</td><td>평균값</td><td>최빈값</td><td>diet_type 최빈값 비율 26.26</td></tr>
+        <tr><td>모의 2회 10</td><td>평균값</td><td>최빈값</td><td>avg_humidity 중앙값 56.22</td></tr>
+        <tr><td>모의 3회 7</td><td>중앙값</td><td>최빈값</td><td>stress_level 최빈값 비율 43.92</td></tr>
+        <tr><td>모의 4회 10</td><td>평균값</td><td>'Auto'</td><td>operation_mode 최빈값 비율 47.80</td></tr>
+        <tr><td>모의 5회 7</td><td>최빈값</td><td>'PC'</td><td>최빈값 비율 5.06</td></tr>
+      </table>
+      <p class="small">세트마다 수치형이 평균인지 중앙값인지 다르다 — <b>매번 지시를 확인</b>.</p>
+
+      <h3>순서 — 보기 → 적용</h3>
+      <div class="flow"><span>칼럼 클릭</span><i>→</i><span>missing ≠ 0 확인</span><i>→</i><span>strategy</span><i>→</i><span>보기</span><i>→</i><span>적용</span><i>→</i><span>새 열 _IM</span></div>
+      <ul>
+        <li><b>보기만 누르면 아무것도 안 바뀐다</b>. "새로운 컬럼이 추가되었습니다" → 끝에 <code>_IM</code> 확인.</li>
+        <li>종속변수는 대체하지 않는다. 결측 위치는 세트마다 다르니 매번 확인.</li>
+        <li>"변환된 · 변화된 ○○" = <code>_IM</code> 열에서 읽는다(원본 열 아님). 채운 만큼 최빈값 비율이 커진다.</li>
+        <li>정수 열을 평균으로 채우면 int → float (둘 다 수치형).</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>이름이 처리 이력이다</h3>
+      <table class="tight">
+        <tr><th>이름</th><th>뜻</th><th>어디서 쓰나</th></tr>
+        <tr><td><code>bpmeds</code></td><td>원본 (결측 있음)</td><td>모델 Input에서 <b>제외</b></td></tr>
+        <tr><td><code>bpmeds_IM</code></td><td>결측 대체(impute) 결과</td><td>가공 후 통계 문항</td></tr>
+        <tr><td><code>bpmeds_IM_OE</code></td><td>대체 후 순서형 인코딩</td><td>모델 Input — <b>마지막 이름만</b></td></tr>
+        <tr><td><code>smoking_IM_현재흡연</code></td><td>원핫 열 (범주마다 1개)</td><td>시뮬레이션: 해당 범주만 1</td></tr>
+        <tr><td><code>○○_processed</code></td><td>가공 데이터 저장 결과</td><td>이후 모든 학습 · 활용의 작업 데이터</td></tr>
+      </table>
+      <p>다음 가공은 <b>항상 가장 최근 이름</b>에 한다 (smoking → smoking_IM에 원핫).</p>
+
+      <h3>이상치 행 제거 = 데이터 필터링 <span class="b">기출 1회</span> <span class="b new">11월</span></h3>
+      <div class="flow"><span>데이터 필터링</span><i>→</i><span>iqr_filter</span><i>→</i><span>multiplier 1.5</span><i>→</i><span>보기(제거될 행 수)</span><i>→</i><span>적용</span><i>→</i><span>남은 행 수 확인</span></div>
+      <ul>
+        <li>분류#2 문제9: <b>HDL 콜레스테롤(hdl)</b> IQR 1.5배 → 40,000 → <b>39,463</b> (537행 제거) → hdl <code>sd</code> = <b>11.80</b>.</li>
+        <li><b>행</b> 삭제다. 컬럼 선택의 휴지통(빨간 삭제) = <b>열</b> 삭제 — 다르다.</li>
+        <li>새 변수가 생기지 않는다 → 이후 통계는 <b>원래 변수 이름</b>으로.</li>
+      </ul>
+
+      <h3>인코딩 — 새로 생기는 열 수 계산 <span class="b">기출 1회</span> <span class="b new">11월</span></h3>
+      <table class="tight">
+        <tr><th>방식</th><th>만들어지는 열</th><th>분류#2 문제10</th></tr>
+        <tr><td><code>ordinal_encoder</code></td><td>변수 하나 → <b>열 1개</b> (0 ~ n−1 정수, <code>_OE</code>)</td><td>bpmeds_IM · diabetes · gender → <b>3</b></td></tr>
+        <tr><td><code>onehot_encoder</code></td><td><b>범주 수(distinct)만큼</b>, 해당 범주만 1</td><td>smoking_IM (3범주) → <b>3</b></td></tr>
+      </table>
+      <div class="box key"><b>새로 생긴 열 = 3 + 3 = 6</b> → 정답 (1) 6개. 요령: <b>가공 전 전체 열 수를 적어 두고 가공 후와 뺀다</b> (20 → 26). 원본 열은 그대로 남는다. 지시의 "encorder" 철자는 화면에선 <code>encoder</code>.</div>
+
+      <h3>스케일링 — 시험이 먼저 "불필요"라고 말해 준다 <span class="b">기출 0회</span></h3>
+      <table class="tight">
+        <tr><th>이름</th><th>식</th><th>결과</th></tr>
+        <tr><td>Min-Max Scaler</td><td>(x − min) ÷ (max − min)</td><td>0 ~ 1</td></tr>
+        <tr><td>Standard Scaler</td><td>(x − 평균) ÷ 표준편차</td><td>평균 0 · 표준편차 1</td></tr>
+      </table>
+      <p>8세트 모두 학습 문항 첫머리에 "<b>별도의 스케일링 처리 불필요</b>". 알아보는 정도면 충분, 지시가 나올 때만 Scale 조정 → 보기 → 적용.</p>
+
+      <div class="box blue">
+        <b>저장</b> — 가공이 끝나면 <b>가공 데이터 저장</b> → 데이터 이름 끝 <code>_processed</code>. "10번까지 작업 후 반드시 '가공 데이터 저장'" (8세트 모두 저장 지시).<br>
+        <b>함정</b>: 보기만 누르고 적용 안 함 · 원본 열에서 답 읽음 · 저장 안 하고 모델로 넘어감.
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>출처: 공식 샘플 분류#2 8~10번 · 회귀 10번 · 모의고사 1~5회 결측 대체 문항 · 교재 5강 p.77~ · scikit-learn SimpleImputer · Encoder · Scaler 문서</span><b>4 / 8</b></div>
+</section>
+
+<!-- ===================== 5쪽 ===================== -->
+<section class="page" id="p5">
+  <div class="band"><span class="no">5</span><h2>머신러닝 — Output 먼저, 그리고 지표의 방향</h2><span class="sub">11~12번 · AI 모델 학습 › 머신러닝</span></div>
+
+  <div class="cols">
+    <div>
+      <h3>설정 순서 — 지시 순서와 화면 순서가 다르다</h3>
+      <ol>
+        <li>작업 데이터가 <code>_processed</code>인지 확인.</li>
+        <li><span class="hl">Output 칼럼(종속변수)부터 옮긴다</span> → 그 순간 데이터 유형 · 모델 유형이 자동으로 바뀐다.<br>
+          <span class="small"><code>object</code> → Categorical → <b>Classification</b>(Classifier) / <code>int · float</code> → Numeric → <b>Regression</b>(Regressor). 회귀면 그 뒤에야 모델 목록이 Regressor로.</span></li>
+        <li><b>제외 컬럼</b>: ① 식별자 ② 90% 쏠린 변수 ③ 결측 · 인코딩 <b>변환 전 원본</b>(중간 이름 포함). <b>맨 아래부터 위로</b> 훑고, 끝나면 <b>Input 개수 확인</b>. 칼럼 순서는 섞지 않는다.</li>
+        <li>지시된 설정: 학습 데이터 비율(기본 0.7) · 교차 검증 유형 · fold 수(기본 10).</li>
+        <li><b>ML 모델은 마지막에</b> 선택 — 다른 곳을 누르면 선택이 초기화. 기본으로 켜진 다른 모델은 해제.</li>
+        <li><code>sort</code>를 문제의 지표로 바꾸면 1등이 맨 위. 표 머리글을 눌러도 정렬.</li>
+        <li>다 끝나면 <b>지시를 위에서부터 다시 체크</b> → 학습.</li>
+      </ol>
+
+      <h3>ML 모델 — 이름과 유형 <span class="b">기출 8회</span></h3>
+      <table class="tight">
+        <tr><th>화면 표기</th><th>한 줄 뜻</th><th>유형</th></tr>
+        <tr><td><b>Logistic Regression</b></td><td>이름은 회귀지만 <span class="hl">분류 알고리즘</span></td><td>분류</td></tr>
+        <tr><td>Linear Regression</td><td>직선식으로 수치 예측</td><td>회귀</td></tr>
+        <tr><td>K Nearest Neighbor / K Neighbors Regressor</td><td>가까운 이웃 k개로 결정</td><td>분류 · 회귀</td></tr>
+        <tr><td>Decision Tree</td><td>질문을 이어 가며 나눈다</td><td>분류 · 회귀</td></tr>
+        <tr><td>Random Forest (Regressor)</td><td>트리 여러 개를 모아 결정</td><td>분류 · 회귀</td></tr>
+        <tr><td>Light Gradient Boosting (Machine)</td><td>트리를 차례로 보강 (LightGBM)</td><td>분류 · 회귀</td></tr>
+      </table>
+      <p class="small">회귀에선 이름 끝이 Regressor. 분류 화면 목록 5종에 XGBoost는 없다.</p>
+
+      <h3>교차 검증</h3>
+      <table class="tight">
+        <tr><th>화면</th><th>뜻</th><th>기본</th></tr>
+        <tr><td><code>stratifiedkfold</code></td><td>조각마다 <b>클래스 비율을 같게</b> 나눈다</td><td>분류 화면</td></tr>
+        <tr><td><code>kfold</code></td><td>데이터를 차례대로 k조각</td><td>회귀 화면</td></tr>
+        <tr><td>fold 수 k</td><td>몇 조각으로 나눌지 (모의 1회 12번: 2)</td><td>10</td></tr>
+      </table>
+      <p>"<b>평균적으로</b> 가장 좋은" · "AUC 평균값(mean)" = 교차 검증 결과의 <b>Mean</b>.</p>
+      <h3>KNN 이웃의 수 <span class="b">기출 1회</span> <span class="b new">11월</span></h3>
+      <ul>
+        <li><b>모델을 하나만 선택해야 파라미터 칸이 열린다</b>. 이웃의 수 = <code>n_neighbors</code>.</li>
+        <li>3으로 학습 → Fold별 표의 <b>Mean</b> 행 AUC를 적어 둠 → 10으로 다시 → 높은 쪽 값(<b>0.8203</b>)을 쓰고 그 모델을 <b>[모델 저장]</b>.</li>
+        <li>저장 지시 = 뒤에서 그 모델을 다시 부른다는 예고 (14 · 15번).</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>성능 지표 — Error가 붙으면 작을수록</h3>
+      <table class="tight"><colgroup><col style="width:14%"><col style="width:22%"><col style="width:40%"><col style="width:14%"><col style="width:10%"></colgroup>
+        <tr><th>화면</th><th>한글</th><th>공식 한 줄</th><th class="c">좋은 쪽</th><th class="c">기출</th></tr>
+        <tr><td><code>Accuracy</code></td><td>정확도</td><td>(TP + TN) ÷ 전체</td><td class="c">클수록</td><td class="c">4</td></tr>
+        <tr><td><code>Prec.</code></td><td>정밀도</td><td>TP ÷ (TP + FP) — 참이라 한 것 중 진짜</td><td class="c">클수록</td><td class="c">2</td></tr>
+        <tr><td><code>Recall</code></td><td>재현율</td><td>TP ÷ (TP + FN) — 진짜 중 찾아낸 것</td><td class="c">클수록</td><td class="c">1</td></tr>
+        <tr><td><code>F1</code></td><td>F1 점수</td><td>2PR ÷ (P + R) — 정밀도 · 재현율 조화평균</td><td class="c">클수록</td><td class="c">4</td></tr>
+        <tr><td><code>AUC</code></td><td>ROC 곡선 아래 면적</td><td>0 ~ 1, 1에 가까울수록 잘 구분</td><td class="c">클수록</td><td class="c">1</td></tr>
+        <tr><td><code>MAE</code></td><td>평균절대오차</td><td>|실제 − 예측|의 평균</td><td class="c"><b>작을수록</b></td><td class="c">2</td></tr>
+        <tr><td><code>MSE</code></td><td>평균제곱오차</td><td>(실제 − 예측)²의 평균</td><td class="c"><b>작을수록</b></td><td class="c">2</td></tr>
+        <tr><td><code>RMSE</code></td><td>평균제곱근오차</td><td>√MSE (원래 단위)</td><td class="c"><b>작을수록</b></td><td class="c">0</td></tr>
+        <tr><td><code>R2</code></td><td>결정계수 · 설명력</td><td>1 − 잔차제곱합 ÷ 전체제곱합</td><td class="c">클수록(1)</td><td class="c">1</td></tr>
+      </table>
+      <p class="small">Kappa · MCC · TT(Sec) 열은 8세트에서 한 번도 묻지 않았다. 회귀 정답 = MAE · MSE가 <b>가장 작은</b> 모델 (모의 4회 함정: MAE가 가장 큰 모델을 고름).</p>
+
+      <h3>혼동행렬 — 행 = 실제, 열 = 예측</h3>
+      <table class="cm tight">
+        <tr><th>'미발생' 기준</th><th>예측: 미발생</th><th>예측: 발생</th></tr>
+        <tr><th>실제: 미발생</th><td><b>TP 5,197</b> 맞게 찾음</td><td>FN 286 놓침</td></tr>
+        <tr><th>실제: 발생</th><td>FP 1,166 잘못 찾음</td><td><b>TN 1,187</b> 맞게 거름</td></tr>
+      </table>
+      <p>Precision = 5,197 ÷ (5,197 + 1,166) = 0.8167 · Recall = 5,197 ÷ (5,197 + 286) = 0.9478 · F1 = 2TP ÷ (2TP + FP + FN) = 0.8774 → <b>0.877</b> (분류#2 13번 정답).</p>
+
+      <h3>Classification Report = 클래스별 성적표 <span class="b">기출 1회</span> <span class="b new">11월</span></h3>
+      <ul>
+        <li>위치: <b>모델 활용 › 모델 학습 결과 › 저장 모델 선택 › 분석하기 › Classification Report 탭</b> (ML 결과 '차트 보기'에서도 보임).</li>
+        <li>행 = 클래스(미발생 · 발생), 열 = <code>precision</code> · <code>recall</code> · <code>f1-score</code> · <code>support</code>(실제 표본 수). <b>읽을 행부터 정한다.</b></li>
+        <li>분류#2 14번: 미발생 recall 0.9338 → <b>0.934</b>. 모의 3회 12번도 "클래스 'Yes'의 F1 Score".</li>
+      </ul>
+
+    </div>
+  </div>
+  <div class="foot"><span>출처: 공식 샘플 분류#2 11~14번 · 회귀 11번 · 분류#1 14~15번 · 모의고사 1~5회 11~12번 · 교재 6강 p.97~ · scikit-learn metrics 문서</span><b>5 / 8</b></div>
+</section>
+
+<!-- ===================== 6쪽 ===================== -->
+<section class="page" id="p6">
+  <div class="band"><span class="no">6</span><h2>딥러닝 · 고도화 · 모델 활용</h2><span class="sub">12~15번 · 파라미터는 정의 문장으로 묻는다</span></div>
+
+  <div class="cols">
+    <div>
+      <h3>정의 문장 → 파라미터 이름 <span class="b">기출 5회</span></h3>
+      <table class="tight">
+        <tr><th>시험 문장 (원문)</th><th>화면 파라미터</th></tr>
+        <tr><td>"전체 데이터를 학습하는 횟수" · "전체 데이터의 학습 횟수"</td><td><b>Epochs</b> (모의 3·4·5회 15번: 50)</td></tr>
+        <tr><td>"1회 학습 시 가중치 업데이트에 사용되는 파라미터"</td><td><b>Batch Size</b> (모의 2회 15번: 64)</td></tr>
+        <tr><td>"모델의 과적합을 방지하기 위한 파라미터" · "일부 뉴런을 무작위로 제외하는 비율"</td><td><b>드롭아웃 Dropout</b> (회귀 15번: 0.5 · 모의 5회: <b>20% → 0.2</b>)</td></tr>
+        <tr><td>"학습률" — 가중치를 한 번 갱신할 때의 보폭</td><td><b>Learning Rate</b> (모의 4회 15번: 0.01)</td></tr>
+        <tr><td>"n번 연속 개선이 없으면 학습을 멈춘다"</td><td><b>Early Stop</b> (화면 기본 <b>5</b>)</td></tr>
+        <tr><td>"FC레이어수" · 은닉층 수</td><td><b>FC 레이어 수</b> (층이 몇 겹)</td></tr>
+        <tr><td>"FC레이어크기" · 노드(뉴런) 수</td><td><b>FC 레이어 크기</b> (한 층의 노드 수)</td></tr>
+        <tr><td>"활성함수"</td><td><b>위 칸 활성함수</b> — 분류 softmax · 회귀 relu</td></tr>
+        <tr><td>"FC활성함수"라고 써 있을 때만</td><td><b>아래 칸 FC 활성함수</b> (예: relu)</td></tr>
+      </table>
+      <p class="small">Epochs = 몇 바퀴 · Batch Size = 한 번에 몇 개 · Dropout = 과적합 방지. 학습률도 가중치와 관련 있지만 "가중치 업데이트에 사용되는" 묶음은 Batch Size.</p>
+
+      <h3>설정 패널 — 지시값을 칸마다 옮긴다 <span class="b">기출 8회</span></h3>
+      <ul>
+        <li>범주형(<code>object</code>) Input은 하나씩 골라 <b>인코더를 <code>sparse</code></b>로 (= 원핫) → 파란 글씨로 바뀌었는지 확인. 수치형은 기본 PassThrough.</li>
+        <li>드롭아웃 칸은 <b>비율(소수)</b>: 0.2 · 0.3 · 0.5. <span class="x">20</span>을 넣지 않는다.</li>
+        <li>분류#2 13번 예: 활성함수 softmax · FC활성함수 relu · FC레이어수 2 · FC레이어크기 64 · 드롭아웃 0.3 · Epochs 15 · Batch Size 64.</li>
+        <li>패널을 <b>접었다 펴면 Epochs · Batch가 초기화</b>될 수 있다 → 접지 말고, 접었으면 전부 재확인.</li>
+      </ul>
+
+      <h3>결과 읽기</h3>
+      <ul>
+        <li>학습 로그 맨 아래 <b>evaluation</b>: 화면은 <code>mean_squared_error</code> = <b>MSE</b>, <code>mean_absolute_error</code> = MAE로 풀어 쓴다 (회귀 12번 0.4780).</li>
+        <li>분류는 <b>클래스별</b> 지표 — "'미발생' 클래스의 F1-score" → 그 클래스 행.</li>
+        <li><code>Best validation model epoch</code> = 가장 좋았던 epoch. "몇 번째 학습이 가장 좋은가"로 묻기도 한다(영상 해설).</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>학습곡선 · 과적합 · Early Stop</h3>
+      <table class="tight">
+        <tr><th>보이는 것</th><th>뜻</th></tr>
+        <tr><td>train loss는 계속 내려감</td><td>학습 데이터는 점점 잘 맞춘다</td></tr>
+        <tr><td>validation loss가 내려가다 <b>다시 올라감</b></td><td>새 데이터엔 약해진다 = <b>과적합</b></td></tr>
+        <tr><td>두 선이 벌어지기 시작한 곳</td><td>best epoch</td></tr>
+      </table>
+      <p>Early Stop 5: 검증 성능이 <b>5번 연속</b> 나아지지 않으면 멈춘다. 회귀 12번 화면 — Epochs 20으로 했지만 <b>15에서 멈추고 best는 10번째</b>(15 − 5). 과적합을 막는 법: <b>드롭아웃 · Early Stop · epoch 줄이기</b>.</p>
+
+      <h3>저장 → 고도화 → 활용 순서</h3>
+      <div class="flow"><span>DL 학습</span><i>→</i><span>모델 저장 (이름에 DL)</span><i>→</i><span>고도화</span><i>→</i><span>다른 이름 저장</span><i>→</i><span>모델 활용</span></div>
+      <ul>
+        <li>고도화는 <b>시킨 것만 바꾸고 나머지는 12번과 동일</b>. 바꾸라는 파라미터가 <b>두 개면 두 개 다</b> (모의 4회: Epochs 50 + 학습률 0.01 · 모의 5회: 드롭아웃 0.2 + Epochs 50).</li>
+        <li>활용부터 풀고 돌아오면 DL 설정(Output · 제외 · sparse)을 처음부터 다시 해야 한다 → 고도화를 먼저.</li>
+        <li>AIDU는 저장해야 화면을 나가게 한다 → 고도화 모델은 <b>다른 이름</b>. 활용에선 <b>문제가 지정한 원래 모델</b>을 고른다. 덮어썼다면 원래 설정으로 다시 학습 → 값 확인 → 원래 이름으로 저장.</li>
+        <li>'자율적으로 고도화'(8세트엔 없음, 영상 해설): 기준값보다 조금이라도 좋아지면 정답. best가 마지막 epoch면 Epochs↑, 중간에 멈췄으면 드롭아웃 · 학습률 등을 바꾼다.</li>
+      </ul>
+
+      <h3>변수 영향도 — 상위 5개 순위 <span class="b">기출 7회</span></h3>
+      <table class="tight">
+        <tr><th>묻는 방향</th><th>기출</th></tr>
+        <tr><td>상위 5개에 <b>해당하는</b></td><td>분류#1 12 → total_amount</td></tr>
+        <tr><td>상위 5개에 <b>해당하지 않는</b></td><td>회귀 13 · 모의 1 · 2 · 5회</td></tr>
+        <tr><td><b>가장 큰</b> 영향 1개</td><td>모의 3 · 4회 13</td></tr>
+      </table>
+      <ul>
+        <li>모델 활용 › 저장 모델 선택 › 변수 영향도 확인 › 분석하기. <b>문제를 다시 읽고</b> 방향 확인.</li>
+        <li>0.0000인 변수도 상위 5개 자리에 나온다 → <b>값이 아니라 순위</b>로. 보기 이름은 <code>_IM</code> · <code>_OE</code> 이름 그대로 대조.</li>
+        <li>분류는 출력 변수 클래스(<code>label_N</code> 등) 기본값 그대로 — 지시가 있을 때만 바꾼다.</li>
+      </ul>
+
+      <h3>시뮬레이션 — 조건 → 결과 <span class="b">기출 8회</span></h3>
+      <ul>
+        <li>조건을 주고 결과를 물으면 <span class="x">예측하기</span> 아니고 <b>시뮬레이션</b>.</li>
+        <li>입력 칸은 <b>알파벳 순</b> · 칸 이름은 <code>_IM</code> · 원핫 이름 → <b>이름과 값을 하나씩 짝지어</b> 넣고 다시 대조. 원핫은 해당 범주 열만 1, 나머지 0. 문제에 없는 변수는 기본값.</li>
+        <li><span class="b new">11월</span> 기준 조건 결과 → 값 하나 바꿔 → 변화(발생으로 / 미발생으로 / 변화 없음). '자동' 실행을 켜면 바꾸는 즉시 갱신(권장).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>출처: 공식 샘플 분류#2 13 · 15번 · 회귀 12~15번 · 모의고사 2~5회 12~15번 · 교재 6강 p.97~ · Keras EarlyStopping · Dropout 문서</span><b>6 / 8</b></div>
+</section>
+
+<!-- ===================== 7쪽 ===================== -->
+<section class="page" id="p7">
+  <div class="band"><span class="no">7</span><h2>11월 신유형 · AIDU 함정 · 자주 틀리는 TOP 10</h2><span class="sub">마지막으로 한 번 더</span></div>
+
+  <h3>2026-11-17 샘플 개편 — 새로 나온 유형 다섯 가지 <span class="b new">11월</span></h3>
+  <table>
+    <tr><th class="c">#</th><th>신유형</th><th>어디서 · 어떻게</th><th>기출 예 · 정답</th><th class="c">쪽</th></tr>
+    <tr><td class="c">1</td><td>상관계수 <b>값</b>을 쓴다</td><td>히트맵 기준 행 · 가장 진한 칸 툴팁 <code>z</code></td><td>분류#2 4번 → 0.801</td><td class="c">3</td></tr>
+    <tr><td class="c">2</td><td>이상치 <b>행</b>을 지운다</td><td>데이터 필터링 › <code>iqr_filter</code> › 1.5 › 보기 › 적용</td><td>분류#2 9번 → 39,463행 · sd 11.80</td><td class="c">4</td></tr>
+    <tr><td class="c">3</td><td>KNN 하나만 골라 <b>이웃의 수</b> 바꾸기</td><td><code>n_neighbors</code> 3 vs 10 · Fold 표 Mean AUC · 높은 쪽 저장</td><td>분류#2 12번 → 0.8203</td><td class="c">5</td></tr>
+    <tr><td class="c">4</td><td><b>Classification Report</b> 읽기</td><td>모델 활용 › 모델 학습 결과 탭 · 클래스 행 × 지표 열</td><td>분류#2 14번 → 0.934</td><td class="c">5</td></tr>
+    <tr><td class="c">5</td><td>조건 바꿔 <b>시뮬레이션 다시</b></td><td>기준 조건 → 변경 조건(glucose_IM 180 → 90) → 결과 변화</td><td>분류#2 15번</td><td class="c">6</td></tr>
+  </table>
+  <p>함께 바뀐 것: <b>답 자릿수 셋째 자리</b> 요구(0.877 · 0.934 — 습관대로 넷째 자리 쓰면 오답) · <b>식별자</b> 문항("각 행을 구분하고 관리하기 위한 값") · <b>결측 개수</b>를 정수로 · <b>ML 문항 2개</b>(11 · 12번) · AUC 기준 비교. 분류#2 샘플엔 고도화가 없지만 시험엔 나올 수 있다.</p>
+
+  <div class="cols">
+    <div>
+      <h3>AIDU 버그 · 함정 모음</h3>
+      <table class="tight">
+        <tr><th>증상</th><th>대처</th></tr>
+        <tr><td>데이터 범위 기본값이 약 20%</td><td>매번 <b>끝까지</b> (주면 그 숫자)</td></tr>
+        <tr><td>패널을 접었다 펴면 <b>Epochs · Batch · 데이터 범위가 초기화</b></td><td>접지 말 것. 접었으면 값 전부 재확인</td></tr>
+        <tr><td>"저장되지 않은 학습 모델" 팝업 — <b>저장 안 하면 이동 불가</b></td><td>모델 저장 후 이동. 고도화 모델은 <b>다른 이름</b></td></tr>
+        <tr><td>다른 곳을 누르면 <b>ML 모델 선택이 초기화</b></td><td>제외 컬럼 정리 뒤 <b>마지막에</b> 모델 선택</td></tr>
+        <tr><td>회귀인데 모델 유형이 Classification에서 안 바뀜</td><td><b>Output 먼저</b> 지정</td></tr>
+        <tr><td>0/1 종속변수가 Numeric으로 잡힘</td><td>뜻이 범주면 Categorical로</td></tr>
+        <tr><td>Input 순서가 섞이면 결과가 미세하게 달라짐</td><td>아래에서 위로 제외, 순서 유지</td></tr>
+        <tr><td>모델 활용에서 선택이 늦게 반영</td><td>잠시 뒤 다시 클릭, 이름 확인</td></tr>
+      </table>
+      <p class="small">출처: 강의 영상 화면 관찰 + 공식 해설지 화면. 버전에 따라 다를 수 있다.</p>
+    </div>
+
+    <div>
+      <h3>자주 틀리는 TOP 10</h3>
+      <table class="tight">
+        <tr><th class="c">#</th><th>이렇게 틀린다</th><th>이렇게 막는다</th></tr>
+        <tr><td class="c">1</td><td>데이터 범위를 그대로 두고 분석</td><td>매번 슬라이더 끝까지</td></tr>
+        <tr><td class="c">2</td><td>0/1 숫자를 보고 회귀를 고름</td><td>뜻이 "위험/정상"이면 분류</td></tr>
+        <tr><td class="c">3</td><td>"가장 큰 양의 상관"에 음수를 고름</td><td>양의 = + 최대 · 강한 = 절댓값</td></tr>
+        <tr><td class="c">4</td><td>upper fence를 손계산 · max와 혼동</td><td>기준값 = 화면 upper fence · 가장 큰 값 = max</td></tr>
+        <tr><td class="c">5</td><td>IQR을 q3 − median으로 계산</td><td>IQR = <b>q3 − q1</b> (상자 높이)</td></tr>
+        <tr><td class="c">6</td><td>보기만 누르고 적용 · 저장을 안 함</td><td>보기 → 적용 → <code>_IM</code> → 저장 <code>_processed</code></td></tr>
+        <tr><td class="c">7</td><td>원본 열(diet_type)에서 답을 읽음</td><td>"변환된" = 마지막 이름 열</td></tr>
+        <tr><td class="c">8</td><td>MAE · MSE가 큰 모델을 고름</td><td>Error는 작을수록, 나머지는 클수록</td></tr>
+        <tr><td class="c">9</td><td>드롭아웃에 20 · 정의 문장을 다른 파라미터로</td><td>20% → 0.2 · 횟수 = Epochs · 가중치 업데이트 = Batch</td></tr>
+        <tr><td class="c">10</td><td>답 자릿수 · 형식을 습관대로</td><td>예시 모양 그대로 · 쉼표 없이 · k까지 · 셋째/넷째 자리 확인</td></tr>
+      </table>
+
+    </div>
+  </div>
+  <h3>전 단원 단권화 — 이 말이 보이면 여기서 이 값</h3>
+  <table class="tight">
+    <tr><th class="c">번호</th><th>단원</th><th>이 말이 보이면</th><th>여기서 이 값</th></tr>
+    <tr><td class="c">1~2</td><td>문제 이해</td><td>여부 · 위험 · 탐지 / 금액 · 사용량</td><td>분류 / 회귀 · Output 먼저</td></tr>
+    <tr><td class="c">3~4</td><td>기초정보분석</td><td>평균 · 퍼짐 · 몇 건 · 결측 · 유형이 다른 · 몰려 있는</td><td>mean · sd · size · missing · 바차트/히스토그램 · 최빈값 비율</td></tr>
+    <tr><td class="c">5~10</td><td>시각화</td><td>상관 / IQR · 이상치 · 중앙값 / 구간 · 몇 명</td><td>히트맵 z / 박스 q3−q1 · upper fence · max · median / 분포 count</td></tr>
+    <tr><td class="c">7~10</td><td>전처리</td><td>결측 대체 · 이상치 행 · 인코딩 · 저장</td><td>보기→적용 _IM · iqr_filter 1.5 · 원핫 = 범주 수 · _processed</td></tr>
+    <tr><td class="c">11~12</td><td>머신러닝</td><td>AUC · F1 · MAE · R2 · 이웃의 수 · classification_report</td><td>Error는 작게 나머지는 크게 · KNN 하나만 · Mean 행 · 클래스 행</td></tr>
+    <tr><td class="c">12~15</td><td>딥러닝 · 고도화</td><td>학습 횟수 · 가중치 업데이트 · 과적합 방지 · 학습률</td><td>Epochs · Batch Size · Dropout(0.2처럼 소수) · Learning Rate</td></tr>
+    <tr><td class="c">13~15</td><td>모델 활용</td><td>상위 5개 · 조건일 때 예측 · 바꾸면 어떻게</td><td>변수 영향도(순위) · 시뮬레이션(_IM 칸, 알파벳 순)</td></tr>
+  </table>
+  <div class="foot"><span>출처: 공식 샘플 분류#2 해설지(11월 신규) · 모의고사 1~5회 풀이의 함정 항목 · 강의 영상 분석 레퍼런스(체크포인트 · AIDU 화면 동작)</span><b>7 / 8</b></div>
+</section>
+
+<!-- ===================== 8쪽 ===================== -->
+<section class="page" id="p8">
+  <div class="band"><span class="no">8</span><h2>한영 용어 색인 — 문제의 한글 ↔ 화면의 영어</h2><span class="sub">단원 순서 · 화면 표기 그대로</span></div>
+
+  <div class="cols">
+    <div>
+      <table class="idx"><colgroup><col style="width:31%"><col style="width:42%"><col style="width:27%"></colgroup>
+        <tr><th>문제(한글)</th><th>화면(영어)</th><th>어디서</th></tr>
+        <tr><th colspan="3">문제 이해 · 기초정보분석</th></tr>
+        <tr><td>분류 / 회귀</td><td>Classification · Classifier / Regression · Regressor</td><td>ML 모델 유형 · DL 디코더</td></tr>
+        <tr><td>종속변수 · 타깃</td><td>Output (target · label)</td><td>ML/DL Output 칼럼</td></tr>
+        <tr><td>독립변수 · 입력 변수</td><td>Input</td><td>ML/DL Input 칼럼</td></tr>
+        <tr><td>수치형 / 범주형</td><td>numeric (int · float) / object (Categorical)</td><td>자료형 표시</td></tr>
+        <tr><td>행 수 · 관측치 수</td><td>size · num_of_obs</td><td>기초정보분석</td></tr>
+        <tr><td>변수 수</td><td>num_of_var</td><td>기초정보 '전체'</td></tr>
+        <tr><td>고유값 개수 · 비율</td><td>distinct · distinct(%)</td><td>기술통계</td></tr>
+        <tr><td>결측 개수 · 비율</td><td>missing · missing(%)</td><td>기술통계 · 데이터 가공</td></tr>
+        <tr><td>0의 개수</td><td>zeros · zeros(%)</td><td>기술통계</td></tr>
+        <tr><td>평균</td><td>mean</td><td>기술통계</td></tr>
+        <tr><td>중앙값 · 중위수</td><td>median</td><td>기술통계 · 분위수 · 박스</td></tr>
+        <tr><td>표준편차 (퍼진 정도)</td><td>sd (교재 std)</td><td>기술통계</td></tr>
+        <tr><td>최솟값 · 최댓값</td><td>min · max (minimum · maximum)</td><td>기술통계 · 박스</td></tr>
+        <tr><td>합계 · 왜도</td><td>sum · skewness</td><td>기술통계</td></tr>
+        <tr><td>제1 · 제3사분위수</td><td>q1 · q3 (Q1 · Q3)</td><td>분위수 · 박스</td></tr>
+        <tr><td>5 · 95번째 백분위수</td><td>5th_per · 95th_per</td><td>분위수</td></tr>
+        <tr><td>최빈값 · 빈도 · 비율</td><td>최빈값 표 값 · 빈도 · 비율 (mode)</td><td>최빈값(상위 5개)</td></tr>
+        <tr><td>식별자 (개별 관측치)</td><td>ID (patient_id 등)</td><td>distinct = size</td></tr>
+        <tr><th colspan="3">시각화</th></tr>
+        <tr><td>상관계수</td><td>correlation (피어슨) · 툴팁 z</td><td>히트맵</td></tr>
+        <tr><td>사분위 범위</td><td>IQR = q3 − q1</td><td>박스 (직접 계산)</td></tr>
+        <tr><td>상한선 · 하한선</td><td>upper fence · lower fence</td><td>박스 툴팁</td></tr>
+        <tr><td>이상치</td><td>outlier (펜스 밖 점)</td><td>박스 · iqr_filter</td></tr>
+        <tr><td>구간 · 개수</td><td>구간(bin) · count</td><td>분포차트 툴팁</td></tr>
+        <tr><td>범주별 색 구분</td><td>Hue · 범례</td><td>박스 · 분포</td></tr>
+      </table>
+    </div>
+    <div>
+      <table class="idx"><colgroup><col style="width:31%"><col style="width:42%"><col style="width:27%"></colgroup>
+        <tr><th>문제(한글)</th><th>화면(영어)</th><th>어디서</th></tr>
+        <tr><th colspan="3">전처리</th></tr>
+        <tr><td>결측 대체</td><td>basic_imputer · strategy · <b>_IM</b></td><td>결측값 대체</td></tr>
+        <tr><td>평균 / 중앙값 / 최빈값 / 상수</td><td>mean / median / most_frequent / constant</td><td>strategy</td></tr>
+        <tr><td>순서형 인코딩</td><td>ordinal_encoder · <b>_OE</b></td><td>데이터 변환</td></tr>
+        <tr><td>원핫 인코딩</td><td>onehot_encoder · 원본_범주 열</td><td>데이터 변환</td></tr>
+        <tr><td>이상치 행 제거</td><td>iqr_filter · multiplier 1.5</td><td>데이터 필터링</td></tr>
+        <tr><td>정규화 · 표준화</td><td>Min-Max Scaler · Standard Scaler</td><td>Scale 조정</td></tr>
+        <tr><td>가공 데이터 저장</td><td><b>_processed</b></td><td>데이터 가공</td></tr>
+        <tr><th colspan="3">머신러닝</th></tr>
+        <tr><td>정확도</td><td>Accuracy</td><td>결과표</td></tr>
+        <tr><td>정밀도</td><td>Precision (Prec.)</td><td>결과표</td></tr>
+        <tr><td>재현율</td><td>Recall</td><td>결과표</td></tr>
+        <tr><td>F1 점수</td><td>F1 · f1-score</td><td>결과표</td></tr>
+        <tr><td>ROC 곡선 아래 면적</td><td>AUC</td><td>결과표</td></tr>
+        <tr><td>평균절대 · 평균제곱오차</td><td>MAE · MSE (RMSE)</td><td>회귀 결과표</td></tr>
+        <tr><td>결정계수 · 설명력</td><td>R2 · r2</td><td>회귀 결과표</td></tr>
+        <tr><td>혼동행렬 · 클래스별 성적표</td><td>Confusion Matrix · Classification Report</td><td>모델 활용</td></tr>
+        <tr><td>교차 검증 · 층화</td><td>kfold · stratifiedkfold</td><td>ML 설정</td></tr>
+        <tr><td>이웃의 수</td><td>n_neighbors</td><td>KNN 단일 모델</td></tr>
+        <tr><td>로지스틱 회귀 (분류!)</td><td>Logistic Regression</td><td>ML 모델</td></tr>
+        <tr><th colspan="3">딥러닝 · 활용</th></tr>
+        <tr><td>전체 데이터를 학습하는 횟수</td><td>Epochs</td><td>DL 학습</td></tr>
+        <tr><td>가중치 업데이트에 쓰는 묶음</td><td>Batch Size</td><td>DL 학습</td></tr>
+        <tr><td>과적합 방지 · 뉴런 제외 비율</td><td>드롭아웃 Dropout (0.2)</td><td>DL 설정</td></tr>
+        <tr><td>학습률</td><td>Learning Rate</td><td>DL 학습</td></tr>
+        <tr><td>조기 종료</td><td>Early Stop (기본 5)</td><td>DL 학습</td></tr>
+        <tr><td>은닉층 수 · 노드 수</td><td>FC레이어수 · FC레이어크기</td><td>DL 설정</td></tr>
+        <tr><td>활성화 함수</td><td>활성함수 (softmax · relu) · FC 활성함수</td><td>DL 설정</td></tr>
+        <tr><td>범주형 입력 원핫</td><td>sparse</td><td>DL 인코더</td></tr>
+        <tr><td>가장 좋았던 epoch</td><td>Best validation model epoch</td><td>DL 로그</td></tr>
+        <tr><td>상위 5개 영향 변수</td><td>변수 영향도 확인</td><td>모델 활용</td></tr>
+        <tr><td>조건이 달라질 때 결과</td><td>시뮬레이션 (예측하기 아님)</td><td>모델 활용</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>정리: 공식 샘플 3세트 + 모의고사 5회 화면 · 문장 · 교재 4강 p.70–75 · 5강 p.77~ · 6강 p.97~</span><b>8 / 8</b></div>
+</section>
+
+</body>
+</html>
